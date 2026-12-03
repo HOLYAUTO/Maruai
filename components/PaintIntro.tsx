@@ -33,8 +33,13 @@ export function PaintIntro() {
   const outAt = useRef<number | null>(null); // 退場を始めた時刻（performance.now）
 
   useEffect(() => {
-    // 表示済み、または読み込みが遅く待たせてしまう場合は出さない
-    if (document.documentElement.classList.contains('pi-off') || performance.now() > 3000) {
+    // 表示済み、または読み込みが遅く待たせてしまう場合は出さない。
+    // 待ち時間は「幕（ベージュの面）が画面に出てから」で測る。ページ遷移の開始から測ると、
+    // 回線が遅いだけで（幕を見せている時間は短くても）毎回出なくなるため。
+    // 3秒は globals.css の .pi:not(.is-js) が幕を自動で消し始める 3.2s より手前に合わせている。
+    const paint = performance.getEntriesByName('first-paint')[0] ?? performance.getEntriesByName('first-contentful-paint')[0];
+    const shownFor = performance.now() - (paint?.startTime ?? 0);
+    if (document.documentElement.classList.contains('pi-off') || shownFor > 3000) {
       setPhase('done');
       return;
     }
