@@ -2,7 +2,13 @@ import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 
 // お問い合わせの受け口。トップとお問い合わせページのフォームが送ってくる。
-// 1) Supabase の contact_submissions に保存し、2) 公式LINE（Messaging API）で代表に通知する。
+// 1) Supabase の contact_submissions に保存し、2) メール、3) 公式LINE（Messaging API）で代表に通知する。
+//
+// メール通知に使う環境変数（Resend https://resend.com を利用。Vercel の Environment Variables に設定）:
+//   RESEND_API_KEY    … Resend の API キー（未設定ならメールは送らない）
+//   CONTACT_MAIL_TO   … 受け取るアドレス（未設定なら CONTACT_MAIL_TO_DEFAULT）
+//   CONTACT_MAIL_FROM … 差出人。Resend でドメイン認証したアドレス（例: 丸愛装業 <info@maruai-sougyo.com>）
+//                       未設定なら onboarding@resend.dev（この場合は Resend アカウントの登録アドレス宛にしか届かない）
 //
 // LINE 通知に使う環境変数（Vercel の Environment Variables に設定。コードやリポジトリには書かない）:
 //   LINE_CHANNEL_ACCESS_TOKEN … Messaging API チャネルの「チャネルアクセストークン（長期）」
@@ -27,6 +33,8 @@ type Body = {
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE = /^[0-9０-９\-－ー()（）+＋\s]{8,20}$/;
+
+const CONTACT_MAIL_TO_DEFAULT = 'rky.7922softbank.jp@gmail.com';
 
 function jstNow() {
   return new Intl.DateTimeFormat('ja-JP', {
@@ -54,6 +62,26 @@ async function notifyLine(text: string): Promise<boolean> {
     return res.ok;
   } catch (e) {
     console.error('LINE push error', e);
+    return false;
+  }
+}
+
+async function notifyMail(subject: string, text: string, replyTo?: string): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return false;
+  const to = process.env.CONTACT_MAIL_TO || CONTACT_MAIL_TO_DEFAULT;
+  const from = process.env.CONTACT_MAIL_FROM || 'ホームページ問い合わせ <onboarding@resend.dev>';
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      body: JSON.stringify({ from, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error('mail send failed', res.status, await res.text().catch(() => ''));
+    return res.ok;
+  } catch (e) {
+    console.error('mail send error', e);
     return false;
   }
 }
@@ -99,10 +127,14 @@ export async function POST(req: Request) {
     message && `\n${message}`,
     `\n受付：${jstNow()}（${source === 'home' ? 'トップページ' : 'お問い合わせページ'}）`,
   ].filter(Boolean);
-  const notified = await notifyLine(lines.join('\n'));
+  const text = lines.join('\n');
+  const [mailed, lined] = await Promise.all([
+    notifyMail(`【ホームページ】${name} 様からのお問い合わせ`, text, email || undefined),
+    notifyLine(text),
+  ]);
 
-  // 保存か通知のどちらかができていれば、お客様には「送信できた」と返す
-  if (insertError && !notified) {
+  // 保存か通知のどれかができていれば、お客様には「送信できた」と返す
+  if (insertError && !mailed && !lined) {
     return NextResponse.json({ ok: false, error: 'save_failed' }, { status: 500 });
   }
   return NextResponse.json({ ok: true });
