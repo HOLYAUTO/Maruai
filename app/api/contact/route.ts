@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabase';
 // メール通知に使う環境変数（Resend https://resend.com を利用。Vercel の Environment Variables に設定）:
 //   RESEND_API_KEY    … Resend の API キー（未設定ならメールは送らない）
 //   CONTACT_MAIL_TO   … 受け取るアドレス（未設定なら CONTACT_MAIL_TO_DEFAULT）
-//   CONTACT_MAIL_FROM … 差出人。Resend でドメイン認証したアドレス（例: 丸愛装業 <info@maruai-sougyo.com>）
+//   CONTACT_MAIL_FROM … 差出人。Resend でドメイン認証したアドレス（例: 丸愛装業 <info@maruai-sougyou.com>）
 //                       未設定なら onboarding@resend.dev（この場合は Resend アカウントの登録アドレス宛にしか届かない）
 //
 // LINE 通知に使う環境変数（Vercel の Environment Variables に設定。コードやリポジトリには書かない）:
