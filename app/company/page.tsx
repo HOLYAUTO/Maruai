@@ -81,12 +81,13 @@ export default function CompanyPage() {
               ) : null}
               <div className={`rounded-card bg-plate border border-paper-3 shadow-card p-6 md:p-8 ${REP_PHOTO ? "mt-4" : ""}`}>
                 <div className="flex items-center gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="grid place-items-center w-16 h-16 rounded-full bg-ink text-plate-ink font-display font-bold text-2xl"
-                  >
-                    丸
-                  </span>
+                  <img
+                    src="/images/maruai/logo-mark.png"
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="shrink-0 w-16 h-16"
+                  />
                   <div>
                     <p className="text-sm text-ink-2">株式会社 丸愛装業　代表取締役</p>
                     <p className="mt-1 font-display font-bold text-[1.875rem] leading-tight text-ink tracking-[0.08em]">小林 力也</p>
