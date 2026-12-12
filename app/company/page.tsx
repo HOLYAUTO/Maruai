@@ -24,15 +24,50 @@ const CORP: [string, React.ReactNode][] = [
   ['受付時間', '平日 9:00〜18:00'],
   ['施工内容', '外壁塗装・屋根塗装・コーキング・防水工事'],
   ['対応エリア', '阿見町・牛久市・土浦市・つくば市・取手市・龍ケ崎市（60分圏内）'],
-  ['保有資格', '1級塗装技能士（建築塗装作業）　代表取締役 小林 力也'],
+  [
+    '保有資格',
+    <>
+      1級塗装技能士（建築塗装作業）　代表取締役 小林 力也
+      <span className="block">合格通知番号：08-0029（令和8年10月2日 合格）</span>
+    </>,
+  ],
   [
     '登録',
     <>
       株式会社日本住宅保証検査機構（JIO）「リフォームかし保険」登録事業者
-      <span className="block">登録事業者番号：A8102981</span>
+      <span className="block">登録事業者番号：A8102981（登録期間 2026年7月〜2027年7月末日）</span>
     </>,
   ],
   ['所属', '一般社団法人 全国優良リフォーム 会員'],
+];
+
+// 資格・登録。賞状・証書を新しく受けたら、ここに1件ずつ足す（名称・番号・日付は証書の記載どおりに）。
+const CREDENTIALS: {
+  icon: string;
+  issuer: string;
+  name: string;
+  rows: [string, string][];
+}[] = [
+  {
+    icon: 'ri-award-line',
+    issuer: '国家資格（技能検定）',
+    name: '1級塗装技能士（建築塗装作業）',
+    rows: [
+      ['合格通知番号', '08-0029'],
+      ['合格日', '令和8年10月2日'],
+      ['取得者', '代表取締役 小林 力也'],
+    ],
+  },
+  {
+    icon: 'ri-shield-check-line',
+    issuer: '株式会社日本住宅保証検査機構（JIO）',
+    name: 'リフォームかし保険 登録事業者',
+    rows: [
+      ['登録事業者番号', 'A8102981'],
+      ['登録年月日', '2026年7月16日'],
+      ['登録期間', '2026年7月〜2027年7月末日'],
+    ],
+  },
 ];
 
 // 代表の写真。用意できたら public/images/ に置いてパスを入れると、プロフィール枠の代わりに写真を表示する。
@@ -47,7 +82,7 @@ const REP_POINTS = [
   { icon: 'ri-map-pin-time-line', text: 'すぐ駆けつけられる60分圏内に限定して施工' },
 ];
 
-// 構成：PageHero → 代表挨拶（プロフィールのカード ＋ 挨拶文）→ 会社概要（表 ＋ 所在地の地図）
+// 構成：PageHero → 代表挨拶（プロフィールのカード ＋ 挨拶文）→ 資格と登録（証書の名称・番号）→ 会社概要（表 ＋ 所在地の地図）
 export default function CompanyPage() {
   return (
     <main className="relative">
@@ -81,12 +116,13 @@ export default function CompanyPage() {
               ) : null}
               <div className={`rounded-card bg-plate border border-paper-3 shadow-card p-6 md:p-8 ${REP_PHOTO ? "mt-4" : ""}`}>
                 <div className="flex items-center gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="grid place-items-center w-16 h-16 rounded-full bg-ink text-plate-ink font-display font-bold text-2xl"
-                  >
-                    丸
-                  </span>
+                  <img
+                    src="/images/maruai/logo-mark.png"
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="shrink-0 w-16 h-16"
+                  />
                   <div>
                     <p className="text-sm text-ink-2">株式会社 丸愛装業　代表取締役</p>
                     <p className="mt-1 font-display font-bold text-[1.875rem] leading-tight text-ink tracking-[0.08em]">小林 力也</p>
@@ -129,8 +165,39 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* 会社概要：表と、所在地の地図 */}
+      {/* 資格・登録：証書に書かれた名称と番号 */}
       <section className="bg-paper-2 border-t border-paper-3 py-[var(--section-gap)]">
+        <div className="container">
+          <p className="eyebrow">Certification</p>
+          <h2 className="mt-4">資格と登録</h2>
+          <ul className="mt-[var(--space-2xl)] grid grid-cols-1 md:grid-cols-2 gap-6">
+            {CREDENTIALS.map((c) => (
+              <li key={c.name} className="rounded-card bg-plate border border-paper-3 shadow-card p-5 md:p-8">
+                <div className="flex items-start gap-4">
+                  <span aria-hidden="true" className="shrink-0 grid place-items-center w-12 h-12 rounded-full bg-paper-2">
+                    <i className={`${c.icon} text-2xl text-accent`}></i>
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm text-ink-2">{c.issuer}</p>
+                    <p className="mt-1 font-display font-bold text-title text-ink leading-snug">{c.name}</p>
+                  </div>
+                </div>
+                <dl className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 sm:gap-x-8 gap-y-2 border-t border-paper-3 pt-5 text-sm sm:text-[0.9375rem]">
+                  {c.rows.map(([k, v]) => (
+                    <div key={k} className="contents">
+                      <dt className="text-ink-2 whitespace-nowrap">{k}</dt>
+                      <dd className="m-0 font-medium text-ink tabular-nums">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 会社概要：表と、所在地の地図 */}
+      <section className="bg-paper border-t border-paper-3 py-[var(--section-gap)]">
         <div className="container">
           <p className="eyebrow">Profile</p>
           <h2 className="mt-4">どこの、どんな会社？</h2>

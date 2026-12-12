@@ -13,6 +13,8 @@ export const localBusinessJsonLd = {
   '@id': `${SITE}/#business`,
   name: '株式会社 丸愛装業',
   url: `${SITE}/`,
+  logo: `${SITE}/logo.png`,
+  image: `${SITE}/logo.png`,
   telephone: '+81-29-886-7913',
   faxNumber: '+81-29-886-5499',
   priceRange: '¥¥',

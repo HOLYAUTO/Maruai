@@ -124,7 +124,7 @@ export default async function PostDetail({ params }: { params: Promise<{ slug: s
           <aside className="lg:col-span-4 min-w-0">
             <div className="lg:sticky lg:top-[108px] rounded-card bg-plate border border-paper-3 p-5 md:p-6 flex flex-col gap-4">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="grid place-items-center w-12 h-12 rounded-full bg-ink text-plate-ink font-display font-bold text-xl">丸</span>
+                <img src="/images/maruai/logo-mark.png" alt="" width={48} height={48} className="shrink-0 w-12 h-12" />
                 <div>
                   <p className="text-xs text-ink-2">茨城県阿見町の塗装店</p>
                   <p className="font-display font-bold text-[1.125rem] text-ink">株式会社 丸愛装業</p>

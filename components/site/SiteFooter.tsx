@@ -49,12 +49,13 @@ export function SiteFooter() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-12">
             <div className="lg:col-span-5">
               <p className="flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="grid place-items-center w-11 h-11 rounded-full bg-plate-ink text-ink font-display font-bold text-xl leading-none"
-                >
-                  丸
-                </span>
+                <img
+                  src="/images/maruai/logo-mark.png"
+                  alt=""
+                  width={44}
+                  height={44}
+                  className="shrink-0 w-11 h-11"
+                />
                 <span className="flex flex-col leading-none">
                   <span className="font-display font-bold text-[1.625rem] tracking-[0.08em]">株式会社 丸愛装業</span>
                   <span className="mt-1.5 text-[0.6875rem] font-bold tracking-[0.22em] opacity-70">MARUAI SOUGYO CO., LTD.</span>
