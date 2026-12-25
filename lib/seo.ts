@@ -2,10 +2,12 @@
 import type { City } from './content';
 import type { Faq } from './faq';
 
-export const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.maruai-sougyo.com';
+// 正式なURL（www.丸愛装業.com の Punycode 表記）。canonical・OGP・sitemap・JSON-LD に使う。
+export const SITE = 'https://www.xn--qiq537bu6f9z7a.com';
 
-// 本番だけ index 許可。staging/preview は noindex にして勝手なインデックスを防ぐ。
-export const IS_PRODUCTION = process.env.NEXT_PUBLIC_SITE_ENV === 'production';
+// Vercel の本番（VERCEL_ENV は Vercel が自動で入れる）だけ index 許可。
+// プレビューとローカルは noindex にして勝手なインデックスを防ぐ。
+export const IS_PRODUCTION = process.env.VERCEL_ENV === 'production';
 
 export const localBusinessJsonLd = {
   '@context': 'https://schema.org',

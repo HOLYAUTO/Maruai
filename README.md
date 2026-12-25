@@ -23,7 +23,7 @@ npm run dev
 
 ### 1. 環境変数（.env.local）
 - `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `NEXT_PUBLIC_SITE_URL`（本番ドメイン。メタ・OGP・sitemap・JSON-LDの絶対URLに使用）
+- 本番ドメインと検索エンジンへの公開は環境変数ではなく `lib/seo.ts` で決める（Vercel の本番だけ index 許可）
 - `RESEND_API_KEY` / `CONTACT_MAIL_TO` / `CONTACT_MAIL_FROM`（お問い合わせのメール通知。宛先の既定は rky.7922softbank.jp@gmail.com）
 - `LINE_CHANNEL_ACCESS_TOKEN` / `LINE_NOTIFY_TO`（お問い合わせの LINE 通知）
 
