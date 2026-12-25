@@ -60,12 +60,13 @@ export function Navbar() {
             aria-label="株式会社 丸愛装業 トップへ"
             className="flex items-center gap-2.5 sm:gap-3 no-underline text-ink min-w-0 sm:shrink-0"
           >
-            <span
-              aria-hidden="true"
-              className="shrink-0 grid place-items-center w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full bg-ink text-plate-ink font-display font-bold text-lg lg:text-xl leading-none"
-            >
-              丸
-            </span>
+            <img
+              src="/images/maruai/logo-mark.png"
+              alt=""
+              width={44}
+              height={44}
+              className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11"
+            />
             <span className="flex flex-col leading-none min-w-0">
               <span className="font-display font-bold text-[1.25rem] sm:text-[1.375rem] lg:text-[1.625rem] whitespace-nowrap">丸愛装業</span>
               <span className="mt-1.5 text-[0.5625rem] sm:text-[0.625rem] lg:text-[0.6875rem] font-bold text-muted whitespace-nowrap truncate">
