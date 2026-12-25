@@ -1,5 +1,5 @@
 import { PHOTO_CREDITS } from '@/lib/photoCredits';
-// フッター：朱の問い合わせ帯と、紺の地に会社情報・メニュー・写真の出典
+// フッター：緑の問い合わせ帯と、紺の地に会社情報・メニュー・写真の出典
 const SITE_LINKS = [
   { label: "HOME", href: "/" },
   { label: "サービス", href: "/services" },
@@ -15,7 +15,7 @@ const SITE_LINKS = [
 export function SiteFooter() {
   return (
     <>
-      {/* 問い合わせの帯：朱の面に、電話と見積もりの2つの入口 */}
+      {/* 問い合わせの帯：緑の面に、電話と見積もりの2つの入口 */}
       <section aria-label="お問い合わせ" className="bg-accent text-accent-ink">
         <div className="container py-[var(--space-2xl)] grid grid-cols-1 xl:grid-cols-12 gap-x-8 gap-y-8 items-center">
           <div className="xl:col-span-6">
@@ -36,7 +36,6 @@ export function SiteFooter() {
               </span>
             </a>
             <a href="/#contact" className="btn btn--on-ink min-h-[72px] px-8 text-base">
-              <i className="ri-mail-line text-xl" aria-hidden="true"></i>
               メールで問い合わせる
             </a>
           </div>
@@ -98,14 +97,12 @@ export function SiteFooter() {
                 {SITE_LINKS.map((link) => (
                   <li key={link.href}>
                     <a href={link.href} className="inline-flex items-center gap-1 no-underline opacity-90 hover:opacity-100 hover:underline whitespace-nowrap">
-                      <i className="ri-arrow-right-s-line opacity-60" aria-hidden="true"></i>
                       {link.label}
                     </a>
                   </li>
                 ))}
                 <li>
                   <a href="/privacy" className="inline-flex items-center gap-1 no-underline opacity-90 hover:opacity-100 hover:underline">
-                    <i className="ri-arrow-right-s-line opacity-60" aria-hidden="true"></i>
                     プライバシーポリシー
                   </a>
                 </li>

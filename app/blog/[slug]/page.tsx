@@ -98,7 +98,6 @@ export default async function PostDetail({ params }: { params: Promise<{ slug: s
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <PostDate iso={p.published_at} />
                 <span className="inline-flex items-center gap-1.5 text-sm text-ink-2">
-                  <i className="ri-quill-pen-line text-muted" aria-hidden="true"></i>
                   株式会社 丸愛装業
                 </span>
               </div>
@@ -132,7 +131,6 @@ export default async function PostDetail({ params }: { params: Promise<{ slug: s
               <p className="text-[0.9375rem] text-ink-2 leading-relaxed">うちの家の場合はどうなのか、気になったらお気軽に。診断・お見積もりは無料です。</p>
               <div className="grid gap-3">
                 <a href="/#simulation" className="btn btn--primary w-full">
-                  <i className="ri-calculator-line text-xl" aria-hidden="true"></i>
                   うちの場合の概算を見る
                 </a>
                 <a href="tel:029-886-7913" className="btn btn--secondary w-full font-figure">
@@ -152,7 +150,6 @@ export default async function PostDetail({ params }: { params: Promise<{ slug: s
               <h2 className="text-title">ほかのコラム</h2>
               <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-bold no-underline hover:text-accent">
                 コラムをすべて見る
-                <i className="ri-arrow-right-line" aria-hidden="true"></i>
               </Link>
             </div>
             <ul role="list" className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -1,4 +1,4 @@
-/* Design: corporate × 職人 (2026-11-18). See design.md. One typeface (BIZ UDPGothic), navy + 朱, soft cards.
+/* Design: corporate × 職人 (2026-11-18). See design.md. One typeface (BIZ UDPGothic), logo green + navy, ruled lines instead of cards.
  * The earlier Hallmark Formwork stamp is retired; .hallmark/ keeps its record. */
 @import "./tokens.css";
 
@@ -42,8 +42,8 @@
   /* photographs: natural colour, no filter */
 }
 
-@media (max-width: 60rem) { :root { --space-2xl: 48px; --space-3xl: 64px; --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
-@media (max-width: 40rem) { :root { --space-xl: 32px; --space-2xl: 40px; --space-3xl: 48px; --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (max-width: 60rem) { :root { --space-2xl: 48px; --space-3xl: 64px; --gutter: 24px; --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 96px; } }
+@media (max-width: 40rem) { :root { --space-xl: 32px; --space-2xl: 40px; --space-3xl: 48px; --gutter: 16px; --section-gap-s: 48px; --section-gap: 60px; --section-gap-l: 72px; --gap-columns: 16px; } }
 @media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
 /* ---------------------------------------------------------------------
@@ -54,7 +54,7 @@
   .grained { position: relative; isolation: isolate; }
   .grained > * { position: relative; z-index: 2; }
 
-  /* ボタン：朱の主ボタンと、白地に紺の枠の副ボタン */
+  /* ボタン：緑の主ボタンと、白地に紺の枠の副ボタン */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
     min-height: 52px; padding: 0 28px; border: 1px solid transparent; border-radius: var(--radius-control);
@@ -66,7 +66,7 @@
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; translate: none; }
   .btn[aria-busy="true"] { cursor: progress; }
   .btn:active { translate: 0 1px; }
-  .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--color-accent) 70%, transparent); }
+  .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
   .btn--primary:hover { background: var(--color-accent-deep); }
   .btn--secondary { background: var(--color-plate); color: var(--color-ink); border-color: color-mix(in oklab, var(--color-ink) 35%, transparent); }
   .btn--secondary:hover { border-color: var(--color-ink); background: var(--color-paper-2); }
@@ -80,10 +80,10 @@
   .link:hover { color: var(--color-accent); text-decoration-color: currentColor; }
   .link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-  /* カード（旧 plate）：白地、細い枠、やわらかい影 */
+  /* 囲み（旧 plate）：白地と細い枠だけ */
   .plate { background: var(--color-plate); border: 1px solid var(--color-paper-3); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 
-  /* 写真：角を少し丸め、枠は付けない */
+  /* 写真：角も丸めず、枠も付けない */
   .photo { border-radius: var(--radius-card); overflow: hidden; }
 
   /* 入力欄 */

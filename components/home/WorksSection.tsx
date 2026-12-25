@@ -11,22 +11,19 @@ export default async function WorksSection() {
     <section id="works" className="bg-paper py-[var(--section-gap)]">
       <div className="container">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h2>どんな家を、塗ってきた？</h2>
-          </div>
-          <Link href="/works" className="btn btn--secondary">
+          <h2>最近の施工事例</h2>
+          <Link href="/works" className="link font-bold">
             施工事例をすべて見る
-            <i className="ri-arrow-right-line" aria-hidden="true"></i>
           </Link>
         </div>
 
-        <ul role="list" className="mt-[var(--space-2xl)] grid grid-cols-1 md:grid-cols-3 gap-6">
+        <ul role="list" className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* スマホは2件、タブレット以上は3件 */}
           {works.map((ex, i) => (
             <li key={ex.id} className={i >= 2 ? "hidden md:block" : undefined}>
               <Link
                 href={`/works/${ex.id}`}
-                className="group flex flex-col h-full rounded-card bg-plate border border-paper-3 p-5 no-underline text-ink hover:border-ink hover:shadow-card transition-shadow"
+                className="group flex flex-col h-full rounded-card bg-plate border border-paper-3 p-5 no-underline text-ink hover:border-ink"
               >
                 <WorkLocator location={ex.location} />
                 <div className="mt-4 flex items-center justify-between gap-3">

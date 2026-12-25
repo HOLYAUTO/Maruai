@@ -105,7 +105,6 @@ export function Navbar() {
               onClick={(e) => handleNavClick(e, "/#contact")}
               className="btn btn--primary hidden sm:inline-flex min-h-[46px] px-5 text-[0.9375rem]"
             >
-              <i className="ri-mail-line" aria-hidden="true"></i>
               無料見積もり
             </a>
             <button
@@ -134,7 +133,6 @@ export function Navbar() {
                     className="flex items-center justify-between min-h-[54px] text-base font-medium text-ink no-underline"
                   >
                     {link.label}
-                    <i className="ri-arrow-right-s-line text-muted" aria-hidden="true"></i>
                   </a>
                 </li>
               ))}
@@ -145,7 +143,6 @@ export function Navbar() {
                 onClick={(e) => handleNavClick(e, "/#contact")}
                 className="btn btn--primary w-full"
               >
-                <i className="ri-mail-line" aria-hidden="true"></i>
                 無料見積もり
               </a>
               <a href="tel:029-886-7913" className="btn btn--secondary w-full font-figure">

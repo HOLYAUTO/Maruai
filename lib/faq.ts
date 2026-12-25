@@ -2,10 +2,10 @@
 export type Faq = { q: string; a: string; cat: FaqCategory };
 
 export type FaqCategory = 'cost' | 'work' | 'area';
-export const FAQ_CATEGORIES: { key: FaqCategory; label: string; icon: string }[] = [
-  { key: 'cost', label: '費用・お支払い', icon: 'ri-wallet-3-line' },
-  { key: 'work', label: '工事について', icon: 'ri-paint-brush-line' },
-  { key: 'area', label: '対応エリア', icon: 'ri-map-pin-2-line' },
+export const FAQ_CATEGORIES: { key: FaqCategory; label: string }[] = [
+  { key: 'cost', label: '費用・お支払い' },
+  { key: 'work', label: '工事について' },
+  { key: 'area', label: '対応エリア' },
 ];
 
 export const FAQS: Faq[] = [

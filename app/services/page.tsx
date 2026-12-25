@@ -1,3 +1,4 @@
+import { StepList } from '@/components/site/StepList';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SERVICE_LIST } from '@/lib/services';
@@ -31,21 +32,21 @@ export default function ServicesPage() {
   return (
     <main className="relative">
       <PageHero
-        title="外壁・屋根の、何を頼める？"
+        title="頼める工事と費用"
         description="外壁塗装・屋根塗装・コーキング・防水工事。塗装工事をお考えなら、もう一社お見積もりを取りませんか。"
       />
 
       {/* Rows：名前と費用を1〜5列、説明とサインを6〜12列。行の間は細い罫 */}
       <section className="bg-paper pb-[var(--section-gap)]">
-        <div className="container grid gap-6">
+        <div className="container">
           {SERVICE_LIST.map((s) => (
             <article
               key={s.slug}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 rounded-card bg-plate border border-paper-3 p-6 md:p-10"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 py-10 md:py-14 border-b border-paper-3 first:pt-0"
             >
               <div className="lg:col-span-5">
                 <h2>{splitName(s.name)}</h2>
-                <p className="mt-3 inline-flex items-center gap-2 rounded-control bg-paper-2 px-3 py-1.5 text-sm font-bold text-ink tabular-nums"><i className="ri-price-tag-3-line text-accent" aria-hidden="true"></i>{s.priceFrom}</p>
+                <p className="mt-2 text-base font-bold text-accent tabular-nums">{s.priceFrom}</p>
                 {s.image ? (
                   <figure className="mt-8 m-0">
                     <div
@@ -61,17 +62,15 @@ export default function ServicesPage() {
               </div>
               <div className="lg:col-span-7">
                 <p className="lead">{s.lead}</p>
-                <ul className="mt-6 grid gap-2">
+                <ul className="mt-6 list-disc pl-5 space-y-1.5 marker:text-accent">
                   {s.symptoms.map((sym) => (
-                    <li key={sym} className="flex items-start gap-3 rounded-control bg-paper-2 px-4 py-3 text-[0.9375rem] text-ink">
-                      <i className="ri-checkbox-circle-fill text-xl leading-6 text-accent" aria-hidden="true"></i>
+                    <li key={sym} className="text-base text-ink">
                       <span>{sym}</span>
                     </li>
                   ))}
                 </ul>
                 <Link href={`/services/${s.slug}`} className="btn btn--secondary mt-6 whitespace-nowrap">
                   <span className="visually-hidden">{s.name}を</span>詳しく見る
-                  <i className="ri-arrow-right-line" aria-hidden="true"></i>
                 </Link>
               </div>
             </article>
@@ -79,12 +78,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 補足の2項：アイコン付きのカード */}
+      {/* 補足の2項 */}
       <section className="bg-paper-2 border-y border-paper-3 py-[var(--section-gap-s)]">
-        <div className="container grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-card bg-plate border border-paper-3 p-6 md:p-8">
-            <span className="grid place-items-center w-12 h-12 rounded-full bg-ink text-plate-ink" aria-hidden="true"><i className="ri-drop-line text-2xl"></i></span>
-            <h3 className="mt-4">高圧洗浄だけでもOK</h3>
+        <div className="container grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+          <div>
+            <h3>高圧洗浄だけでもOK</h3>
             <p className="mt-3 flex items-baseline gap-1.5 font-figure font-bold text-ink tabular-nums">
               <span className="text-[2.75rem] leading-none">2</span>
               <span className="font-display text-xl">万円</span>
@@ -94,9 +92,8 @@ export default function ServicesPage() {
               外構・駐車場・カーポートの高圧洗浄（100㎡まで）<strong className="font-bold text-ink">税込2万円</strong>。塗装をご契約のお客様は無償で実施します。
             </p>
           </div>
-          <div className="rounded-card bg-plate border border-paper-3 p-6 md:p-8">
-            <span className="grid place-items-center w-12 h-12 rounded-full bg-accent text-accent-ink" aria-hidden="true"><i className="ri-umbrella-line text-2xl"></i></span>
-            <h3 className="mt-4">火災保険の活用診断</h3>
+          <div>
+            <h3>火災保険の活用診断</h3>
             <p className="mt-3 text-[0.9375rem] text-ink-2">
               風・雨・雪・雹などによる外壁・屋根の被害は、火災保険の<strong className="font-bold text-ink">風災補償</strong>の対象になる場合があります。診断は無料です。
             </p>
@@ -104,21 +101,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ご依頼の流れ：アイコンと番号の5ステップ */}
+      {/* ご依頼の流れ：番号付きの一覧 */}
       <section className="bg-paper py-[var(--section-gap)]">
         <div className="container">
           <h2>無理な営業は、一切しません。</h2>
-          <ol className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {FLOW.map((f, i) => (
-              <li key={f.t} className="rounded-card bg-plate border border-paper-3 p-5">
-                <div className="flex items-center gap-3">
-                  <span className="grid place-items-center w-10 h-10 rounded-full bg-accent text-accent-ink font-figure font-bold" aria-hidden="true">{i + 1}</span>
-                  <h3 className="text-[1.1875rem]">{f.t}</h3>
-                </div>
-                <p className="mt-3 text-sm text-ink-2 leading-relaxed">{f.d}</p>
-              </li>
-            ))}
-          </ol>
+          <StepList steps={FLOW} className="mt-10" />
         </div>
       </section>
     </main>

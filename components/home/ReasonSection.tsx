@@ -1,55 +1,49 @@
-// 塗り替えどき：築年数のタイムライン、劣化サインのカード、無料診断・火災保険
+// 塗り替えどき：築年数の目安、劣化サインの一覧表、無料診断・火災保険
 const reasons = [
   {
     title: "外壁のはがれ",
-    icon: "ri-layout-masonry-line",
     severity: "危険",
     desc: "塗膜が浮き、ひび割れ、めくれが発生。放置すると雨水が内部に侵入し、建物の構造材が腐食する恐れがあります。",
-    consequence: ["放置", "雨水浸入", "柱・梁の腐食"],
+    consequence: "雨水浸入から、柱・梁の腐食へ",
   },
   {
     title: "白い粉がつく",
-    icon: "ri-hand-coin-line",
     severity: "注意",
     desc: "触ると白い粉が手につく「チョーキング現象」。塗膜が劣化して、防水性が落ちてきたサインです。",
-    consequence: ["放置", "防水性喪失", "外壁内部の劣化"],
+    consequence: "防水性喪失から、外壁内部の劣化へ",
   },
   {
     title: "ひび割れ",
-    icon: "ri-flashlight-line",
     severity: "危険",
     desc: "外壁にできたクラック（ひび割れ）から雨水が侵入。冬場は凍結膨張でさらに亀裂が拡大し、建物の寿命を縮めます。",
-    consequence: ["放置", "亀裂拡大", "構造躯体の損傷"],
+    consequence: "亀裂拡大から、構造躯体の損傷へ",
   },
   {
     title: "カビ・コケ・染み",
-    icon: "ri-plant-line",
     severity: "注意",
     desc: "外壁に出たカビやコケは見た目を損ねます。湿気の多い北側に出やすい傾向です。",
-    consequence: ["放置", "美観損失", "資産価値の低下"],
+    consequence: "美観損失から、資産価値の低下へ",
   },
 ];
 
 export default function ReasonSection() {
   return (
-    <section id="reason" className="bg-paper-2 border-y border-paper-3 py-[var(--section-gap)]">
+    <section id="reason" className="bg-paper py-[var(--section-gap)]">
       <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-6 items-end">
-          <div className="md:col-span-6"><h2>築7〜10年、塗り替えどき？</h2></div>
-          <p className="lead md:col-span-6">
-            7〜10年メンテナンスをしていないお家は、以下のような劣化サインが出始めている可能性があります。早めの対処が、結果的に費用を抑える近道です。
-          </p>
-        </div>
+        <h2>築7〜10年が、塗り替えの目安です</h2>
+        <p className="lead mt-4">
+          7〜10年メンテナンスをしていないお家は、下のような傷みが出始めているかもしれません。早めに直すほうが、結果的に費用を抑えられます。
+        </p>
 
-        {/* 築年数のタイムライン：0年 → 7〜10年（塗り替えどき） → それ以降（劣化が進む） */}
-        <figure className="mt-[var(--space-2xl)] m-0 rounded-card bg-plate border border-paper-3 p-6 md:p-10">
-          <figcaption className="font-display font-bold text-title text-ink">築年数と、外壁の状態の目安</figcaption>
-          <div className="mt-10 relative" aria-hidden="true">
+        {/* 築年数の目安：0年 → 7〜10年（塗り替えどき） → それ以降（劣化が進む） */}
+        <figure className="mt-10 m-0">
+          <figcaption className="visually-hidden">築年数と、外壁の状態の目安</figcaption>
+          <div className="relative" aria-hidden="true">
             {/* 帯：0〜7年 きれい / 7〜10年 塗り替えどき / 10年〜 劣化が進む */}
-            <div className="flex h-3 rounded-full overflow-hidden gap-[2px]">
-              <div className="w-[46.6%] bg-[oklch(82%_0.05_160)]"></div>
+            <div className="flex h-5 gap-[2px]">
+              <div className="w-[46.6%] bg-[oklch(87%_0.05_173)]"></div>
               <div className="w-[20%] bg-accent"></div>
-              <div className="flex-1 bg-[oklch(40%_0.035_255)]"></div>
+              <div className="flex-1 bg-[oklch(62%_0.015_255)]"></div>
             </div>
             {/* 目盛り */}
             <div className="relative h-8 mt-2 text-sm font-figure font-bold text-ink-2 tabular-nums">
@@ -77,76 +71,41 @@ export default function ReasonSection() {
           <p className="visually-hidden">築0〜7年はまだきれい、7〜10年は劣化サインが出始める塗り替えどき、10年を過ぎると劣化が進み補修費がかさみます。</p>
         </figure>
 
-        {/* 劣化サイン：アイコン付きのカード4枚 */}
-        <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        {/* 劣化サイン：症状ごとに、状態と放置した場合を横に並べる */}
+        <ul className="mt-14 border-t border-ink">
           {reasons.map((r) => (
-            <li key={r.title} className="flex flex-col rounded-card bg-plate border border-paper-3 p-6">
-              <div className="flex items-start justify-between gap-3">
-                <span className="grid place-items-center w-14 h-14 rounded-full bg-paper-2 text-ink" aria-hidden="true">
-                  <i className={`${r.icon} text-[1.75rem]`}></i>
-                </span>
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
-                    r.severity === "危険" ? "bg-accent text-accent-ink" : "bg-[oklch(92%_0.06_85)] text-ink"
-                  }`}
-                >
-                  <i className={r.severity === "危険" ? "ri-error-warning-fill" : "ri-information-fill"} aria-hidden="true"></i>
-                  {r.severity}
-                </span>
-              </div>
-              <h3 className="mt-5 text-[1.375rem]">{r.title}</h3>
-              <p className="mt-3 text-[0.9375rem] text-ink-2 leading-relaxed">{r.desc}</p>
-              {/* 放置するとどうなるか：矢印でつないだ流れ */}
-              <div className="mt-auto pt-5">
-                <p className="text-xs font-bold text-muted">放置すると</p>
-                <ol className="mt-2 flex flex-wrap items-center gap-1.5 text-[0.8125rem] font-bold text-ink">
-                  {r.consequence.map((c, i) => (
-                    <li key={c} className="inline-flex items-center gap-1.5">
-                      {i > 0 && <i className="ri-arrow-right-line text-accent" aria-hidden="true"></i>}
-                      <span className={`rounded-[4px] px-2 py-1 ${i === r.consequence.length - 1 ? "bg-ink text-plate-ink" : "bg-paper-2"}`}>{c}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+            <li key={r.title} className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-2 py-6 border-b border-paper-3">
+              <h3 className="md:col-span-3 text-[1.25rem]">
+                {r.title}
+                <span className={`ml-3 text-sm whitespace-nowrap ${r.severity === "危険" ? "text-error" : "text-muted"}`}>{r.severity}</span>
+              </h3>
+              <p className="md:col-span-6 text-base text-ink-2">{r.desc}</p>
+              <p className="md:col-span-3 text-[0.9375rem] text-ink">
+                <span className="md:block text-sm text-muted">放っておくと</span>{" "}
+                {r.consequence}
+              </p>
             </li>
           ))}
         </ul>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-12 gap-6">
-          <div className="md:col-span-6 rounded-card bg-plate border border-paper-3 p-6 md:p-8">
-            <span className="grid place-items-center w-12 h-12 rounded-full bg-accent text-accent-ink" aria-hidden="true"><i className="ri-search-eye-line text-2xl"></i></span>
-            <h3 className="mt-4">まずは無料診断を</h3>
-            <p className="mt-1 label">お気軽にご相談ください</p>
-            <p className="mt-4 text-base text-ink-2">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12">
+          <div className="md:col-span-5">
+            <h3>気になるところは、無料で診断します</h3>
+            <p className="mt-3 text-base text-ink-2">
               外壁の傷みは、見えないところから進んでいることもあります。気になるところがあれば、まず見せてください。
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#contact" className="btn btn--secondary">
-                <i className="ri-chat-check-line text-xl" aria-hidden="true"></i>
-                無料相談を申し込む
-              </a>
-              <a href="tel:029-886-7913" className="link inline-flex items-center gap-1.5 min-h-[48px] font-figure text-lg">
-                <i className="ri-phone-line" aria-hidden="true"></i>
-                029-886-7913
-              </a>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href="#contact" className="btn btn--secondary">無料相談を申し込む</a>
+              <a href="tel:029-886-7913" className="link text-lg font-bold tabular-nums">029-886-7913</a>
             </div>
           </div>
 
-          <div className="md:col-span-6 rounded-card bg-plate border border-paper-3 p-6 md:p-8">
-            <span className="grid place-items-center w-12 h-12 rounded-full bg-ink text-plate-ink" aria-hidden="true"><i className="ri-umbrella-line text-2xl"></i></span>
-            <h3 className="mt-4">火災保険の活用もご提案</h3>
-            <p className="mt-4 text-base text-ink-2">外壁・屋根の修理には火災保険が適用されるケースがあります。</p>
-            <ul className="mt-4 space-y-2 text-base text-ink">
-              <li className="flex items-start gap-2">
-                <i className="ri-check-line mt-1 text-accent" aria-hidden="true"></i>
-                <span>風災保障が付帯している場合、台風・強風による損傷が補償対象に</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <i className="ri-check-line mt-1 text-accent" aria-hidden="true"></i>
-                <span>飛来物が外壁や屋根に衝突した突発的な事故も補償される可能性</span>
-              </li>
-            </ul>
-            <p className="mt-4 text-base font-bold text-ink">保険適用の可否も無料で診断します</p>
+          <div className="md:col-span-6 md:col-start-7">
+            <h3>火災保険が使えることもあります</h3>
+            <p className="mt-3 text-base text-ink-2">
+              風災補償が付いていれば、台風や強風による損傷が補償の対象になる場合があります。飛んできた物が外壁や屋根に当たった、突発的な事故も補償される可能性があります。
+            </p>
+            <p className="mt-3 text-base text-ink">保険が使えるかどうかも、無料で診断します。</p>
           </div>
         </div>
       </div>

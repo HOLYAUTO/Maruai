@@ -43,13 +43,13 @@ const CORP: [string, React.ReactNode][] = [
 
 // 資格・登録。賞状・証書を新しく受けたら、ここに1件ずつ足す（名称・番号・日付は証書の記載どおりに）。
 const CREDENTIALS: {
-  icon: string;
+  
   issuer: string;
   name: string;
   rows: [string, string][];
 }[] = [
   {
-    icon: 'ri-award-line',
+   
     issuer: '国家資格（技能検定）',
     name: '1級塗装技能士（建築塗装作業）',
     rows: [
@@ -59,7 +59,7 @@ const CREDENTIALS: {
     ],
   },
   {
-    icon: 'ri-shield-check-line',
+   
     issuer: '株式会社日本住宅保証検査機構（JIO）',
     name: 'リフォームかし保険 登録事業者',
     rows: [
@@ -76,10 +76,10 @@ const REP_PHOTO: string | null = null;
 
 // 写真がない間に表示する、代表の約束ごと（旧公式サイトに記載の内容）
 const REP_POINTS = [
-  { icon: 'ri-award-line', text: '国家資格 1級塗装技能士（建築塗装作業）' },
-  { icon: 'ri-team-line', text: '営業・下請けのいない完全自社施工' },
-  { icon: 'ri-user-star-line', text: 'ご相談からアフターフォローまで代表が担当' },
-  { icon: 'ri-map-pin-time-line', text: 'すぐ駆けつけられる60分圏内に限定して施工' },
+  { text: '国家資格 1級塗装技能士（建築塗装作業）' },
+  { text: '営業・下請けのいない完全自社施工' },
+  { text: 'ご相談からアフターフォローまで代表が担当' },
+  { text: 'すぐ駆けつけられる60分圏内に限定して施工' },
 ];
 
 // 構成：PageHero → 代表挨拶（プロフィールのカード ＋ 挨拶文）→ 資格と登録（証書の名称・番号）→ 会社概要（表 ＋ 所在地の地図）
@@ -100,9 +100,9 @@ export default function CompanyPage() {
       {/* 代表挨拶 */}
       <section className="bg-paper pb-[var(--section-gap)]">
         <div className="container">
-          <h2 className="max-w-none">どうして、独立したの？</h2>
+          <h2 className="max-w-none">代表挨拶</h2>
 
-          <div className="mt-[var(--space-2xl)] grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
             {/* 代表のプロフィール */}
             <div className="lg:col-span-5">
               {REP_PHOTO ? (
@@ -112,7 +112,7 @@ export default function CompanyPage() {
                   </div>
                 </figure>
               ) : null}
-              <div className={`rounded-card bg-plate border border-paper-3 shadow-card p-6 md:p-8 ${REP_PHOTO ? "mt-4" : ""}`}>
+              <div className={`border-t border-ink pt-6 ${REP_PHOTO ? "mt-4" : ""}`}>
                 <div className="flex items-center gap-4">
                   <img
                     src="/images/maruai/logo-mark.png"
@@ -126,10 +126,9 @@ export default function CompanyPage() {
                     <p className="mt-1 font-display font-bold text-[1.875rem] leading-tight text-ink">小林 力也</p>
                   </div>
                 </div>
-                <ul className="mt-6 grid gap-3">
+                <ul className="mt-6 border-t border-paper-3">
                   {REP_POINTS.map((p) => (
-                    <li key={p.text} className="flex items-center gap-3 rounded-control bg-paper-2 px-4 py-3 text-[0.9375rem] font-medium text-ink">
-                      <i className={`${p.icon} text-xl text-accent`} aria-hidden="true"></i>
+                    <li key={p.text} className="border-b border-paper-3 py-3 text-[0.9375rem] text-ink">
                       <span>{p.text}</span>
                     </li>
                   ))}
@@ -140,8 +139,7 @@ export default function CompanyPage() {
             {/* 挨拶文 */}
             <div className="lg:col-span-6 lg:col-start-7">
               <figure className="m-0 relative">
-                <i className="ri-double-quotes-l absolute -top-2 -left-1 text-5xl text-accent opacity-80" aria-hidden="true"></i>
-                <blockquote className="m-0 pl-12">
+                <blockquote className="m-0">
                   <p className="font-display font-bold text-[clamp(1.5rem,1.6vw+1rem,2.25rem)] leading-[1.5] text-ink [&>span]:inline-block">
                     <span>「期待しているよ」</span>
                     <br />
@@ -167,13 +165,10 @@ export default function CompanyPage() {
       <section className="bg-paper-2 border-t border-paper-3 py-[var(--section-gap)]">
         <div className="container">
           <h2>資格と登録</h2>
-          <ul className="mt-[var(--space-2xl)] grid grid-cols-1 md:grid-cols-2 gap-6">
+          <ul className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
             {CREDENTIALS.map((c) => (
-              <li key={c.name} className="rounded-card bg-plate border border-paper-3 shadow-card p-5 md:p-8">
+              <li key={c.name} className="border-t border-ink pt-6">
                 <div className="flex items-start gap-4">
-                  <span aria-hidden="true" className="shrink-0 grid place-items-center w-12 h-12 rounded-full bg-paper-2">
-                    <i className={`${c.icon} text-2xl text-accent`}></i>
-                  </span>
                   <div className="min-w-0">
                     <p className="text-sm text-ink-2">{c.issuer}</p>
                     <p className="mt-1 font-display font-bold text-title text-ink leading-snug">{c.name}</p>
@@ -196,19 +191,19 @@ export default function CompanyPage() {
       {/* 会社概要：表と、所在地の地図 */}
       <section className="bg-paper border-t border-paper-3 py-[var(--section-gap)]">
         <div className="container">
-          <h2>どこの、どんな会社？</h2>
+          <h2>会社の情報</h2>
 
-          <div className="mt-[var(--space-2xl)] grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-start">
-            <dl className="lg:col-span-7 rounded-card bg-plate border border-paper-3 overflow-hidden">
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-start">
+            <dl className="lg:col-span-7 border-t border-ink">
               {CORP.map(([k, v]) => (
-                <div key={String(k)} className="grid grid-cols-1 sm:grid-cols-[9em_minmax(0,1fr)] border-b border-paper-3 last:border-b-0">
-                  <dt className="px-5 pt-4 sm:py-4 sm:bg-paper-2 text-sm font-bold text-ink">{k}</dt>
-                  <dd className="m-0 px-5 pb-4 pt-1 sm:py-4 text-[0.9375rem] text-ink-2 tabular-nums">{v}</dd>
+                <div key={String(k)} className="grid grid-cols-1 sm:grid-cols-[9em_minmax(0,1fr)] border-b border-paper-3 ">
+                  <dt className="pt-4 sm:py-4 text-sm font-bold text-ink">{k}</dt>
+                  <dd className="m-0 pb-4 pt-1 sm:py-4 text-[0.9375rem] text-ink-2 tabular-nums">{v}</dd>
                 </div>
               ))}
-              <div className="grid grid-cols-1 sm:grid-cols-[9em_minmax(0,1fr)]">
-                <dt className="px-5 pt-4 sm:py-4 sm:bg-paper-2 text-sm font-bold text-ink">公式SNS</dt>
-                <dd className="m-0 px-5 pb-4 pt-1 sm:py-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
+              <div className="grid grid-cols-1 sm:grid-cols-[9em_minmax(0,1fr)] border-b border-paper-3">
+                <dt className="pt-4 sm:py-4 text-sm font-bold text-ink">公式SNS</dt>
+                <dd className="m-0 pb-4 pt-1 sm:py-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
                   <a href="https://line.me/ti/p/UxXZqXMSWE" target="_blank" rel="nofollow noopener noreferrer" className="link inline-flex items-center gap-1.5">
                     <i className="ri-line-fill" aria-hidden="true"></i>公式LINE
                   </a>
@@ -219,9 +214,8 @@ export default function CompanyPage() {
               </div>
             </dl>
 
-            <div className="lg:col-span-5 rounded-card bg-plate border border-paper-3 p-5 md:p-6">
+            <div className="lg:col-span-5">
               <p className="flex items-center gap-2 font-display font-bold text-title text-ink">
-                <i className="ri-map-pin-2-fill text-accent" aria-hidden="true"></i>
                 所在地
               </p>
               <WorkLocator location="茨城県阿見町" className="mt-4" />
@@ -236,7 +230,6 @@ export default function CompanyPage() {
                 rel="noopener noreferrer"
                 className="btn btn--secondary w-full mt-5"
               >
-                <i className="ri-map-2-line text-xl" aria-hidden="true"></i>
                 Googleマップで開く
               </a>
               <p className="mt-3 text-xs text-muted">地図：国土数値情報（行政区域データ）・国土地理院ベクトルタイルを加工して作成</p>
