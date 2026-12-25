@@ -15,7 +15,7 @@ const CORP: [string, React.ReactNode][] = [
   [
     '電話 / FAX',
     <>
-      029-886-7913 ／ FAX 029-886-5499
+      <span className="inline-block">029-886-7913 ／</span> <span className="inline-block">FAX 029-886-5499</span>
       <span className="mt-2 block text-sm text-muted">
         ※電話勧誘はお断りしています。弊社では電話勧誘による契約は締結いたしません。特定商取引に関する法律 第17条により、再勧誘は禁止されています。
       </span>
@@ -52,7 +52,6 @@ export default function CompanyPage() {
   return (
     <main className="relative">
       <PageHero
-        eyebrow="Company"
         title="会社概要"
         description={
           // 文節ごとに inline-block にして「へ。」だけが次の行に落ちないようにする
@@ -66,8 +65,7 @@ export default function CompanyPage() {
       {/* 代表挨拶 */}
       <section className="bg-paper pb-[var(--section-gap)]">
         <div className="container">
-          <p className="eyebrow">Message</p>
-          <h2 className="mt-4 max-w-none">どうして、独立したの？</h2>
+          <h2 className="max-w-none">どうして、独立したの？</h2>
 
           <div className="mt-[var(--space-2xl)] grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
             {/* 代表のプロフィール */}
@@ -89,7 +87,7 @@ export default function CompanyPage() {
                   </span>
                   <div>
                     <p className="text-sm text-ink-2">株式会社 丸愛装業　代表取締役</p>
-                    <p className="mt-1 font-display font-bold text-[1.875rem] leading-tight text-ink tracking-[0.08em]">小林 力也</p>
+                    <p className="mt-1 font-display font-bold text-[1.875rem] leading-tight text-ink">小林 力也</p>
                   </div>
                 </div>
                 <ul className="mt-6 grid gap-3">
@@ -122,7 +120,7 @@ export default function CompanyPage() {
               </div>
               <p className="mt-8 flex items-center justify-end gap-3 text-sm text-ink-2">
                 株式会社 丸愛装業　代表取締役
-                <span className="font-display font-bold text-[1.5rem] text-ink tracking-[0.12em]">小林 力也</span>
+                <span className="font-display font-bold text-[1.5rem] text-ink">小林 力也</span>
               </p>
             </div>
           </div>
@@ -132,8 +130,7 @@ export default function CompanyPage() {
       {/* 会社概要：表と、所在地の地図 */}
       <section className="bg-paper-2 border-t border-paper-3 py-[var(--section-gap)]">
         <div className="container">
-          <p className="eyebrow">Profile</p>
-          <h2 className="mt-4">どこの、どんな会社？</h2>
+          <h2>どこの、どんな会社？</h2>
 
           <div className="mt-[var(--space-2xl)] grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-start">
             <dl className="lg:col-span-7 rounded-card bg-plate border border-paper-3 overflow-hidden">

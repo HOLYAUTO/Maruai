@@ -35,7 +35,6 @@ export default function PricePage() {
   return (
     <main className="relative">
       <PageHero
-        eyebrow="Price"
         title="外壁塗装、いくらかかる？"
         description="守りたい年数で選べる、明確な料金。シミュレーターでその場で概算も出せます。"
       />
@@ -43,7 +42,7 @@ export default function PricePage() {
       <section className="bg-paper pb-[var(--section-gap)]">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10">
-            <div className="lg:col-span-5"><p className="eyebrow">Plan</p><h2 className="mt-4">守りたい年数で、選べる。</h2></div>
+            <div className="lg:col-span-5"><h2>守りたい年数で、選べる。</h2></div>
 
             <p className="lg:col-span-7 lead self-end">
               グレードが上がるほど、塗り替えまでの期間が長くなります。次の塗り替えまで何年持たせたいかで選ぶのがおすすめです。
@@ -84,7 +83,7 @@ export default function PricePage() {
                   <li key={g.jp} className="grid grid-cols-1 md:grid-cols-[170px_1fr_1fr] gap-x-8 gap-y-3 py-4 border-b border-paper-3 last:border-b-0">
                     <div className="flex md:flex-col items-baseline md:items-start justify-between gap-1">
                       <span className="font-display font-bold text-[1.25rem] text-ink whitespace-nowrap">{g.jp.replace('塗装', '')}</span>
-                      <span className="text-accent text-sm tracking-[0.15em]">
+                      <span className="text-accent text-sm">
                         {'★'.repeat(g.stars)}
                         <span className="text-paper-3">{'★'.repeat(5 - g.stars)}</span>
                       </span>

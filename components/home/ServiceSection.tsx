@@ -46,8 +46,7 @@ export default function ServiceSection() {
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-end">
             <div className="lg:col-span-6">
-              <p className="eyebrow">Service</p>
-              <h2 className="mt-4">外壁も屋根も、防水も頼める？</h2>
+              <h2>外壁も屋根も、防水も頼める？</h2>
             </div>
             <p className="lead lg:col-span-6">
               外壁塗装・屋根塗装・コーキング・防水工事を、どれも自社の職人が施工します。下請けに出さないので、中間マージンはかかりません。
@@ -55,7 +54,7 @@ export default function ServiceSection() {
           </div>
 
           <ul className="mt-[var(--space-2xl)] grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-            {services.map((s, i) => (
+            {services.map((s) => (
               <li key={s.title}>
                 <a
                   href={s.href}
@@ -70,8 +69,7 @@ export default function ServiceSection() {
                     />
                   </div>
                   <div className="flex flex-col flex-1 p-6">
-                    <p className="font-figure text-sm font-bold text-gold tracking-[0.12em]">0{i + 1}</p>
-                    <h3 className="mt-1 text-[1.5rem]">{s.title}</h3>
+                    <h3 className="text-[1.375rem]">{s.title}</h3>
                     <p className="mt-1 text-sm font-bold text-accent">{s.subtitle}</p>
                     <p className="mt-3 text-[0.9375rem] text-ink-2 leading-relaxed">{s.desc}</p>
                     <ul className="mt-4 space-y-1.5 text-sm text-ink">

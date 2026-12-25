@@ -35,7 +35,7 @@ export default function ReasonSection() {
     <section id="reason" className="bg-paper-2 border-y border-paper-3 py-[var(--section-gap)]">
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-6 items-end">
-          <div className="md:col-span-6"><p className="eyebrow">Check</p><h2 className="mt-4">築7〜10年、塗り替えどき？</h2></div>
+          <div className="md:col-span-6"><h2>築7〜10年、塗り替えどき？</h2></div>
           <p className="lead md:col-span-6">
             7〜10年メンテナンスをしていないお家は、以下のような劣化サインが出始めている可能性があります。早めの対処が、結果的に費用を抑える近道です。
           </p>
@@ -98,7 +98,7 @@ export default function ReasonSection() {
               <p className="mt-3 text-[0.9375rem] text-ink-2 leading-relaxed">{r.desc}</p>
               {/* 放置するとどうなるか：矢印でつないだ流れ */}
               <div className="mt-auto pt-5">
-                <p className="text-xs font-bold tracking-[0.08em] text-muted">放置すると</p>
+                <p className="text-xs font-bold text-muted">放置すると</p>
                 <ol className="mt-2 flex flex-wrap items-center gap-1.5 text-[0.8125rem] font-bold text-ink">
                   {r.consequence.map((c, i) => (
                     <li key={c} className="inline-flex items-center gap-1.5">

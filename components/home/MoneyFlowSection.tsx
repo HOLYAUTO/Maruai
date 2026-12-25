@@ -39,8 +39,7 @@ export default function MoneyFlowSection() {
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-6 items-end">
           <div className="md:col-span-6">
-            <p className="eyebrow">Why Maruai</p>
-            <h2 className="mt-4">なぜ、この値段で塗れる？</h2>
+            <h2>なぜ、この値段で塗れる？</h2>
           </div>
           <p className="lead md:col-span-6">
             同じ100万円の塗装工事で、お金がどこに行くかを比べました。

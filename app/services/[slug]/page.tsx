@@ -59,8 +59,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
       <section className="bg-paper-2 border-b border-paper-3">
         <div className="container pt-[var(--space-xl)] pb-[var(--space-2xl)] grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow">Service</p>
-            <h1 className="mt-4 text-[clamp(2.25rem,3vw+1rem,3.5rem)]">{splitName(s.name)}</h1>
+            <h1 className="text-[clamp(2.25rem,3vw+1rem,3.5rem)]">{splitName(s.name)}</h1>
             <p className="lead mt-5">{s.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={LINE} target="_blank" rel="nofollow noopener noreferrer" className="btn btn--primary">
@@ -88,8 +87,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
       <section className="bg-paper py-[var(--section-gap-s)]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8">
           <div className="lg:col-span-7">
-            <p className="eyebrow">Check</p>
-            <h2 className="mt-4 text-[clamp(1.625rem,1.6vw+1rem,2.5rem)]">こんなサインはありませんか</h2>
+            <h2 className="text-[clamp(1.625rem,1.6vw+1rem,2.5rem)]">こんなサインはありませんか</h2>
             <ul className="mt-8 grid gap-3">
               {s.symptoms.map((sym) => (
                 <li key={sym} className="flex items-start gap-3 rounded-card bg-plate border border-paper-3 px-5 py-4 text-base text-ink">
@@ -125,8 +123,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
       <section className="bg-paper-2 border-t border-paper-3 py-[var(--section-gap-s)]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-center">
           <div className="lg:col-span-5">
-            <p className="eyebrow">Area</p>
-            <h2 className="mt-4 text-[clamp(1.625rem,1.6vw+1rem,2.5rem)]">対応エリア</h2>
+            <h2 className="text-[clamp(1.625rem,1.6vw+1rem,2.5rem)]">対応エリア</h2>
             <p className="mt-5 text-base text-ink-2">
               {AREAS.join("・")}を中心に、すぐ駆けつけられる60分圏内で施工しています。
             </p>

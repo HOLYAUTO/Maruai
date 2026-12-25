@@ -116,7 +116,7 @@ export default function SimulationSection() {
     <section id="simulation" className="bg-paper py-[var(--section-gap)]">
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-6 items-end">
-          <div className="md:col-span-6"><p className="eyebrow">Simulation</p><h2 className="mt-4">あなたのお家はいくら？</h2></div>
+          <div className="md:col-span-6"><h2>あなたのお家はいくら？</h2></div>
           <div className="md:col-span-6">
             <p className="lead">
               坪数とプランを選ぶだけ。おおよその料金がその場ですぐにわかります。訪問販売の高額見積もりと比べてみてください。

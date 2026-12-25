@@ -1,6 +1,6 @@
 import { MobileCtaBar } from '@/components/site/MobileCtaBar';
 import type { Metadata } from 'next';
-import { Shippori_Mincho_B1, Zen_Kaku_Gothic_New, Yuji_Syuku } from 'next/font/google';
+import { BIZ_UDPGothic, Yuji_Syuku } from 'next/font/google';
 import 'remixicon/fonts/remixicon.css';
 import './globals.css';
 import { Navbar } from '@/components/site/Navbar';
@@ -10,19 +10,12 @@ import { JsonLd } from '@/components/JsonLd';
 import { PaintIntro } from '@/components/PaintIntro';
 import { localBusinessJsonLd, SITE, IS_PRODUCTION } from '@/lib/seo';
 
-// 見出し・数字：しっぽり明朝 B1（職人の手仕事の印象）、本文：Zen Kaku Gothic New。
+// 見出し・数字・本文とも BIZ UDPゴシック（太さは 400 と 700 のみ）。
 // CSS 変数は app/tokens.css の --font-* が参照する。
-const mincho = Shippori_Mincho_B1({
-  weight: ['600', '700'],
+const gothic = BIZ_UDPGothic({
+  weight: ['400', '700'],
   subsets: ['latin'],
-  variable: '--font-mincho',
-  display: 'swap',
-  preload: false,
-});
-const zen = Zen_Kaku_Gothic_New({
-  weight: ['400', '500', '700'],
-  subsets: ['latin'],
-  variable: '--font-zen',
+  variable: '--font-gothic',
   display: 'swap',
   preload: false,
 });
@@ -61,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={`${mincho.variable} ${zen.variable} ${brush.variable}`} suppressHydrationWarning>
+    <html lang="ja" className={`${gothic.variable} ${brush.variable}`} suppressHydrationWarning>
       <head>
         {/* オープニングは1セッション1回：描画前に判定してチラつきを防ぐ */}
         <script

@@ -28,7 +28,6 @@ export default async function BlogPage() {
   return (
     <main className="relative">
       <PageHero
-        eyebrow="Column"
         title="塗り替え前に、知っておきたいこと。"
         description="職人の目線で、塗り替えの時期・塗料・費用のことを書いています。"
       />

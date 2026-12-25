@@ -53,7 +53,7 @@ export function Navbar() {
     <header className="sticky top-0 z-[var(--z-sticky-nav)] bg-[color-mix(in_oklab,var(--color-paper)_94%,transparent)] backdrop-blur border-b border-paper-3">
       <div className="container">
         <div className="flex items-center justify-between gap-6 min-h-[68px] lg:min-h-[84px]">
-          {/* ロゴ：社名（明朝）と、小さく英字・業種 */}
+          {/* ロゴ：社名と、小さく地域・業種 */}
           <a
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
@@ -67,9 +67,9 @@ export function Navbar() {
               丸
             </span>
             <span className="flex flex-col leading-none min-w-0">
-              <span className="font-display font-bold text-[1.25rem] sm:text-[1.375rem] lg:text-[1.625rem] tracking-[0.08em] whitespace-nowrap">丸愛装業</span>
-              <span className="mt-1.5 text-[0.5625rem] sm:text-[0.625rem] lg:text-[0.6875rem] font-bold tracking-[0.12em] sm:tracking-[0.22em] text-muted whitespace-nowrap truncate">
-                MARUAI SOUGYO · 外壁・屋根塗装
+              <span className="font-display font-bold text-[1.25rem] sm:text-[1.375rem] lg:text-[1.625rem] whitespace-nowrap">丸愛装業</span>
+              <span className="mt-1.5 text-[0.5625rem] sm:text-[0.625rem] lg:text-[0.6875rem] font-bold text-muted whitespace-nowrap truncate">
+                阿見町の外壁・屋根塗装
               </span>
             </span>
           </a>
@@ -93,11 +93,11 @@ export function Navbar() {
 
           <div className="flex items-center gap-3 sm:gap-4 xl:gap-6 shrink-0">
             <a href="tel:029-886-7913" className="hidden min-[1380px]:flex flex-col items-end no-underline text-ink leading-none whitespace-nowrap">
-              <span className="flex items-center gap-1.5 font-figure font-bold text-[1.375rem] tracking-[0.04em] tabular-nums">
+              <span className="flex items-center gap-1.5 font-figure font-bold text-[1.375rem] tabular-nums">
                 <i className="ri-phone-fill text-accent text-lg" aria-hidden="true"></i>
                 029-886-7913
               </span>
-              <span className="mt-1.5 text-[0.6875rem] text-muted tracking-[0.06em]">平日 9:00〜18:00</span>
+              <span className="mt-1.5 text-[0.6875rem] text-muted">平日 9:00〜18:00</span>
             </a>
             <a
               href="/#contact"

@@ -3,7 +3,7 @@
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-section: clamp(1.625rem, 1.5vw + 1rem, 2.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
@@ -18,13 +18,12 @@
   /* 金茶：職人の印のような細い差し色（区切り線・番号） */
   --color-gold: oklch(68% 0.09 75);
   --texture-opacity: 0;
-  /* 見出しと数字は明朝（しっぽり明朝 B1）で職人の手仕事を、本文は Zen Kaku Gothic New で読みやすく。
-     英字の小見出しは本文書体を字間広めで（next/font が --font-mincho / --font-zen を注入） */
-  --font-display: var(--font-mincho), "Hiragino Mincho ProN", "Yu Mincho", serif; --font-body: var(--font-zen), ui-sans-serif, sans-serif;
-  --font-outlier: var(--font-mincho), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  /* 書体は BIZ UDPゴシック 1 つ。強弱は太さ（400/700）と大きさだけで付ける（next/font が --font-gothic を注入） */
+  --font-body: var(--font-gothic), "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-display: var(--font-body); --font-outlier: var(--font-body);
   /* LINE の公式色（プラットフォームのブランド色。LINE ボタンのアイコンにだけ使う） */
   --color-line: oklch(70% 0.2 145);
   --radius-card: 6px; --radius-control: 4px; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 1px;
   --shadow-card: 0 18px 40px -20px color-mix(in oklab, var(--color-ink) 35%, transparent), 0 2px 6px -2px color-mix(in oklab, var(--color-ink) 12%, transparent);
-  --tracking-display: 0.02em; --display-weight: 700;
+  --tracking-display: 0; --display-weight: 700;
 }

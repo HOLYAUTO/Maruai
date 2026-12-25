@@ -47,7 +47,7 @@ export function CompletionSeal({ period }: { period: string }) {
     <span className="inline-flex flex-wrap items-center gap-2">
       <span className="inline-flex flex-col items-center justify-center rounded-[6px] border-2 border-accent text-accent px-2 py-1 leading-none -rotate-2">
         <span className="font-figure font-bold text-[1.0625rem] tabular-nums">{ym}</span>
-        <span className="mt-0.5 text-[0.625rem] font-bold tracking-[0.3em] pl-[0.3em]">完工</span>
+        <span className="mt-0.5 text-[0.625rem] font-bold">完工</span>
       </span>
       {days && <span className="text-sm text-ink-2 whitespace-nowrap">工期 {days}</span>}
     </span>

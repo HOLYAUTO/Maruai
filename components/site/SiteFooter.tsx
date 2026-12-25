@@ -19,8 +19,7 @@ export function SiteFooter() {
       <section aria-label="お問い合わせ" className="bg-accent text-accent-ink">
         <div className="container py-[var(--space-2xl)] grid grid-cols-1 xl:grid-cols-12 gap-x-8 gap-y-8 items-center">
           <div className="xl:col-span-6">
-            <p className="text-sm font-bold tracking-[0.24em] opacity-90">CONTACT</p>
-            <p className="mt-3 font-display font-bold text-[clamp(1.5rem,2.2vw+0.75rem,2.25rem)] leading-snug [&>span]:inline-block">
+            <p className="font-display font-bold text-[clamp(1.5rem,1.6vw+0.75rem,2rem)] leading-snug [&>span]:inline-block">
               <span>お見積もり・現地診断は</span><span>無料です。</span>
             </p>
             <p className="mt-2 text-base opacity-90">ご相談はどのような事でもお気軽にどうぞ。</p>
@@ -32,7 +31,7 @@ export function SiteFooter() {
             >
               <i className="ri-phone-fill text-3xl text-accent" aria-hidden="true"></i>
               <span className="leading-tight">
-                <span className="block font-figure font-bold text-[1.5rem] sm:text-[1.75rem] tracking-[0.04em] tabular-nums whitespace-nowrap">029-886-7913</span>
+                <span className="block font-figure font-bold text-[1.5rem] sm:text-[1.75rem] tabular-nums whitespace-nowrap">029-886-7913</span>
                 <span className="block text-[0.8125rem] text-ink-2 whitespace-nowrap">平日 9:00〜18:00</span>
               </span>
             </a>
@@ -56,8 +55,8 @@ export function SiteFooter() {
                   丸
                 </span>
                 <span className="flex flex-col leading-none">
-                  <span className="font-display font-bold text-[1.625rem] tracking-[0.08em]">株式会社 丸愛装業</span>
-                  <span className="mt-1.5 text-[0.6875rem] font-bold tracking-[0.22em] opacity-70">MARUAI SOUGYO CO., LTD.</span>
+                  <span className="font-display font-bold text-[1.625rem]">株式会社 丸愛装業</span>
+                  <span className="mt-1.5 text-[0.6875rem] font-bold opacity-70">MARUAI SOUGYO CO., LTD.</span>
                 </span>
               </p>
               {/* 文節ごとに inline-block にして「へ。」だけが次の行に落ちないようにする */}
@@ -70,7 +69,7 @@ export function SiteFooter() {
             </div>
 
             <address className="lg:col-span-3 not-italic text-[0.9375rem] leading-relaxed opacity-90">
-              <p className="text-xs font-bold tracking-[0.2em] text-gold">ACCESS</p>
+              <p className="text-sm font-bold text-gold">所在地・連絡先</p>
               <p className="mt-3">〒300-0325<br />茨城県稲敷郡阿見町上条888</p>
               <dl className="mt-3 grid grid-cols-[3em_1fr] gap-y-1">
                 <dt>TEL</dt>
@@ -93,7 +92,7 @@ export function SiteFooter() {
             </address>
 
             <nav aria-label="フッター" className="lg:col-span-4">
-              <p className="text-xs font-bold tracking-[0.2em] text-gold">MENU</p>
+              <p className="text-sm font-bold text-gold">ご案内</p>
               <ul className="mt-3 grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-2.5 text-[0.875rem] sm:text-[0.9375rem]">
                 {SITE_LINKS.map((link) => (
                   <li key={link.href}>
