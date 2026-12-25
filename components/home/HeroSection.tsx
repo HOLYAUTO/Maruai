@@ -1,6 +1,6 @@
 'use client';
 
-// ヒーロー：写真を全幅に敷き、紺のグラデーションの上に明朝の見出し。右下に料金のカード
+// ヒーロー：写真を全幅に敷き、紺のグラデーションの上に白い見出し。右下に料金のカード
 export default function HeroSection() {
   const handleCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -34,9 +34,8 @@ export default function HeroSection() {
       <div className="container relative min-h-[calc(100svh-84px)] max-h-[860px] flex flex-col justify-center py-[var(--space-3xl)]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-12 items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow eyebrow--light">Ami · Ibaraki — Exterior Painting</p>
             {/* 和文は文節ごとに inline-block にして、語の途中で折り返さないようにする */}
-            <h1 className="mt-6 text-plate-ink text-[clamp(2.125rem,3.2vw+0.6rem,3.75rem)] leading-[1.4] max-w-none [&>span]:inline-block">
+            <h1 className="text-plate-ink text-[clamp(2.125rem,3.2vw+0.6rem,3.75rem)] leading-[1.4] max-w-none [&>span]:inline-block">
               <span>営業も下請けも</span><span>通さず、</span>
               <br />
               <span>自社の職人が</span><span>塗る。</span>
@@ -49,7 +48,7 @@ export default function HeroSection() {
                 <i className="ri-calculator-line text-xl" aria-hidden="true"></i>
                 概算料金をシミュレーション
               </a>
-              <a href="tel:029-886-7913" className="btn btn--on-ink font-figure tracking-[0.06em]">
+              <a href="tel:029-886-7913" className="btn btn--on-ink font-figure">
                 <i className="ri-phone-fill text-xl" aria-hidden="true"></i>
                 029-886-7913
               </a>
@@ -59,7 +58,7 @@ export default function HeroSection() {
           {/* 料金のカード */}
           <div className="lg:col-span-4 lg:col-start-9">
             <div className="rounded-card bg-plate text-ink p-7 md:p-8 shadow-card border-t-4 border-accent">
-              <p className="text-sm font-bold tracking-[0.08em] text-ink-2">外壁塗装の料金</p>
+              <p className="text-sm font-bold text-ink-2">外壁塗装の料金</p>
               <p className="mt-2 flex items-baseline gap-1.5 font-figure font-bold text-ink tabular-nums">
                 <span className="text-[clamp(3.75rem,6vw,5.25rem)] leading-none">65</span>
                 <span className="font-display text-[1.5rem]">万円〜</span>

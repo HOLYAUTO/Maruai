@@ -14,8 +14,7 @@ export default function NotFound() {
       <section className="bg-paper-2 border-b border-paper-3">
         <div className="container pt-[var(--space-3xl)] pb-[var(--space-2xl)] grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-6 items-end">
           <div className="md:col-span-8">
-            <p className="eyebrow">404 Not Found</p>
-            <h1 className="mt-4 text-[clamp(2rem,2.6vw+1rem,3.25rem)]">ページが見つかりませんでした</h1>
+            <h1 className="text-[clamp(2rem,2.6vw+1rem,3.25rem)]">ページが見つかりませんでした</h1>
             <p className="lead mt-5">お探しのページは削除されたか、URLが間違っている可能性があります。</p>
           </div>
           <p aria-hidden="true" className="md:col-span-4 md:text-right font-figure font-bold leading-none text-[clamp(5rem,12vw,9rem)] text-paper-3 tabular-nums">

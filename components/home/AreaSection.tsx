@@ -6,8 +6,7 @@ export default function AreaSection() {
       <section id="area" className="bg-paper-2 border-b border-paper-3 py-[var(--section-gap-s)]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-center">
           <div className="lg:col-span-5">
-            <p className="eyebrow">Area</p>
-            <h2 className="mt-4">どこまで来てくれる？</h2>
+            <h2>どこまで来てくれる？</h2>
             <p className="mt-6 text-base text-ink-2">
               ご相談や心配ごとにすぐ駆けつけられるよう、阿見町から60分以内の地域に絞っています。近くなので、工事のあとも呼んでいただければ伺えます。
             </p>

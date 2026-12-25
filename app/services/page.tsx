@@ -31,7 +31,6 @@ export default function ServicesPage() {
   return (
     <main className="relative">
       <PageHero
-        eyebrow="Services"
         title="外壁・屋根の、何を頼める？"
         description="外壁塗装・屋根塗装・コーキング・防水工事。塗装工事をお考えなら、もう一社お見積もりを取りませんか。"
       />
@@ -108,8 +107,7 @@ export default function ServicesPage() {
       {/* ご依頼の流れ：アイコンと番号の5ステップ */}
       <section className="bg-paper py-[var(--section-gap)]">
         <div className="container">
-          <p className="eyebrow">Flow</p>
-          <h2 className="mt-4">無理な営業は、一切しません。</h2>
+          <h2>無理な営業は、一切しません。</h2>
           <ol className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {FLOW.map((f, i) => (
               <li key={f.t} className="rounded-card bg-plate border border-paper-3 p-5">

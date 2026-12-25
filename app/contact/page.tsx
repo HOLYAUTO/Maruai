@@ -24,7 +24,6 @@ export default function ContactPage() {
   return (
     <main className="relative">
       <PageHero
-        eyebrow="Contact"
         title="お問い合わせ"
         description="ご相談はどのような事でもお気軽にどうぞ。診断・お見積りは無料です。"
       />
@@ -37,7 +36,7 @@ export default function ContactPage() {
               <span className="grid place-items-center w-10 h-10 rounded-full bg-accent text-accent-ink" aria-hidden="true"><i className="ri-phone-fill text-xl"></i></span>
               お電話でのご相談
             </span>
-            <span className="mt-4 font-figure font-bold text-[clamp(1.75rem,2vw+1rem,2.25rem)] leading-none tracking-[0.04em] tabular-nums">029-886-7913</span>
+            <span className="mt-4 font-figure font-bold text-[clamp(1.75rem,2vw+1rem,2.25rem)] leading-none tabular-nums">029-886-7913</span>
             <span className="mt-2 text-sm text-ink-2">平日 9:00〜18:00 ／ FAX 029-886-5499</span>
             <span className="mt-auto pt-4 text-xs font-bold text-accent">いちばん早くつながります</span>
           </a>
@@ -66,8 +65,7 @@ export default function ContactPage() {
       <section id="form" className="bg-paper py-[var(--section-gap)] scroll-mt-[100px]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
           <div className="lg:col-span-5">
-            <p className="eyebrow">Flow</p>
-            <h2 className="mt-4 text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">ご相談から完工まで</h2>
+            <h2 className="text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">ご相談から完工まで</h2>
             <ol className="mt-8 relative">
               {FLOW.map((f, i) => (
                 <li key={f.t} className="relative flex gap-4 pb-6 last:pb-0">

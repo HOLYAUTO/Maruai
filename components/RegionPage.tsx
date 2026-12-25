@@ -61,8 +61,7 @@ export async function RegionPage({
         <div className="container pt-[var(--space-xl)] pb-[var(--space-2xl)]">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-8 items-center">
             <div className="md:col-span-7">
-            <p className="eyebrow">Area</p>
-            <h1 className="mt-4 text-[clamp(2rem,2.6vw+1rem,3.25rem)] [&>span]:inline-block">
+            <h1 className="text-[clamp(2rem,2.6vw+1rem,3.25rem)] [&>span]:inline-block">
               <span>{c.name}で、</span>
               <br />
               <span>塗るのはこの職人です。</span>
@@ -103,8 +102,7 @@ export async function RegionPage({
       {/* 施工事例：工事の記録のカード（3列） */}
       <section className="bg-paper py-[calc(var(--section-gap)/2)]">
         <div className="container">
-          <p className="eyebrow">Works</p>
-          <h2 className="mt-4 max-w-none text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">{c.name}での施工事例</h2>
+          <h2 className="max-w-none text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">{c.name}での施工事例</h2>
           {works.length === 0 ? (
             <p className="mt-6 rounded-card border border-dashed border-paper-3 bg-paper-2 px-5 py-4 text-sm text-ink-2">{c.name}での施工事例は準備中です。お問い合わせいただければ、近隣エリアの事例をご紹介します。</p>
           ) : (
@@ -136,8 +134,7 @@ export async function RegionPage({
       {voices.length > 0 && (
         <section className="bg-paper py-[calc(var(--section-gap)/2)]">
           <div className="container">
-            <p className="eyebrow">Voice</p>
-            <h2 className="mt-4 max-w-none text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">{c.name}のお客様の声</h2>
+            <h2 className="max-w-none text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">{c.name}のお客様の声</h2>
             <div className="mt-8 grid gap-4">
               {voices.map((v) => (
                 <article key={v.id} className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-3 rounded-card bg-plate border border-paper-3 p-6">

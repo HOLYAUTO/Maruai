@@ -45,7 +45,6 @@ export default async function VoicePage() {
         ])}
       />
       <PageHero
-        eyebrow="Voice"
         title="お客様の声"
         description="工事を終えたお客様からいただいた、率直な感想です。"
       />
@@ -84,7 +83,7 @@ export default async function VoicePage() {
                         <span className="grid place-items-center w-11 h-11 rounded-full bg-paper-2 text-ink" aria-hidden="true">
                           <i className={`${f.icon} text-xl`}></i>
                         </span>
-                        <span className="font-figure font-bold text-gold tracking-[0.12em]">STEP {i + 1}</span>
+                        <span className="font-figure font-bold text-ink-2">{i + 1}</span>
                       </div>
                       <h3 className="mt-3 text-[1.1875rem]">{f.t}</h3>
                       <p className="mt-1.5 text-sm text-ink-2 leading-relaxed">{f.d}</p>

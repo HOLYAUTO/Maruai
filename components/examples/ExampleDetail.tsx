@@ -20,8 +20,7 @@ export default function ExampleDetail({ example, related }: { example: Example; 
           </nav>
           <div className="mt-6 md:mt-8 flex flex-wrap items-end justify-between gap-4 md:gap-6">
             <div>
-              <p className="eyebrow">Works</p>
-              <p className="mt-4 text-sm font-bold text-accent">{example.category}</p>
+              <p className="text-sm font-bold text-accent">{example.category}</p>
               <h1 className="mt-1 text-[clamp(1.75rem,2.2vw+1rem,2.75rem)] max-w-[22em]">{example.title}</h1>
             </div>
             <CompletionSeal period={example.period} />

@@ -12,8 +12,7 @@ export default async function WorksSection() {
       <div className="container">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">Works</p>
-            <h2 className="mt-4">どんな家を、塗ってきた？</h2>
+            <h2>どんな家を、塗ってきた？</h2>
           </div>
           <Link href="/works" className="btn btn--secondary">
             施工事例をすべて見る

@@ -27,7 +27,7 @@ export default function MessageSection() {
     <section id="message" className="bg-ink text-plate-ink py-[var(--section-gap)]">
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-4 items-baseline">
-          <div className="md:col-span-6"><p className="eyebrow eyebrow--light">Message</p><h2 className="mt-4 text-plate-ink">誰が塗るの？</h2></div>
+          <div className="md:col-span-6"><h2 className="text-plate-ink">誰が塗るの？</h2></div>
           <p className="md:col-span-6 text-plate-ink">
             <span className="block font-display font-bold text-title">代表取締役の小林力也です。</span>
             <span className="block mt-1 text-base">見積もりから施工、アフターまで、代表が責任を持ちます。</span>
@@ -44,17 +44,14 @@ export default function MessageSection() {
         </div>
 
         <ul className="mt-[var(--space-2xl)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[color-mix(in_oklab,var(--color-plate-ink)_35%,transparent)]">
-          {storyCards.map((card, i) => (
+          {storyCards.map((card) => (
             <li
               key={card.title}
               className="pt-6 pb-2 sm:pr-6 lg:[&:not(:first-child)]:pl-6 lg:[&:not(:first-child)]:border-l border-[color-mix(in_oklab,var(--color-plate-ink)_35%,transparent)]"
             >
-              <div className="flex items-center gap-3">
-                <span className="grid place-items-center w-12 h-12 rounded-full border border-gold text-gold" aria-hidden="true">
-                  <i className={`${card.icon} text-2xl`}></i>
-                </span>
-                <span className="font-figure font-bold text-gold tracking-[0.12em]">0{i + 1}</span>
-              </div>
+              <span className="grid place-items-center w-12 h-12 rounded-full border border-gold text-gold" aria-hidden="true">
+                <i className={`${card.icon} text-2xl`}></i>
+              </span>
               <h3 className="mt-4 text-plate-ink">{card.title}</h3>
               <p className="mt-3 text-base text-plate-ink">{card.text}</p>
             </li>
