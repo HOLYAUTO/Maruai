@@ -1,6 +1,6 @@
 // なぜ、この値段で塗れる？：同じ100万円がどこへ行くかを、横に積んだ棒グラフで見せる。
 // 数字（約40%・約30%・約30万円・100%）はお客様（施主）にご確認いただいた内容のまま。
-// 色の役割：工事に使われるお金だけ朱、中間マージンは灰色（失われるお金として後ろに下げる）。
+// 色の役割：工事に使われるお金だけ緑、中間マージンは灰色（失われるお金として後ろに下げる）。
 
 type Segment = { key: string; label: string; note: string; pct: number; amount: string; tone: "lost" | "lost2" | "work" };
 
@@ -22,61 +22,34 @@ const ROWS: { who: string; sub: string; segments: Segment[] }[] = [
 ];
 
 const TONE: Record<Segment["tone"], { bar: string; text: string }> = {
-  lost: { bar: "bg-[oklch(40%_0.035_255)]", text: "text-plate-ink" },
-  lost2: { bar: "bg-[oklch(70%_0.025_255)]", text: "text-ink" },
+  lost: { bar: "bg-[oklch(62%_0.015_255)]", text: "text-ink" },
+  lost2: { bar: "bg-[oklch(83%_0.01_255)]", text: "text-ink" },
   work: { bar: "bg-accent", text: "text-accent-ink" },
 };
-
-const LEGEND: { tone: Segment["tone"]; label: string }[] = [
-  { tone: "lost", label: "営業会社のマージン" },
-  { tone: "lost2", label: "下請け会社のマージン" },
-  { tone: "work", label: "工事（職人・材料）に使われるお金" },
-];
 
 export default function MoneyFlowSection() {
   return (
     <section id="moneyflow" className="bg-paper py-[var(--section-gap)]">
       <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-6 items-end">
-          <div className="md:col-span-6">
-            <h2>なぜ、この値段で塗れる？</h2>
-          </div>
-          <p className="lead md:col-span-6">
-            同じ100万円の塗装工事で、お金がどこに行くかを比べました。
-          </p>
-        </div>
+        <h2>100万円の工事費は、どこに使われるか</h2>
+        <p className="lead mt-4">同じ100万円の塗装工事で、お金の行き先を比べました。</p>
 
-        {/* 棒グラフ */}
-        <figure className="mt-[var(--space-2xl)] m-0 rounded-card bg-plate border border-paper-3 shadow-card p-6 md:p-10">
-          <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
-            <span className="font-display font-bold text-title text-ink">お客様が支払う100万円の行き先</span>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-2" aria-hidden="true">
-              {LEGEND.map((l) => (
-                <li key={l.tone} className="inline-flex items-center gap-2">
-                  <span className={`inline-block w-3.5 h-3.5 rounded-[3px] ${TONE[l.tone].bar}`}></span>
-                  {l.label}
-                </li>
-              ))}
-            </ul>
-          </figcaption>
-
-          <div className="mt-8 space-y-10" aria-hidden="true">
+        <figure className="mt-10 m-0">
+          <div className="space-y-10" aria-hidden="true">
             {ROWS.map((row) => (
               <div key={row.who}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <p className="font-display font-bold text-[1.25rem] text-ink">{row.who}</p>
                   <p className="text-sm text-muted">{row.sub}</p>
                 </div>
-                {/* 棒：セグメントの間に2pxの隙間、両端は4pxの角丸 */}
+                {/* 棒：セグメントの間に2pxの隙間 */}
                 <div className="mt-3 flex gap-[2px] h-16 md:h-20">
-                  {row.segments.map((seg, i) => (
+                  {row.segments.map((seg) => (
                     <div
                       key={seg.key}
                       title={`${seg.label}：${seg.amount}（${seg.pct}%）`}
                       style={{ width: `${seg.pct}%` }}
-                      className={`relative flex flex-col justify-center px-3 md:px-4 min-w-0 ${TONE[seg.tone].bar} ${TONE[seg.tone].text} ${
-                        i === 0 ? "rounded-l-[4px]" : ""
-                      } ${i === row.segments.length - 1 ? "rounded-r-[4px]" : ""}`}
+                      className={`relative flex flex-col justify-center px-3 md:px-4 min-w-0 ${TONE[seg.tone].bar} ${TONE[seg.tone].text}`}
                     >
                       <span className="font-figure font-bold text-[1.125rem] md:text-[1.5rem] leading-none tabular-nums whitespace-nowrap">
                         {seg.pct}%
@@ -118,30 +91,10 @@ export default function MoneyFlowSection() {
           </table>
         </figure>
 
-        {/* 結果の比較：工事に使われる金額 */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 items-stretch">
-          <div className="rounded-card bg-paper-2 border border-paper-3 p-6 md:p-8">
-            <p className="text-sm font-bold text-ink-2">一般的な業者で、工事に使われるのは</p>
-            <p className="mt-2 flex items-baseline gap-1.5 font-figure font-bold text-ink-2 tabular-nums">
-              <span className="text-[clamp(3.25rem,5vw,4.5rem)] leading-none">約30</span>
-              <span className="font-display text-[1.5rem]">万円</span>
-            </p>
-            <p className="mt-2 text-sm text-ink-2">支払った金額の約30%しか工事に使われない</p>
-          </div>
-          <div className="hidden md:grid place-items-center" aria-hidden="true">
-            <span className="grid place-items-center w-14 h-14 rounded-full bg-ink text-plate-ink font-display font-bold text-lg">約3倍</span>
-          </div>
-          <div className="rounded-card bg-plate border-2 border-accent shadow-card p-6 md:p-8">
-            <p className="text-sm font-bold text-accent">丸愛装業なら、工事に使われるのは</p>
-            <p className="mt-2 flex items-baseline gap-1.5 font-figure font-bold text-ink tabular-nums">
-              <span className="text-[clamp(3.25rem,5vw,4.5rem)] leading-none">100</span>
-              <span className="font-display text-[1.5rem]">万円</span>
-            </p>
-            <p className="mt-2 text-sm text-ink-2">支払った金額の100%が職人と材料に</p>
-          </div>
-        </div>
-
-        <p className="mt-8 text-base text-ink-2 max-w-[44em]">
+        <p className="mt-10 text-title font-bold leading-relaxed text-ink max-w-[32em]">
+          工事に使われるのは、<span className="inline-block">一般的な業者で約30万円、</span><span className="inline-block">丸愛装業なら100万円。</span><span className="inline-block">約3倍の差になります。</span>
+        </p>
+        <p className="mt-4 text-base text-ink-2 max-w-[44em]">
           この値段で塗れるのは、営業会社と下請けの取り分がないからです。その分を、職人の手間と材料に回しています。
         </p>
       </div>

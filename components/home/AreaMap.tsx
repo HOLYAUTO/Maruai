@@ -1,7 +1,7 @@
 import { MAIN_MAP, INSET_MAP, WATER_PATH } from "@/lib/ibarakiMap";
 
 // 対応エリアの地図：国土数値情報の市町村境界から描いた茨城県南部。
-// 阿見町（本社）を朱、主な施工エリアの5市を淡い朱、その他の市町村は地の色。
+// 阿見町（本社）を濃い緑、主な施工エリアの5市を淡い緑、その他の市町村は地の色。
 const HQ = "阿見町";
 const MAIN_AREAS = ["牛久市", "土浦市", "つくば市", "取手市", "龍ケ崎市"];
 // 地名を小さく添える周辺の市町村（読みやすさのため一部だけ）
@@ -21,7 +21,6 @@ export default function AreaMap() {
     <figure className="m-0 rounded-card bg-plate border border-paper-3 shadow-card overflow-hidden">
       <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 md:px-6 pt-5 md:pt-6">
         <span className="flex items-center gap-2 font-display font-bold text-title text-ink">
-          <i className="ri-map-pin-2-fill text-accent" aria-hidden="true"></i>
           茨城県南部の対応エリア
         </span>
         <span className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-ink-2" aria-hidden="true">
@@ -29,7 +28,7 @@ export default function AreaMap() {
             <span className="w-3.5 h-3.5 rounded-[3px] bg-accent"></span>本社（阿見町）
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-3.5 h-3.5 rounded-[3px] bg-[oklch(86%_0.07_35)] border border-[oklch(70%_0.11_35)]"></span>主な施工エリア
+            <span className="w-3.5 h-3.5 rounded-[3px] bg-[oklch(86%_0.042_175)] border border-[oklch(70%_0.066_175)]"></span>主な施工エリア
           </span>
         </span>
       </figcaption>
@@ -62,8 +61,8 @@ export default function AreaMap() {
                 <path
                   key={m.name}
                   d={m.d}
-                  fill={isHq ? "var(--color-accent)" : isMain ? "oklch(86% 0.07 35)" : "oklch(99% 0.004 85)"}
-                  stroke={isHq || isMain ? "oklch(62% 0.12 35)" : "oklch(82% 0.01 80)"}
+                  fill={isHq ? "var(--color-accent)" : isMain ? "oklch(86% 0.042 175)" : "oklch(99% 0.004 85)"}
+                  stroke={isHq || isMain ? "oklch(62% 0.072 175)" : "oklch(82% 0.01 80)"}
                   strokeWidth={isHq || isMain ? 1.4 : 0.9}
                   strokeLinejoin="round"
                   className="transition-[fill] duration-short hover:brightness-95"

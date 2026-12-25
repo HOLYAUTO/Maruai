@@ -70,7 +70,6 @@ export default function ExampleDetail({ example, related }: { example: Example; 
               <WorkFacts example={example} />
               <div className="grid gap-3 pt-2">
                 <a href="/#simulation" className="btn btn--primary w-full">
-                  <i className="ri-calculator-line text-xl" aria-hidden="true"></i>
                   うちの場合の概算を見る
                 </a>
                 <a href="tel:029-886-7913" className="btn btn--secondary w-full font-figure">
@@ -90,7 +89,6 @@ export default function ExampleDetail({ example, related }: { example: Example; 
               <h2 className="text-title">同じ工事内容の事例</h2>
               <Link href="/works" className="inline-flex items-center gap-1 text-sm font-bold no-underline hover:text-accent">
                 施工事例をすべて見る
-                <i className="ri-arrow-right-line" aria-hidden="true"></i>
               </Link>
             </div>
             <ul role="list" className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

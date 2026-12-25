@@ -1,13 +1,13 @@
 import Link from 'next/link';
 
-// 404：一段暗い面に、見出しと一文、主な行き先へのリンク
+// 404：見出しと一文、主な行き先へのリンク
 export default function NotFound() {
   const links = [
-    { href: '/', icon: 'ri-home-4-line', t: 'トップページ' },
-    { href: '/services', icon: 'ri-paint-brush-line', t: 'サービス' },
-    { href: '/price', icon: 'ri-price-tag-3-line', t: '料金' },
-    { href: '/works', icon: 'ri-image-line', t: '施工事例' },
-    { href: '/contact', icon: 'ri-mail-line', t: 'お問い合わせ' },
+    { href: '/', t: 'トップページ' },
+    { href: '/services', t: 'サービス' },
+    { href: '/price', t: '料金' },
+    { href: '/works', t: '施工事例' },
+    { href: '/contact', t: 'お問い合わせ' },
   ];
   return (
     <main className="relative">
@@ -25,14 +25,9 @@ export default function NotFound() {
       <section className="bg-paper py-[var(--section-gap-s)]">
         <div className="container">
           <p className="text-title font-display font-bold text-ink">こちらからお探しください</p>
-          <ul className="mt-6 grid grid-cols-2 md:grid-cols-5 gap-3">
+          <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
             {links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="flex flex-col items-center gap-2 rounded-card bg-plate border border-paper-3 px-3 py-5 text-sm font-bold text-ink no-underline hover:border-ink">
-                  <i className={`${l.icon} text-2xl text-accent`} aria-hidden="true"></i>
-                  {l.t}
-                </Link>
-              </li>
+              <li key={l.href}><Link href={l.href} className="link text-lg">{l.t}</Link></li>
             ))}
           </ul>
         </div>

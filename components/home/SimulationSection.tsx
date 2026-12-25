@@ -113,23 +113,18 @@ export default function SimulationSection() {
   const partsLabels = partsOptions.filter((p) => selectedParts[p.key]).map((p) => p.label);
 
   return (
-    <section id="simulation" className="bg-paper py-[var(--section-gap)]">
+    <section id="simulation" className="bg-paper-2 py-[var(--section-gap)]">
       <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-6 items-end">
-          <div className="md:col-span-6"><h2>あなたのお家はいくら？</h2></div>
-          <div className="md:col-span-6">
-            <p className="lead">
-              坪数とプランを選ぶだけ。おおよその料金がその場ですぐにわかります。訪問販売の高額見積もりと比べてみてください。
-            </p>
-            <p className="mt-3 label">無料・登録不要・30秒で完了</p>
-          </div>
-        </div>
+        <h2>あなたのお家はいくら？</h2>
+        <p className="lead mt-4">
+          坪数とプランを選ぶと、おおよその料金が出ます。訪問販売の見積もりと比べてみてください。登録はいりません。
+        </p>
 
-        <div className="mt-[var(--space-2xl)] grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
           {/* 手順：本当に順番がある作業なので <ol> */}
-          <ol className="lg:col-span-7 grid gap-4 [counter-reset:step]">
-            <li className="rounded-card bg-plate border border-paper-3 p-5 md:p-7 [counter-increment:step]">
-              <h3 className="flex items-center gap-3 text-[1.25rem] before:content-[counter(step)] before:grid before:place-items-center before:shrink-0 before:w-9 before:h-9 before:rounded-full before:bg-accent before:text-accent-ink before:font-figure before:text-lg before:leading-none">
+          <ol className="lg:col-span-7 [counter-reset:step]">
+            <li className="border-t border-ink pt-6 pb-10 [counter-increment:step]">
+              <h3 className="text-[1.25rem] before:content-[counter(step)_'.'] before:mr-2">
                 延床面積を選択
               </h3>
               <div className="mt-6">
@@ -161,12 +156,12 @@ export default function SimulationSection() {
                   <span>90</span>
                   <span>100</span>
                 </div>
-                <p className="mt-3 label">※スライドバーをドラッグして面積を調整してください</p>
+                
               </div>
             </li>
 
-            <li className="rounded-card bg-plate border border-paper-3 p-5 md:p-7 [counter-increment:step]">
-              <h3 className="flex items-center gap-3 text-[1.25rem] before:content-[counter(step)] before:grid before:place-items-center before:shrink-0 before:w-9 before:h-9 before:rounded-full before:bg-accent before:text-accent-ink before:font-figure before:text-lg before:leading-none">
+            <li className="border-t border-ink pt-6 pb-10 [counter-increment:step]">
+              <h3 className="text-[1.25rem] before:content-[counter(step)_'.'] before:mr-2">
                 塗装プランを選択
               </h3>
               <ul className="mt-6 grid gap-2">
@@ -200,8 +195,8 @@ export default function SimulationSection() {
               </ul>
             </li>
 
-            <li className="rounded-card bg-plate border border-paper-3 p-5 md:p-7 [counter-increment:step]">
-              <h3 className="flex items-center gap-3 text-[1.25rem] before:content-[counter(step)] before:grid before:place-items-center before:shrink-0 before:w-9 before:h-9 before:rounded-full before:bg-accent before:text-accent-ink before:font-figure before:text-lg before:leading-none">
+            <li className="border-t border-ink pt-6 pb-10 [counter-increment:step]">
+              <h3 className="text-[1.25rem] before:content-[counter(step)_'.'] before:mr-2">
                 施工箇所を選択
               </h3>
               <p className="mt-3 label">外壁塗装は基本料金に含まれています。追加で施工したい箇所をチェックしてください。</p>
@@ -239,7 +234,7 @@ export default function SimulationSection() {
           </ol>
 
           {/* 概算：選ぶあいだも見えるよう、右に留める */}
-          <div className="lg:col-span-5 lg:sticky lg:top-[108px] rounded-card shadow-card bg-ink text-plate-ink p-6 md:p-8" aria-live="polite">
+          <div className="lg:col-span-5 lg:sticky lg:top-[108px] bg-ink text-plate-ink p-6 md:p-8" aria-live="polite">
             <p className="text-base font-medium text-plate-ink">おおよその料金（税抜）</p>
             <p className="mt-2 flex items-baseline gap-1 font-figure font-bold tabular-nums text-plate-ink">
               <span className="text-[clamp(4.5rem,8vw,7.5rem)] leading-none">{estimate}</span>
@@ -255,7 +250,6 @@ export default function SimulationSection() {
             <p className="mt-2 text-sm text-plate-ink">※現地調査後の正式見積もりとは異なる場合があります。足場代込み。</p>
             <div className="mt-6 flex flex-col gap-3">
               <button type="button" onClick={handleRequestEstimate} className="btn btn--primary w-full">
-                <i className="ri-file-list-3-line text-xl" aria-hidden="true"></i>
                 この内容で詳細見積もりを依頼する
               </button>
               <a href="tel:029-886-7913" className="btn btn--on-ink w-full">

@@ -11,7 +11,6 @@ export function formatPostDate(iso: string): string {
 export function PostDate({ iso, className = '' }: { iso: string; className?: string }) {
   return (
     <time dateTime={iso} className={`inline-flex items-center gap-1.5 text-sm text-ink-2 ${className}`}>
-      <i className="ri-calendar-line text-muted" aria-hidden="true"></i>
       <span className="font-figure tabular-nums">{formatPostDate(iso)}</span>
     </time>
   );

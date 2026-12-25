@@ -40,15 +40,12 @@ export function BeforeAfterPair({ example, priority = false }: { example: Exampl
   );
 }
 
-/** 完工した年月の印（判子のような朱の枠） */
+/** 完工した年月と工期 */
 export function CompletionSeal({ period }: { period: string }) {
   const { ym, days } = parsePeriod(period);
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
-      <span className="inline-flex flex-col items-center justify-center rounded-[6px] border-2 border-accent text-accent px-2 py-1 leading-none -rotate-2">
-        <span className="font-figure font-bold text-[1.0625rem] tabular-nums">{ym}</span>
-        <span className="mt-0.5 text-[0.625rem] font-bold">完工</span>
-      </span>
+      <span className="text-sm font-bold text-ink whitespace-nowrap tabular-nums">{ym} 完工</span>
       {days && <span className="text-sm text-ink-2 whitespace-nowrap">工期 {days}</span>}
     </span>
   );
@@ -99,7 +96,6 @@ export function WorkVoice({ example, large = false }: { example: Example; large?
   if (!example.testimonial) return null;
   return (
     <figure className="m-0 relative rounded-card bg-paper-2 px-5 pt-6 pb-4">
-      <i className="ri-double-quotes-l absolute -top-3 left-4 text-2xl text-accent bg-plate rounded-full w-8 h-8 grid place-items-center" aria-hidden="true"></i>
       <blockquote className="m-0">
         <p className={`${large ? "text-lead" : "text-[0.9375rem]"} text-ink leading-relaxed`}>{example.testimonial}</p>
       </blockquote>
@@ -140,7 +136,7 @@ export default function ExampleGrid({
                     setActiveCategory(cat);
                     setVisibleCount(6);
                   }}
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 min-h-[40px] rounded-full border px-4 text-sm font-bold transition-colors ${
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 min-h-[40px] rounded-control border px-4 text-sm font-bold transition-colors ${
                     on ? "bg-ink border-ink text-plate-ink" : "bg-plate border-paper-3 text-ink hover:border-ink"
                   }`}
                 >
@@ -156,10 +152,10 @@ export default function ExampleGrid({
         </div>
 
         {/* 工事の記録 */}
-        <ul role="list" className="mt-8 grid gap-6">
+        <ul role="list" className="mt-8 border-t border-ink">
           {displayed.map((ex) => (
             <li key={ex.id}>
-              <article className="rounded-card bg-plate border border-paper-3 p-5 md:p-7 grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_300px] gap-x-8 gap-y-6">
+              <article className="border-b border-paper-3 py-8 md:py-10 grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_300px] gap-x-8 gap-y-6">
                 {/* 位置図 */}
                 <div className="flex flex-wrap md:flex-col gap-4 items-start">
                   <WorkLocator location={ex.location} className="w-[120px] sm:w-[140px] md:w-full shrink-0" />
@@ -186,7 +182,6 @@ export default function ExampleGrid({
                   <BeforeAfterPair example={ex} />
                   <a href={`/works/${ex.id}`} className="mt-auto self-start inline-flex items-center gap-1 text-sm font-bold text-ink no-underline hover:text-accent">
                     この工事を詳しく見る
-                    <i className="ri-arrow-right-line" aria-hidden="true"></i>
                   </a>
                 </div>
 

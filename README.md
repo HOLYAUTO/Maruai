@@ -5,7 +5,7 @@
 ## デザインシステム
 
 UIは Tailwind CSS（OKLCH カラートークン：`primary` / `accent` / `secondary` / `background` / `foreground`）で構築。
-フォントは Noto Serif JP（見出し）/ Noto Sans JP（本文）、アイコンは remixicon、アニメーションは `motion`。
+フォントは BIZ UDPゴシック。見た目の決まりは `design.md`、アイコンは remixicon、アニメーションは `motion`。
 トップと施工事例には案内キャラクター「まるあいくん」（`components/feature/FloatingMaruai.tsx`）を表示。
 
 - 設定：`tailwind.config.ts` / `postcss.config.mjs` / `app/globals.css`（トークン定義）

@@ -32,7 +32,6 @@ export default function FaqPage() {
                     href={`#faq-${c.key}`}
                     className="flex items-center gap-2.5 rounded-control border border-paper-3 bg-plate px-4 py-3 text-sm font-bold text-ink no-underline hover:border-ink whitespace-nowrap"
                   >
-                    <i className={`${c.icon} text-lg text-accent`} aria-hidden="true"></i>
                     {c.label}
                     <span className="ml-auto pl-3 font-figure text-xs text-muted tabular-nums">
                       {FAQS.filter((f) => f.cat === c.key).length}
@@ -48,20 +47,17 @@ export default function FaqPage() {
             {FAQ_CATEGORIES.map((c) => (
               <div key={c.key} id={`faq-${c.key}`} className="scroll-mt-[120px]">
                 <h2 className="flex items-center gap-3 text-[clamp(1.375rem,1vw+1rem,1.75rem)]">
-                  <span className="grid place-items-center w-10 h-10 rounded-full bg-paper-2 text-accent" aria-hidden="true">
-                    <i className={`${c.icon} text-xl`}></i>
-                  </span>
                   {c.label}
                 </h2>
-                <div className="mt-5 grid gap-3">
+                <div className="mt-5 border-t border-ink">
                   {FAQS.filter((f) => f.cat === c.key).map((f, i) => (
                     <details
                       key={f.q}
                       open={c.key === 'cost' && i === 0}
-                      className="group rounded-card bg-plate border border-paper-3 open:shadow-card [&_summary::-webkit-details-marker]:hidden"
+                      className="group border-b border-paper-3 [&_summary::-webkit-details-marker]:hidden"
                     >
-                      <summary className="flex items-start gap-4 cursor-pointer list-none px-5 md:px-6 py-5">
-                        <span className="shrink-0 grid place-items-center w-8 h-8 rounded-full bg-accent text-accent-ink font-figure font-bold" aria-hidden="true">
+                      <summary className="flex items-start gap-4 cursor-pointer list-none py-5">
+                        <span className="shrink-0 pt-0.5 text-lg font-bold text-accent" aria-hidden="true">
                           Q
                         </span>
                         <span className="flex-1 pt-0.5 font-display font-bold text-[1.125rem] md:text-[1.25rem] leading-snug text-ink">
@@ -72,8 +68,8 @@ export default function FaqPage() {
                           aria-hidden="true"
                         ></i>
                       </summary>
-                      <div className="flex items-start gap-4 px-5 md:px-6 pb-6">
-                        <span className="shrink-0 grid place-items-center w-8 h-8 rounded-full bg-ink text-plate-ink font-figure font-bold" aria-hidden="true">
+                      <div className="flex items-start gap-4 pb-6">
+                        <span className="shrink-0 pt-0.5 text-lg font-bold text-muted" aria-hidden="true">
                           A
                         </span>
                         <p className="flex-1 pt-1 text-[0.9375rem] md:text-base text-ink-2 leading-[1.9] max-w-[40em]">{f.a}</p>
@@ -85,7 +81,7 @@ export default function FaqPage() {
             ))}
 
             {/* 解決しないとき */}
-            <div className="rounded-card bg-paper-2 border border-paper-3 p-6 md:p-8 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
+            <div className="bg-paper-2 p-6 md:p-8 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
               <div>
                 <p className="font-display font-bold text-title text-ink">ここにない質問は、お気軽にどうぞ。</p>
                 <p className="mt-2 text-[0.9375rem] text-ink-2">お電話・LINE・フォームのどれでも、代表が直接お答えします。</p>
@@ -96,7 +92,6 @@ export default function FaqPage() {
                   029-886-7913
                 </a>
                 <Link href="/contact" className="btn btn--primary">
-                  <i className="ri-mail-line text-xl" aria-hidden="true"></i>
                   質問を送る
                 </Link>
               </div>

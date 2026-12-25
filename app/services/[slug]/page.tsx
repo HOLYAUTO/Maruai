@@ -67,7 +67,6 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
                 LINEで無料相談
               </a>
               <Link href="/price" className="btn btn--secondary">
-                <i className="ri-calculator-line text-xl" aria-hidden="true"></i>
                 料金・概算を見る
               </Link>
             </div>
@@ -88,10 +87,9 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8">
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(1.625rem,1.6vw+1rem,2.5rem)]">こんなサインはありませんか</h2>
-            <ul className="mt-8 grid gap-3">
+            <ul className="mt-6 border-t border-ink">
               {s.symptoms.map((sym) => (
-                <li key={sym} className="flex items-start gap-3 rounded-card bg-plate border border-paper-3 px-5 py-4 text-base text-ink">
-                  <i className="ri-checkbox-circle-fill text-xl leading-7 text-accent" aria-hidden="true"></i>
+                <li key={sym} className="border-b border-paper-3 py-4 text-lg text-ink">
                   <span>{sym}</span>
                 </li>
               ))}
@@ -99,14 +97,12 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
             <p className="mt-4 text-sm text-ink-2">ひとつでも当てはまれば、まずは無料の現地診断をどうぞ。</p>
           </div>
           <aside className="lg:col-span-5">
-            <dl className="rounded-card bg-plate border border-paper-3 shadow-card p-6 md:p-8 lg:sticky lg:top-[108px]">
-              <dt className="flex items-center gap-2 text-sm font-bold text-ink-2">
-                <i className="ri-price-tag-3-line text-accent text-lg" aria-hidden="true"></i>費用の目安
+            <dl className="bg-paper-2 p-6 md:p-8 lg:sticky lg:top-[108px]">
+              <dt className="flex items-center gap-2 text-sm font-bold text-ink-2">費用の目安
               </dt>
               <dd className="m-0 mt-3 font-display font-bold text-[1.375rem] leading-snug text-ink tabular-nums">{s.priceFrom}</dd>
               <dd className="m-0 mt-6 grid gap-3">
                 <Link href="/#simulation" className="btn btn--primary w-full">
-                  <i className="ri-calculator-line text-xl" aria-hidden="true"></i>
                   うちの場合の概算を見る
                 </Link>
                 <a href="tel:029-886-7913" className="btn btn--secondary w-full font-figure">
@@ -129,7 +125,6 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
             </p>
             {(s.slug === 'gaiheki-tosou' || s.slug === 'yane-tosou') && (
               <Link href={`/${s.slug}/ami`} className="btn btn--secondary mt-6">
-                <i className="ri-map-pin-2-line text-xl" aria-hidden="true"></i>
                 阿見町の{s.name}はこちら
               </Link>
             )}

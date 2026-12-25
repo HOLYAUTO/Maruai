@@ -80,7 +80,7 @@ export async function RegionPage({
             </div>
             <div className="md:col-span-5 rounded-card bg-plate border border-paper-3 p-4">
               <WorkLocator location={`茨城県${c.name}`} />
-              <p className="mt-3 text-xs text-muted">茨城県南部の地図（{c.name}を朱で表示）</p>
+              <p className="mt-3 text-xs text-muted">茨城県南部の地図（{c.name}を緑で表示）</p>
             </div>
           </div>
         </div>
@@ -90,10 +90,10 @@ export async function RegionPage({
       <section className="bg-paper py-[var(--section-gap-s)]">
         <div className="container grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-8">
           <h2 className="md:col-span-5 text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">{c.name}で、{serviceName}をお考えの方へ。</h2>
-          <div className="md:col-span-6 md:col-start-7 rounded-card bg-plate border border-paper-3 p-6 md:p-8">
+          <div className="md:col-span-6 md:col-start-7">
             <p className="text-base text-ink-2 max-w-[38em]">{c.intro}</p>
             {c.climate_note && (
-              <p className="mt-5 pt-5 border-t border-paper-3 text-base text-ink-2 max-w-[38em]"><i className="ri-sun-cloudy-line text-accent mr-1.5" aria-hidden="true"></i>{c.climate_note}</p>
+              <p className="mt-5 pt-5 border-t border-paper-3 text-base text-ink-2 max-w-[38em]">{c.climate_note}</p>
             )}
           </div>
         </div>
@@ -111,7 +111,7 @@ export async function RegionPage({
                 <li key={ex.id}>
                   <Link
                     href={`/works/${ex.id}`}
-                    className="group flex flex-col h-full rounded-card bg-plate border border-paper-3 p-5 no-underline text-ink hover:border-ink hover:shadow-card transition-shadow"
+                    className="group flex flex-col h-full rounded-card bg-plate border border-paper-3 p-5 no-underline text-ink hover:border-ink"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-sm font-bold text-accent">{ex.category}</span>
@@ -144,7 +144,7 @@ export async function RegionPage({
                   </div>
                   <div className="md:col-span-6 md:col-start-7">
                     {v.body && <p className="text-base text-ink-2 max-w-[38em]">{v.body}</p>}
-                    {v.who && <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-2"><i className="ri-user-smile-line text-muted" aria-hidden="true"></i>{v.who}</p>}
+                    {v.who && <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-2">{v.who}</p>}
                   </div>
                 </article>
               ))}
@@ -157,10 +157,9 @@ export async function RegionPage({
       <section className="bg-paper-2 border-y border-paper-3 py-[var(--section-gap-s)]">
         <div className="container grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-8 items-start">
           <h2 className="md:col-span-6 text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">{c.name}の{serviceName}の費用</h2>
-          <div className="md:col-span-5 md:col-start-8 rounded-card bg-plate border border-paper-3 shadow-card p-6 md:p-8">
+          <div className="md:col-span-5 md:col-start-8">
             <p className="text-base text-ink">延床25坪・足場込・税抜で、シリコン塗装75万円〜。坪数とグレードを選ぶと、その場で概算が出せます。</p>
-            <Link href="/price" className="btn btn--secondary mt-6">
-              <i className="ri-calculator-line text-xl" aria-hidden="true"></i>概算シミュレーターを使う
+            <Link href="/price" className="btn btn--secondary mt-6">概算シミュレーターを使う
             </Link>
           </div>
         </div>
@@ -171,15 +170,14 @@ export async function RegionPage({
         <section className="bg-paper py-[calc(var(--section-gap)/2)]">
           <div className="container grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-8">
             <h2 className="md:col-span-4 text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">近隣の対応エリア</h2>
-            <ul className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <ul className="md:col-span-8 flex flex-wrap gap-x-8 gap-y-3">
               {nearby.map((n) => (
                 <li key={n.slug}>
                   <Link
                     href={`/${slugBase}/${n.slug}`}
-                    className="flex items-center justify-between gap-3 min-h-[56px] rounded-card bg-plate border border-paper-3 px-5 text-base font-bold text-ink no-underline hover:border-ink"
+                    className="link text-lg"
                   >
-                    <span className="inline-flex items-center gap-2"><i className="ri-map-pin-2-line text-accent" aria-hidden="true"></i>{n.name}の{serviceName}</span>
-                    <i className="ri-arrow-right-line text-muted" aria-hidden="true"></i>
+                    {n.name}の{serviceName}
                   </Link>
                 </li>
               ))}

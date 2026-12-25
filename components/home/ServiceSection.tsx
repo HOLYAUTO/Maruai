@@ -1,106 +1,70 @@
-// 施工内容（写真つきのカード4枚）と施工エリア
-const services = [
-  {
-    title: "外壁塗装",
-    href: "/services/gaiheki-tosou",
-    image: "/images/stock/roller-wall.jpg",
-    alt: "ローラーで外壁を塗っているところ",
-    subtitle: "3回塗りで塗膜を回復",
-    desc: "下塗り・中塗り・上塗りの3回塗りを基本に、雨風や紫外線から外壁を守る塗膜を回復させます。",
-    points: ["遮熱・断熱効果で光熱費削減", "紫外線・酸性雨から建物を保護", "保証は最長10年"],
-  },
+// できる工事：外壁塗装を大きく、ほかの3つは写真つきの一覧で並べる
+const main = {
+  title: "外壁塗装",
+  href: "/services/gaiheki-tosou",
+  image: "/images/stock/roller-wall.jpg",
+  alt: "ローラーで外壁を塗っているところ",
+  desc: "下塗り・中塗り・上塗りの3回塗りを基本に、雨風や紫外線から外壁を守る塗膜を回復させます。保証は最長10年です。",
+};
+
+const others = [
   {
     title: "屋根塗装",
     href: "/services/yane-tosou",
     image: "/images/stock/roof-tiles-sealing.jpg",
     alt: "瓦屋根の上で補修材を充てんしているところ",
-    subtitle: "外壁と一緒なら足場代が一度で済む",
-    desc: "一年中、紫外線と雨風をいちばん受けるのが屋根です。遮熱・防水性を高めて、建物を長持ちさせます。",
-    points: ["防水性を高めて雨漏りを防ぐ", "遮熱塗料で夏の室温を快適に", "屋根材を長持ちさせる"],
+    desc: "一年中、紫外線と雨風をいちばん受けるのが屋根です。外壁と一緒に塗れば、足場代が一度で済みます。遮熱塗料も選べます。",
   },
   {
     title: "コーキング",
     href: "/services/caulking",
     image: "/images/stock/caulking-gun.jpg",
     alt: "コーキングガンからシーリング材を出しているところ",
-    subtitle: "目地とサッシまわりの打ち替え",
     desc: "外壁の目地やサッシまわりのゴム材を打ち替え・増し打ちして、雨水の入り口をふさぎます。傷んだところだけの補修もできます。",
-    points: ["窓枠・目地の劣化を補修", "高い弾性で建物の動きに追随", "塗装と同時に打ち替えると効果的"],
   },
   {
     title: "防水工事",
     href: "/services/bousui",
     image: "/images/stock/roof-waterproofing.jpg",
     alt: "陸屋根に防水シートを張り終えたところ",
-    subtitle: "ベランダ・屋上の防水層を再生",
-    desc: "ベランダ・屋上・バルコニーの防水層を再生します。雨漏りが起きる前の予防が肝心です。",
-    points: ["ベランダ・屋上の水漏れ防止", "FRP・ウレタン防水に対応", "コンクリートの中性化を抑制"],
+    desc: "ベランダ・屋上・バルコニーの防水層を再生します。FRP防水・ウレタン防水に対応。雨漏りが起きる前の予防が肝心です。",
   },
 ];
 
-
 export default function ServiceSection() {
   return (
-    <>
-      <section id="service" className="bg-paper-2 border-y border-paper-3 py-[var(--section-gap)]">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-end">
-            <div className="lg:col-span-6">
-              <h2>外壁も屋根も、防水も頼める？</h2>
-            </div>
-            <p className="lead lg:col-span-6">
-              外壁塗装・屋根塗装・コーキング・防水工事を、どれも自社の職人が施工します。下請けに出さないので、中間マージンはかかりません。
-            </p>
-          </div>
+    <section id="service" className="bg-paper pb-[var(--section-gap)]">
+      <div className="container">
+        <h2>頼める工事</h2>
+        <p className="lead mt-4">どの工事も自社の職人が施工します。下請けには出しません。</p>
 
-          <ul className="mt-[var(--space-2xl)] grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-            {services.map((s) => (
-              <li key={s.title}>
-                <a
-                  href={s.href}
-                  className="group flex flex-col h-full rounded-card bg-plate border border-paper-3 overflow-hidden no-underline text-ink transition-shadow duration-short hover:shadow-card"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden" data-slot="service-card" data-alt={s.alt}>
-                    <img
-                      src={s.image}
-                      alt={s.alt}
-                      loading="lazy"
-                      className="transition-transform duration-long group-hover:scale-[1.04]"
-                    />
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10">
+          <a href={main.href} className="group lg:col-span-6 no-underline text-ink">
+            <div className="aspect-[4/3]" data-slot="service-main" data-alt={main.alt}>
+              <img src={main.image} alt={main.alt} loading="lazy" />
+            </div>
+            <h3 className="mt-5 text-[1.75rem] group-hover:text-accent group-hover:underline">{main.title}</h3>
+            <p className="mt-2 text-base text-ink-2">{main.desc}</p>
+          </a>
+
+          <ul className="lg:col-span-6 border-t border-paper-3 lg:border-t-0">
+            {others.map((s) => (
+              <li key={s.title} className="border-b border-paper-3 py-6 lg:first:pt-0">
+                <a href={s.href} className="group grid grid-cols-[104px_1fr] sm:grid-cols-[176px_1fr] gap-x-5 sm:gap-x-6 no-underline text-ink">
+                  <div className="aspect-square sm:aspect-[4/3] self-start" data-slot="service" data-alt={s.alt}>
+                    <img src={s.image} alt={s.alt} loading="lazy" />
                   </div>
-                  <div className="flex flex-col flex-1 p-6">
-                    <h3 className="text-[1.375rem]">{s.title}</h3>
-                    <p className="mt-1 text-sm font-bold text-accent">{s.subtitle}</p>
-                    <p className="mt-3 text-[0.9375rem] text-ink-2 leading-relaxed">{s.desc}</p>
-                    <ul className="mt-4 space-y-1.5 text-sm text-ink">
-                      {s.points.map((p) => (
-                        <li key={p} className="flex items-start gap-2">
-                          <i className="ri-check-line mt-0.5 text-accent" aria-hidden="true"></i>
-                          <span>{p}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <span className="mt-auto pt-5 inline-flex items-center gap-1 text-sm font-bold text-ink group-hover:text-accent">
-                      詳しく見る
-                      <i className="ri-arrow-right-line transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
-                    </span>
+                  <div>
+                    <h3 className="text-[1.25rem] group-hover:text-accent group-hover:underline">{s.title}</h3>
+                    <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">{s.desc}</p>
                   </div>
                 </a>
               </li>
             ))}
+            <li className="pt-4 label">写真はすべてイメージです。</li>
           </ul>
-          <p className="mt-4 label">写真はすべてイメージです。</p>
-
-          <div className="mt-[var(--space-xl)] flex flex-wrap items-center gap-x-6 gap-y-3">
-            <p className="text-base text-ink-2">まずはおおよその料金をチェックしてみませんか？</p>
-            <a href="#simulation" className="btn btn--secondary">
-              <i className="ri-calculator-line" aria-hidden="true"></i>
-              料金シミュレーションへ
-            </a>
-          </div>
         </div>
-      </section>
-
-    </>
+      </div>
+    </section>
   );
 }

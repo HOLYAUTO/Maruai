@@ -1,7 +1,7 @@
 import { MAIN_MAP, WATER_PATH } from "@/lib/ibarakiMap";
 import { cityOf } from "@/lib/examples";
 
-// 施工場所の位置図：茨城県南部の小さな地図に、施工した市町村を朱で塗り、本社（阿見町）に点を打つ
+// 施工場所の位置図：茨城県南部の小さな地図に、施工した市町村を緑で塗り、本社（阿見町）に点を打つ
 export default function WorkLocator({ location, className = "" }: { location: string; className?: string }) {
   const city = cityOf(location);
   const target = MAIN_MAP.munis.find((m) => m.name === city);

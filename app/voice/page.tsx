@@ -1,3 +1,4 @@
+import { StepList } from '@/components/site/StepList';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllVoices } from '@/lib/content';
@@ -26,10 +27,10 @@ function Stars({ rating }: { rating: number }) {
 
 // 掲載までの流れ（架空の声は載せない、という方針をそのまま見せる）
 const FLOW = [
-  { icon: 'ri-paint-brush-line', t: '工事が完了', d: '完工後、お引き渡しの際にご感想をうかがいます。' },
-  { icon: 'ri-survey-line', t: 'アンケート', d: '仕上がりや職人の対応について、率直にお書きいただきます。' },
-  { icon: 'ri-shield-user-line', t: '掲載のご了承', d: 'お名前の出し方も含め、掲載してよいかを必ず確認します。' },
-  { icon: 'ri-chat-quote-line', t: 'このページに掲載', d: 'ご了承いただいた声だけを、手を加えずに載せます。' },
+  { t: '工事が完了', d: '完工後、お引き渡しの際にご感想をうかがいます。' },
+  { t: 'アンケート', d: '仕上がりや職人の対応について、率直にお書きいただきます。' },
+  { t: '掲載のご了承', d: 'お名前の出し方も含め、掲載してよいかを必ず確認します。' },
+  { t: 'このページに掲載', d: 'ご了承いただいた声だけを、手を加えずに載せます。' },
 ];
 
 // 構成：PageHero → 準備中は「掲載までの流れ」と施工事例への案内／掲載後はお客様の声のカード
@@ -53,12 +54,9 @@ export default async function VoicePage() {
         <div className="container">
           {voices.length === 0 ? (
             <div className="grid gap-8">
-              <div className="rounded-card bg-paper-2 border border-paper-3 p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-center">
+              <div className="bg-paper-2 p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-center">
                 <div className="lg:col-span-7">
-                  <span className="grid place-items-center w-12 h-12 rounded-full bg-plate border border-paper-3 text-accent" aria-hidden="true">
-                    <i className="ri-chat-heart-line text-2xl"></i>
-                  </span>
-                  <h2 className="mt-4 text-[clamp(1.5rem,1.4vw+1rem,2.125rem)]">お客様の声は、ただいま準備中です。</h2>
+                  <h2 className="text-[clamp(1.5rem,1.4vw+1rem,2.125rem)]">お客様の声は、ただいま準備中です。</h2>
                   <p className="mt-4 text-base text-ink-2 max-w-[38em] leading-relaxed">
                     丸愛装業では、実際に工事をされたお客様から掲載のご了承をいただいた声だけを載せています。
                     作った口コミや、手を加えた感想は載せません。順次ご紹介しますので、それまでは施工事例をご覧ください。
@@ -66,30 +64,17 @@ export default async function VoicePage() {
                 </div>
                 <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
                   <Link href="/works" className="btn btn--primary">
-                    <i className="ri-home-4-line text-xl" aria-hidden="true"></i>施工事例を見る
+                    施工事例を見る
                   </Link>
                   <Link href="/contact" className="btn btn--secondary">
-                    <i className="ri-mail-line text-xl" aria-hidden="true"></i>お問い合わせ
+                    お問い合わせ
                   </Link>
                 </div>
               </div>
 
               <div>
                 <h2 className="text-title">お客様の声を掲載するまで</h2>
-                <ol className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {FLOW.map((f, i) => (
-                    <li key={f.t} className="relative rounded-card bg-plate border border-paper-3 p-5">
-                      <div className="flex items-center gap-3">
-                        <span className="grid place-items-center w-11 h-11 rounded-full bg-paper-2 text-ink" aria-hidden="true">
-                          <i className={`${f.icon} text-xl`}></i>
-                        </span>
-                        <span className="font-figure font-bold text-ink-2">{i + 1}</span>
-                      </div>
-                      <h3 className="mt-3 text-[1.1875rem]">{f.t}</h3>
-                      <p className="mt-1.5 text-sm text-ink-2 leading-relaxed">{f.d}</p>
-                    </li>
-                  ))}
-                </ol>
+                <StepList steps={FLOW} className="mt-6" />
               </div>
             </div>
           ) : (
@@ -100,11 +85,7 @@ export default async function VoicePage() {
               <ul role="list" className="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {voices.map((v) => (
                   <li key={v.id}>
-                    <article className="relative h-full flex flex-col rounded-card bg-plate border border-paper-3 p-6 pt-8">
-                      <i
-                        className="ri-double-quotes-l absolute -top-4 left-5 w-9 h-9 grid place-items-center rounded-full bg-accent text-accent-ink text-xl"
-                        aria-hidden="true"
-                      ></i>
+                    <article className="relative h-full flex flex-col rounded-card bg-plate border border-paper-3 p-6">
                       <div className="flex items-center justify-between gap-3">
                         <Stars rating={v.rating} />
                         {v.service && (
@@ -117,12 +98,11 @@ export default async function VoicePage() {
                       {v.body && <p className="mt-3 flex-1 text-[0.9375rem] text-ink-2 leading-relaxed">{v.body}</p>}
                       <div className="mt-5 pt-4 border-t border-paper-3 flex items-center justify-between gap-3">
                         <p className="flex items-center gap-1.5 text-sm text-ink">
-                          <i className="ri-user-smile-line text-muted" aria-hidden="true"></i>
                           {v.who ?? 'お客様'}
                         </p>
                         {v.work_id && (
                           <Link href={`/works/${v.work_id}`} className="inline-flex items-center gap-1 text-sm font-bold no-underline hover:text-accent whitespace-nowrap">
-                            この工事を見る<i className="ri-arrow-right-line" aria-hidden="true"></i>
+                            この工事を見る
                           </Link>
                         )}
                       </div>
