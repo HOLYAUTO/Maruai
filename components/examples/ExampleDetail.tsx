@@ -11,7 +11,7 @@ export default function ExampleDetail({ example, related }: { example: Example; 
   return (
     <article className="bg-paper">
       {/* 題名 */}
-      <section className="bg-paper-2 border-b border-paper-3">
+      <section className="bg-gold border-b-bar border-ink">
         <div className="container pt-[var(--space-xl)] pb-[var(--space-2xl)]">
           <nav aria-label="パンくずリスト" className="text-sm text-ink-2">
             <Link href="/" className="no-underline hover:underline">ホーム</Link>
@@ -65,7 +65,7 @@ export default function ExampleDetail({ example, related }: { example: Example; 
 
           {/* 工事データ・位置図・連絡 */}
           <aside className="lg:col-span-4 min-w-0">
-            <div className="lg:sticky lg:top-[108px] rounded-card bg-plate border border-paper-3 p-5 md:p-6 flex flex-col gap-5">
+            <div className="lg:sticky lg:top-[108px] rounded-card bg-plate border-[3px] border-ink p-5 md:p-6 flex flex-col gap-5">
               <WorkLocator location={example.location} />
               <WorkFacts example={example} />
               <div className="grid gap-3 pt-2">
@@ -96,12 +96,12 @@ export default function ExampleDetail({ example, related }: { example: Example; 
                 <li key={rel.id}>
                   <a
                     href={`/works/${rel.id}`}
-                    className="group flex gap-4 items-center h-full rounded-card bg-plate border border-paper-3 p-4 no-underline text-ink hover:border-ink"
+                    className="group flex gap-4 items-center h-full rounded-card bg-plate border-[3px] border-ink p-4 no-underline text-ink hover:bg-gold"
                   >
                     <WorkLocator location={rel.location} className="w-[96px] shrink-0" />
                     <span className="min-w-0">
                       <span className="block text-xs font-bold text-accent">{rel.category}</span>
-                      <span className="block mt-1 font-display font-bold leading-snug group-hover:underline">{rel.title}</span>
+                      <span className="block mt-1 font-bold leading-snug group-hover:underline">{rel.title}</span>
                     </span>
                   </a>
                 </li>

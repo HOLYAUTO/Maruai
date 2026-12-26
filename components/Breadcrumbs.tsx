@@ -7,7 +7,7 @@ export function Breadcrumbs({ items }: { items: { name: string; url: string }[] 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(items)} />
-      <div className="bg-paper-2">
+      <div className="bg-gold">
       <nav aria-label="パンくずリスト" className="container pt-[var(--space-lg)]">
         <ol className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-ink-2">
           {items.map((it, i) => (

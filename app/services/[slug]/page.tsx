@@ -56,7 +56,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
       <Breadcrumbs items={[{ name: 'ホーム', url: '/' }, { name: 'サービス', url: '/services' }, { name: s.name, url: `/services/${s.slug}` }]} />
 
       {/* 見出し：一段暗い面に、題名と一文と行動 */}
-      <section className="bg-paper-2 border-b border-paper-3">
+      <section className="bg-gold border-b-bar border-ink">
         <div className="container pt-[var(--space-xl)] pb-[var(--space-2xl)] grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-end">
           <div className="lg:col-span-7">
             <h1 className="text-[clamp(2.25rem,3vw+1rem,3.5rem)]">{splitName(s.name)}</h1>
@@ -71,13 +71,15 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
               </Link>
             </div>
           </div>
-          {s.image && (
+          {s.image ? (
             <figure className="lg:col-span-5 m-0">
               <div className="photo relative aspect-[4/3]" data-slot="service-hero">
                 <img src={s.image} alt={s.imageAlt ?? `${s.name}の施工写真`} width={1200} height={900} style={{ objectPosition: s.imagePosition ?? "50% 50%" }} />
               </div>
               {s.imageIsStock && <figcaption className="mt-2 text-xs text-muted">イメージ写真</figcaption>}
             </figure>
+          ) : (
+            <img src="/images/maruai/paint.webp" alt="" width={470} height={480} className="hidden lg:block lg:col-span-5 justify-self-center w-auto h-[340px] -mt-6" />
           )}
         </div>
       </section>
@@ -87,7 +89,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8">
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(1.625rem,1.6vw+1rem,2.5rem)]">こんなサインはありませんか</h2>
-            <ul className="mt-6 border-t border-ink">
+            <ul className="mt-6 border-t-bar border-ink">
               {s.symptoms.map((sym) => (
                 <li key={sym} className="border-b border-paper-3 py-4 text-lg text-ink">
                   <span>{sym}</span>
@@ -97,7 +99,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
             <p className="mt-4 text-sm text-ink-2">ひとつでも当てはまれば、まずは無料の現地診断をどうぞ。</p>
           </div>
           <aside className="lg:col-span-5">
-            <dl className="bg-paper-2 p-6 md:p-8 lg:sticky lg:top-[108px]">
+            <dl className="bg-paper-2 border-[3px] border-ink p-6 md:p-8 lg:sticky lg:top-[108px]">
               <dt className="flex items-center gap-2 text-sm font-bold text-ink-2">費用の目安
               </dt>
               <dd className="m-0 mt-3 font-display font-bold text-[1.375rem] leading-snug text-ink tabular-nums">{s.priceFrom}</dd>

@@ -46,6 +46,7 @@ export default async function VoicePage() {
         ])}
       />
       <PageHero
+        pose="wave"
         title="お客様の声"
         description="工事を終えたお客様からいただいた、率直な感想です。"
       />
@@ -85,7 +86,7 @@ export default async function VoicePage() {
               <ul role="list" className="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {voices.map((v) => (
                   <li key={v.id}>
-                    <article className="relative h-full flex flex-col rounded-card bg-plate border border-paper-3 p-6">
+                    <article className="relative h-full flex flex-col rounded-card bg-plate border-[3px] border-ink p-6">
                       <div className="flex items-center justify-between gap-3">
                         <Stars rating={v.rating} />
                         {v.service && (

@@ -5,7 +5,7 @@
 ## デザインシステム
 
 UIは Tailwind CSS（OKLCH カラートークン：`primary` / `accent` / `secondary` / `background` / `foreground`）で構築。
-フォントは Zen 角ゴシック New。見た目の決まりは `design.md`、アイコンは remixicon、アニメーションは `motion`。
+フォントは見出しが Dela Gothic One、本文が M PLUS 1p。見た目の決まりは `design.md`、アイコンは remixicon、アニメーションは `motion`。
 トップと施工事例には案内キャラクター「まるあいくん」（`components/feature/FloatingMaruai.tsx`）を表示。
 
 - 設定：`tailwind.config.ts` / `postcss.config.mjs` / `app/globals.css`（トークン定義）
@@ -62,7 +62,7 @@ OGP用に `public/ogp.jpg`（1200×630）、`public/logo.png` を配置。
 ## 差し替えが必要な箇所
 - `［　］` 表記すべて（職人歴・資格・各市intro・事例・声・コラム本文）
 - `lib/seo.ts` の geo 座標（GBPの正確なピン）
-- 写真（ヒーロー・サービス・施工事例・代表）— 現状 `readdy.ai` の外部URLを参照。自社ホスト画像へ差し替え推奨
+- 写真（施工事例・代表）— 実際の現場と代表の写真が届いたら掲載する。それまでは写真なしで表示する
 - まるあいくんの画像（`lib/maruai.ts` の `MARUAI_IMAGES` — 現状 `public.readdy.ai` を参照）
 - 施工事例（Supabase `works` テーブル。初期の id 1〜9 は内容・画像URLの差し替え推奨）
 - `lib/faq.ts` の支払い方法の回答

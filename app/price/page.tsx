@@ -27,14 +27,15 @@ const INCLUDED = [
 ];
 const YEN_MAX = 110; // 料金の棒の目盛り上限（万円）
 const YEARS_MAX = 25; // 耐用年数の目盛り上限（年）
-// グレードが上がるほど濃くなる緑（一色の濃淡）
-const BAR_TONE = ['oklch(82% 0.042 175)', 'oklch(74% 0.06 175)', 'oklch(66% 0.078 175)', 'oklch(58% 0.09 175)', 'oklch(48% 0.084 175)'];
+// グレードが上がるほど濃くなる緑（黄から緑へ）
+const BAR_TONE = ['var(--color-gold)', 'oklch(82% 0.15 115)', 'oklch(72% 0.13 145)', 'oklch(60% 0.12 160)', 'var(--color-accent)'];
 
 // 構成：見出し → 料金と耐用年数の比較グラフ → 補足の2項 → シミュレーター
 export default function PricePage() {
   return (
     <main className="relative">
       <PageHero
+        pose="thumbsUp"
         title="外壁塗装、いくらかかる？"
         description="守りたい年数で選べる、明確な料金。シミュレーターでその場で概算も出せます。"
       />
@@ -47,7 +48,7 @@ export default function PricePage() {
           </p>
 
           {/* プラン比較のグラフ：料金（左）と耐用年数の目安（右）を同じ行で比べる */}
-          <figure className="mt-10 m-0 border-t border-ink pt-6">
+          <figure className="mt-10 m-0 border-t-bar border-ink pt-6">
             <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <span className="font-display font-bold text-title text-ink">塗料のグレード別　料金と持ちの比較</span>
               <span className="text-[0.8125rem] text-ink-2">料金：延床25坪・足場代込み・税抜</span>
@@ -97,7 +98,7 @@ export default function PricePage() {
                         ></div>
                         {/* 金額は棒の内側の右端に（はみ出さないように） */}
                         <span
-                          className={`absolute top-1/2 -translate-y-1/2 -translate-x-full pr-3 font-figure font-bold tabular-nums whitespace-nowrap ${i < 2 ? 'text-ink' : 'text-plate'}`}
+                          className={`absolute top-1/2 -translate-y-1/2 -translate-x-full pr-3 font-figure font-bold tabular-nums whitespace-nowrap ${i < 3 ? 'text-ink' : 'text-plate'}`}
                           style={{ left: `${(g.yen / YEN_MAX) * 100}%` }}
                         >
                           <span className="text-[1.25rem] md:text-[1.375rem]">{g.yen}</span>

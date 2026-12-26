@@ -25,6 +25,7 @@ export default function ContactPage() {
   return (
     <main className="relative">
       <PageHero
+        pose="wave"
         title="お問い合わせ"
         description="ご相談はどのような事でもお気軽にどうぞ。診断・お見積りは無料です。"
       />

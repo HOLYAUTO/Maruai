@@ -113,9 +113,9 @@ export default function SimulationSection() {
   const partsLabels = partsOptions.filter((p) => selectedParts[p.key]).map((p) => p.label);
 
   return (
-    <section id="simulation" className="bg-paper-2 py-[var(--section-gap)]">
+    <section id="simulation" className="bg-gold border-y-bar border-ink py-[var(--section-gap)]">
       <div className="container">
-        <h2>あなたのお家はいくら？</h2>
+        <h2>うちはいくら？</h2>
         <p className="lead mt-4">
           坪数とプランを選ぶと、おおよその料金が出ます。訪問販売の見積もりと比べてみてください。登録はいりません。
         </p>
@@ -123,8 +123,8 @@ export default function SimulationSection() {
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
           {/* 手順：本当に順番がある作業なので <ol> */}
           <ol className="lg:col-span-7 [counter-reset:step]">
-            <li className="border-t border-ink pt-6 pb-10 [counter-increment:step]">
-              <h3 className="text-[1.25rem] before:content-[counter(step)_'.'] before:mr-2">
+            <li className="border-t-bar border-ink pt-6 pb-10 [counter-increment:step]">
+              <h3 className="text-[1.5rem] before:content-[counter(step)_'.'] before:mr-2">
                 延床面積を選択
               </h3>
               <div className="mt-6">
@@ -160,8 +160,8 @@ export default function SimulationSection() {
               </div>
             </li>
 
-            <li className="border-t border-ink pt-6 pb-10 [counter-increment:step]">
-              <h3 className="text-[1.25rem] before:content-[counter(step)_'.'] before:mr-2">
+            <li className="border-t-bar border-ink pt-6 pb-10 [counter-increment:step]">
+              <h3 className="text-[1.5rem] before:content-[counter(step)_'.'] before:mr-2">
                 塗装プランを選択
               </h3>
               <ul className="mt-6 grid gap-2">
@@ -174,14 +174,14 @@ export default function SimulationSection() {
                         onClick={() => setPlan(p.key)}
                         aria-pressed={active}
                         className={`w-full grid grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-4 min-h-[64px] text-left rounded-control border bg-plate transition-colors duration-short ${
-                          active ? "border-accent ring-1 ring-accent" : "border-paper-3 hover:border-ink"
+                          active ? "border-ink !bg-accent !text-accent-ink [&_*]:!text-accent-ink [&_*]:!border-accent-ink" : "border-ink hover:bg-paper-2"
                         }`}
                       >
                         <span
                           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${active ? "border-accent" : "border-ink"}`}
                           aria-hidden="true"
                         >
-                          {active && <span className="w-2.5 h-2.5 rounded-full bg-accent"></span>}
+                          {active && <span className="w-2.5 h-2.5 rounded-full bg-plate"></span>}
                         </span>
                         <span>
                           <span className="block text-lg font-bold text-ink">{p.name}</span>
@@ -195,12 +195,12 @@ export default function SimulationSection() {
               </ul>
             </li>
 
-            <li className="border-t border-ink pt-6 pb-10 [counter-increment:step]">
-              <h3 className="text-[1.25rem] before:content-[counter(step)_'.'] before:mr-2">
+            <li className="border-t-bar border-ink pt-6 pb-10 [counter-increment:step]">
+              <h3 className="text-[1.5rem] before:content-[counter(step)_'.'] before:mr-2">
                 施工箇所を選択
               </h3>
               <p className="mt-3 label">外壁塗装は基本料金に含まれています。追加で施工したい箇所をチェックしてください。</p>
-              <div className="mt-5 flex items-center justify-between gap-3 px-4 py-3 rounded-control bg-plate border border-paper-3">
+              <div className="mt-5 flex items-center justify-between gap-3 px-4 py-3 rounded-control bg-plate border border-ink">
                 <span className="inline-flex items-center gap-3 text-base font-bold text-ink">
                   <i className="ri-checkbox-line text-xl" aria-hidden="true"></i>
                   外壁塗装（基本）
@@ -217,7 +217,7 @@ export default function SimulationSection() {
                       onClick={() => togglePart(p.key)}
                       aria-pressed={isChecked}
                       className={`flex items-center gap-3 px-3 py-3 min-h-[56px] text-left rounded-control border bg-plate transition-colors duration-short ${
-                        isChecked ? "border-accent ring-1 ring-accent" : "border-paper-3 hover:border-ink"
+                        isChecked ? "border-ink !bg-accent !text-accent-ink [&_*]:!text-accent-ink [&_*]:!border-accent-ink" : "border-ink hover:bg-paper-2"
                       }`}
                     >
                       <i className={`text-xl ${isChecked ? "ri-checkbox-fill text-accent" : "ri-checkbox-blank-line"}`} aria-hidden="true"></i>
@@ -249,10 +249,10 @@ export default function SimulationSection() {
             </p>
             <p className="mt-2 text-sm text-plate-ink">※現地調査後の正式見積もりとは異なる場合があります。足場代込み。</p>
             <div className="mt-6 flex flex-col gap-3">
-              <button type="button" onClick={handleRequestEstimate} className="btn btn--primary w-full">
+              <button type="button" onClick={handleRequestEstimate} className="btn btn--sign w-full">
                 この内容で詳細見積もりを依頼する
               </button>
-              <a href="tel:029-886-7913" className="btn btn--on-ink w-full">
+              <a href="tel:029-886-7913" className="btn btn--secondary w-full">
                 <i className="ri-phone-line text-xl" aria-hidden="true"></i>
                 電話で相談する
               </a>

@@ -18,7 +18,7 @@ const NUDGE: Record<string, [number, number]> = {
 export default function AreaMap() {
   const { w, h, munis, lake } = MAIN_MAP;
   return (
-    <figure className="m-0 rounded-card bg-plate border border-paper-3 shadow-card overflow-hidden">
+    <figure className="m-0 rounded-card bg-plate border-[3px] border-ink overflow-hidden">
       <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 md:px-6 pt-5 md:pt-6">
         <span className="flex items-center gap-2 font-display font-bold text-title text-ink">
           茨城県南部の対応エリア
@@ -28,7 +28,7 @@ export default function AreaMap() {
             <span className="w-3.5 h-3.5 rounded-[3px] bg-accent"></span>本社（阿見町）
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-3.5 h-3.5 rounded-[3px] bg-[oklch(86%_0.042_175)] border border-[oklch(70%_0.066_175)]"></span>主な施工エリア
+            <span className="w-3.5 h-3.5 rounded-[3px] bg-[oklch(88%_0.175_94)] border border-[oklch(25.5%_0.05_262)]"></span>主な施工エリア
           </span>
         </span>
       </figcaption>
@@ -61,8 +61,8 @@ export default function AreaMap() {
                 <path
                   key={m.name}
                   d={m.d}
-                  fill={isHq ? "var(--color-accent)" : isMain ? "oklch(86% 0.042 175)" : "oklch(99% 0.004 85)"}
-                  stroke={isHq || isMain ? "oklch(62% 0.072 175)" : "oklch(82% 0.01 80)"}
+                  fill={isHq ? "var(--color-accent)" : isMain ? "oklch(88% 0.175 94)" : "oklch(99% 0.004 85)"}
+                  stroke={isHq || isMain ? "oklch(25.5% 0.05 262)" : "oklch(82% 0.01 80)"}
                   strokeWidth={isHq || isMain ? 1.4 : 0.9}
                   strokeLinejoin="round"
                   className="transition-[fill] duration-short hover:brightness-95"

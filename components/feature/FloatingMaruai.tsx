@@ -163,7 +163,7 @@ export function FloatingMaruai() {
     }
   }, [displayData, resetAutoHideTimer]);
 
-  const shouldShow = visible && displayData != null && activeSection !== "top";
+  const shouldShow = visible && displayData != null && activeSection !== "top" && activeSection !== "message"; // 大きなまるあいくんがいる場面では出さない
 
   if (!displayData) return null;
 

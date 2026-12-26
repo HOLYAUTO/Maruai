@@ -112,7 +112,7 @@ export default function CompanyPage() {
                   </div>
                 </figure>
               ) : null}
-              <div className={`border-t border-ink pt-6 ${REP_PHOTO ? "mt-4" : ""}`}>
+              <div className={`border-t-bar border-ink pt-6 ${REP_PHOTO ? "mt-4" : ""}`}>
                 <div className="flex items-center gap-4">
                   <img
                     src="/images/maruai/logo-mark.png"
@@ -167,7 +167,7 @@ export default function CompanyPage() {
           <h2>資格と登録</h2>
           <ul className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
             {CREDENTIALS.map((c) => (
-              <li key={c.name} className="border-t border-ink pt-6">
+              <li key={c.name} className="border-t-bar border-ink pt-6">
                 <div className="flex items-start gap-4">
                   <div className="min-w-0">
                     <p className="text-sm text-ink-2">{c.issuer}</p>
@@ -194,7 +194,7 @@ export default function CompanyPage() {
           <h2>会社の情報</h2>
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-start">
-            <dl className="lg:col-span-7 border-t border-ink">
+            <dl className="lg:col-span-7 border-t-bar border-ink">
               {CORP.map(([k, v]) => (
                 <div key={String(k)} className="grid grid-cols-1 sm:grid-cols-[9em_minmax(0,1fr)] border-b border-paper-3 ">
                   <dt className="pt-4 sm:py-4 text-sm font-bold text-ink">{k}</dt>

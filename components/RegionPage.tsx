@@ -57,7 +57,7 @@ export async function RegionPage({
       />
 
       {/* Banner */}
-      <section className="bg-paper-2 border-b border-paper-3">
+      <section className="bg-gold border-b-bar border-ink">
         <div className="container pt-[var(--space-xl)] pb-[var(--space-2xl)]">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-8 items-center">
             <div className="md:col-span-7">
@@ -78,7 +78,7 @@ export async function RegionPage({
               </div>
             </div>
             </div>
-            <div className="md:col-span-5 rounded-card bg-plate border border-paper-3 p-4">
+            <div className="md:col-span-5 rounded-card bg-plate border-[3px] border-ink p-4">
               <WorkLocator location={`茨城県${c.name}`} />
               <p className="mt-3 text-xs text-muted">茨城県南部の地図（{c.name}を緑で表示）</p>
             </div>
@@ -111,7 +111,7 @@ export async function RegionPage({
                 <li key={ex.id}>
                   <Link
                     href={`/works/${ex.id}`}
-                    className="group flex flex-col h-full rounded-card bg-plate border border-paper-3 p-5 no-underline text-ink hover:border-ink"
+                    className="group flex flex-col h-full rounded-card bg-plate border-[3px] border-ink p-5 no-underline text-ink hover:bg-gold"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-sm font-bold text-accent">{ex.category}</span>
@@ -137,7 +137,7 @@ export async function RegionPage({
             <h2 className="max-w-none text-[clamp(1.5rem,1.4vw+1rem,2.25rem)]">{c.name}のお客様の声</h2>
             <div className="mt-8 grid gap-4">
               {voices.map((v) => (
-                <article key={v.id} className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-3 rounded-card bg-plate border border-paper-3 p-6">
+                <article key={v.id} className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-3 rounded-card bg-plate border-[3px] border-ink p-6">
                   <div className="md:col-span-5">
                     <Stars rating={v.rating} />
                     {v.headline && <h3 className="mt-3">{v.headline}</h3>}

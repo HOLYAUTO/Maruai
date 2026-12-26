@@ -3,10 +3,10 @@ import AreaMap from "./AreaMap";
 // 施工エリア：説明と、茨城県南部の地図
 export default function AreaSection() {
   return (
-      <section id="area" className="bg-paper py-[var(--section-gap-s)]">
+      <section id="area" className="bg-paper border-t-bar border-ink py-[var(--section-gap)]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
           <div className="lg:col-span-5">
-            <h2>阿見町から60分以内で伺います</h2>
+            <h2>阿見町から、<br />60分以内。</h2>
             <p className="mt-6 text-base text-ink-2">
               ご相談や心配ごとにすぐ駆けつけられるよう、伺う地域を絞っています。近くなので、工事のあとも呼んでいただければ伺えます。
             </p>

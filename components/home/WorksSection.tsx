@@ -23,7 +23,7 @@ export default async function WorksSection() {
             <li key={ex.id} className={i >= 2 ? "hidden md:block" : undefined}>
               <Link
                 href={`/works/${ex.id}`}
-                className="group flex flex-col h-full rounded-card bg-plate border border-paper-3 p-5 no-underline text-ink hover:border-ink"
+                className="group flex flex-col h-full rounded-card bg-plate border-[3px] border-ink p-5 no-underline text-ink hover:bg-gold"
               >
                 <WorkLocator location={ex.location} />
                 <div className="mt-4 flex items-center justify-between gap-3">

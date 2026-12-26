@@ -50,7 +50,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-[var(--z-sticky-nav)] bg-[color-mix(in_oklab,var(--color-paper)_94%,transparent)] backdrop-blur border-b border-paper-3">
+    <header className="sticky top-0 z-[var(--z-sticky-nav)] bg-paper border-b-bar border-ink">
       <div className="container">
         <div className="flex items-center justify-between gap-6 min-h-[68px] lg:min-h-[84px]">
           {/* ロゴ：社名と、小さく地域・業種 */}
@@ -76,14 +76,14 @@ export function Navbar() {
           </a>
 
           <nav aria-label="サイト内" className="hidden xl:block">
-            <ul className="flex items-center gap-x-7 xl:gap-x-9">
+            <ul className="flex items-center gap-x-6 2xl:gap-x-9">
               {navLinks.slice(1, -1).map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
                     aria-current={link.href === pathname ? "page" : undefined}
-                    className="relative text-[0.9375rem] font-medium text-ink no-underline whitespace-nowrap py-2 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:bg-accent after:scale-x-0 after:origin-left after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+                    className="relative text-[0.9375rem] font-bold text-ink no-underline whitespace-nowrap py-2 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-1 after:bg-accent after:scale-x-0 after:origin-left after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
                   >
                     {link.label}
                   </a>
@@ -92,9 +92,9 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3 sm:gap-4 xl:gap-6 shrink-0">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <a href="tel:029-886-7913" className="hidden min-[1380px]:flex flex-col items-end no-underline text-ink leading-none whitespace-nowrap">
-              <span className="flex items-center gap-1.5 font-figure font-bold text-[1.375rem] tabular-nums">
+              <span className="flex items-center gap-1.5 font-figure text-[1.1875rem] tabular-nums">
                 <i className="ri-phone-fill text-accent text-lg" aria-hidden="true"></i>
                 029-886-7913
               </span>
@@ -109,7 +109,7 @@ export function Navbar() {
             </a>
             <button
               type="button"
-              className="xl:hidden inline-flex items-center justify-center w-12 h-12 rounded-control border border-paper-3 bg-plate text-ink"
+              className="xl:hidden inline-flex items-center justify-center w-12 h-12 rounded-control border-[3px] border-ink bg-gold text-ink"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="メニュー"
               aria-expanded={mobileOpen}
@@ -122,7 +122,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <nav id="site-menu" aria-label="サイト内（モバイル）" className="xl:hidden border-t border-paper-3 bg-paper">
+        <nav id="site-menu" aria-label="サイト内（モバイル）" className="xl:hidden border-t-bar border-ink bg-paper">
           <div className="container pb-6">
             <ul className="divide-y divide-paper-3">
               {navLinks.map((link) => (
@@ -130,7 +130,7 @@ export function Navbar() {
                   <a
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="flex items-center justify-between min-h-[54px] text-base font-medium text-ink no-underline"
+                    className="flex items-center justify-between min-h-[54px] text-base font-bold text-ink no-underline"
                   >
                     {link.label}
                   </a>
