@@ -1,4 +1,5 @@
 // lib/seo.ts
+import { SERVICE_AREAS } from './area';
 import type { City } from './content';
 import type { Faq } from './faq';
 
@@ -29,7 +30,7 @@ export const localBusinessJsonLd = {
     addressCountry: 'JP',
   },
   geo: { '@type': 'GeoCoordinates', latitude: 36.032, longitude: 140.214 }, // GBPの正確なピンに差し替え
-  areaServed: ['阿見町', '牛久市', '土浦市', 'つくば市', '取手市', '龍ケ崎市'].map((name) => ({
+  areaServed: SERVICE_AREAS.map((name) => ({
     '@type': 'City',
     name,
   })),

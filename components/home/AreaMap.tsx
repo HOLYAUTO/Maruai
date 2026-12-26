@@ -1,17 +1,16 @@
+import { HQ_AREA as HQ, MAIN_AREAS } from "@/lib/area";
 import { MAIN_MAP, INSET_MAP, WATER_PATH } from "@/lib/ibarakiMap";
 
 // 対応エリアの地図：国土数値情報の市町村境界から描いた茨城県南部。
-// 阿見町（本社）を濃い緑、主な施工エリアの5市を淡い緑、その他の市町村は地の色。
-const HQ = "阿見町";
-const MAIN_AREAS = ["牛久市", "土浦市", "つくば市", "取手市", "龍ケ崎市"];
+// 阿見町（本社）を濃い緑、主な施工エリア（lib/area.ts）を淡い緑、その他の市町村は地の色。
 // 地名を小さく添える周辺の市町村（読みやすさのため一部だけ）
-const CONTEXT_LABELS = ["石岡市", "かすみがうら市", "稲敷市", "美浦村", "つくばみらい市", "守谷市", "常総市", "河内町", "利根町", "行方市"];
+const CONTEXT_LABELS = ["石岡市", "つくばみらい市", "守谷市", "常総市", "行方市"];
 // 地名の位置の微調整（重心が境界寄りになる市町村）
 const NUDGE: Record<string, [number, number]> = {
   "つくば市": [0, -10],
   "土浦市": [-6, -6],
   "龍ケ崎市": [0, 4],
-  "かすみがうら市": [10, -30],
+  "かすみがうら市": [14, 8],
   "阿見町": [6, 2],
 };
 
@@ -37,7 +36,7 @@ export default function AreaMap() {
         <svg viewBox={`0 0 ${w} ${h}`} className="block w-full h-auto" role="img" aria-labelledby="area-map-title area-map-desc">
           <title id="area-map-title">茨城県南部の地図：丸愛装業の対応エリア</title>
           <desc id="area-map-desc">
-            本社のある阿見町を中心に、牛久市・土浦市・つくば市・取手市・龍ケ崎市が主な施工エリアです。阿見町の北東には霞ヶ浦があります。
+            本社のある阿見町を中心に、{MAIN_AREAS.join("・")}が主な施工エリアです。阿見町の北東には霞ヶ浦があります。
           </desc>
           <defs>
             <clipPath id="area-map-clip">
@@ -76,7 +75,7 @@ export default function AreaMap() {
           </g>
 
           {/* 霞ヶ浦 */}
-          <text x={lake[0]} y={lake[1]} textAnchor="middle" fontSize="15" fontWeight="700" fill="oklch(45% 0.08 230)" letterSpacing="0.3em">
+          <text x={lake[0] + 22} y={lake[1] + 16} textAnchor="middle" fontSize="15" fontWeight="700" fill="oklch(45% 0.08 230)" letterSpacing="0.3em">
             霞ヶ浦
           </text>
           <text x={w * 0.36} y={h - 14} textAnchor="middle" fontSize="12" fill="var(--color-muted)" letterSpacing="0.2em">
@@ -126,9 +125,10 @@ export default function AreaMap() {
               const x = m.cx + dx, y = m.cy + dy;
               return (
                 <g key={m.name}>
-                  <circle cx={x} cy={y - 26} r="15" fill="var(--color-ink)" />
-                  <text x={x} y={y - 21} textAnchor="middle" fontSize="14" fontWeight="700" fill="white">丸</text>
-                  <path d={`M${x - 6} ${y - 13} L${x} ${y - 4} L${x + 6} ${y - 13} Z`} fill="var(--color-ink)" />
+                  {/* 目印：会社のロゴマーク（紺の縁と三角で地図のピンにする） */}
+                  <path d={`M${x - 8} ${y - 13} L${x} ${y - 2} L${x + 8} ${y - 13} Z`} fill="var(--color-ink)" />
+                  <circle cx={x} cy={y - 30} r="21" fill="var(--color-ink)" />
+                  <image href="/images/maruai/logo-mark.png" x={x - 19} y={y - 49} width="38" height="38" />
                   <text x={x} y={y + 16} textAnchor="middle" fontSize="18" fontWeight="700" fill="white" stroke="var(--color-accent-deep)" strokeWidth="3" paintOrder="stroke">
                     阿見町
                   </text>

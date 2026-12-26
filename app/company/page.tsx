@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/site/PageHero';
 import WorkLocator from '@/components/examples/WorkLocator';
+import { SERVICE_AREAS } from '@/lib/area';
 
 export const metadata: Metadata = {
   title: '会社概要',
@@ -23,7 +24,7 @@ const CORP: [string, React.ReactNode][] = [
   ],
   ['受付時間', '平日 9:00〜18:00'],
   ['施工内容', '外壁塗装・屋根塗装・コーキング・防水工事'],
-  ['対応エリア', '阿見町・牛久市・土浦市・つくば市・取手市・龍ケ崎市（60分圏内）'],
+  ['対応エリア', `${SERVICE_AREAS.join('・')}（60分圏内）`],
   [
     '保有資格',
     <>

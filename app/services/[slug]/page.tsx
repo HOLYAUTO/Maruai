@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SERVICE_AREAS } from '@/lib/area';
 import AreaMap from '@/components/home/AreaMap';
 import { notFound } from 'next/navigation';
 import { SERVICES, SERVICE_LIST } from '@/lib/services';
@@ -8,7 +9,6 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SITE } from '@/lib/seo';
 
 const LINE = 'https://line.me/ti/p/UxXZqXMSWE';
-const AREAS = ['阿見町', '牛久市', '土浦市', 'つくば市', '取手市', '龍ケ崎市'];
 
 export function generateStaticParams() {
   return SERVICE_LIST.map((s) => ({ slug: s.slug }));
@@ -47,7 +47,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
     name: s.name,
     url: `${SITE}/services/${s.slug}`,
     provider: { '@id': `${SITE}/#business` },
-    areaServed: AREAS.map((name) => ({ '@type': 'City', name })),
+    areaServed: SERVICE_AREAS.map((name) => ({ '@type': 'City', name })),
   };
 
   return (
@@ -121,7 +121,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
           <div className="lg:col-span-5">
             <h2 className="text-[clamp(1.625rem,1.6vw+1rem,2.5rem)]">対応エリア</h2>
             <p className="mt-5 text-base text-ink-2">
-              {AREAS.join("・")}を中心に、すぐ駆けつけられる60分圏内で施工しています。
+              {SERVICE_AREAS.join("・")}を中心に、すぐ駆けつけられる60分圏内で施工しています。
             </p>
             {(s.slug === 'gaiheki-tosou' || s.slug === 'yane-tosou') && (
               <Link href={`/${s.slug}/ami`} className="btn btn--secondary mt-6">
