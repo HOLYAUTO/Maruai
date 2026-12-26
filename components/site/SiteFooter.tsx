@@ -19,7 +19,7 @@ export function SiteFooter() {
       <section aria-label="お問い合わせ" className="bg-accent text-accent-ink">
         <div className="container py-[var(--space-2xl)] grid grid-cols-1 xl:grid-cols-12 gap-x-8 gap-y-8 items-center">
           <div className="xl:col-span-6">
-            <p className="font-display font-bold text-[clamp(1.5rem,1.6vw+0.75rem,2rem)] leading-snug [&>span]:inline-block">
+            <p className="font-display font-bold tracking-[0.05em] text-[clamp(1.375rem,1.2vw+0.75rem,1.75rem)] leading-snug [&>span]:inline-block">
               <span>お見積もり・現地診断は</span><span>無料です。</span>
             </p>
             <p className="mt-2 text-base opacity-90">ご相談はどのような事でもお気軽にどうぞ。</p>
@@ -120,7 +120,7 @@ export function SiteFooter() {
                   （<a href={c.licenseUrl} target="_blank" rel="noopener noreferrer license" className="underline">{c.license}</a>）
                 </span>
               ))}
-              ／Wikimedia Commons より。枠に合わせてトリミングしています。
+              ／Wikimedia Commons より。枠に合わせてトリミングし、一部は色味を調整しています。
             </p>
             <p className="mt-2">© 2026 株式会社 丸愛装業</p>
           </div>

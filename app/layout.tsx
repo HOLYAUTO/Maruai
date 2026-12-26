@@ -1,6 +1,6 @@
 import { MobileCtaBar } from '@/components/site/MobileCtaBar';
 import type { Metadata } from 'next';
-import { BIZ_UDPGothic, Yuji_Syuku } from 'next/font/google';
+import { Zen_Kaku_Gothic_New, Yuji_Syuku } from 'next/font/google';
 import 'remixicon/fonts/remixicon.css';
 import './globals.css';
 import { Navbar } from '@/components/site/Navbar';
@@ -10,10 +10,10 @@ import { JsonLd } from '@/components/JsonLd';
 import { PaintIntro } from '@/components/PaintIntro';
 import { localBusinessJsonLd, SITE, IS_PRODUCTION } from '@/lib/seo';
 
-// 見出し・数字・本文とも BIZ UDPゴシック（太さは 400 と 700 のみ）。
+// 見出し・数字・本文とも Zen 角ゴシック New（太さは 400 と 500 のみ）。
 // CSS 変数は app/tokens.css の --font-* が参照する。
-const gothic = BIZ_UDPGothic({
-  weight: ['400', '700'],
+const gothic = Zen_Kaku_Gothic_New({
+  weight: ['400', '500'],
   subsets: ['latin'],
   variable: '--font-gothic',
   display: 'swap',

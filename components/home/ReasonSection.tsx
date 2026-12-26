@@ -40,10 +40,10 @@ export default function ReasonSection() {
           <figcaption className="visually-hidden">築年数と、外壁の状態の目安</figcaption>
           <div className="relative" aria-hidden="true">
             {/* 帯：0〜7年 きれい / 7〜10年 塗り替えどき / 10年〜 劣化が進む */}
-            <div className="flex h-5 gap-[2px]">
-              <div className="w-[46.6%] bg-[oklch(87%_0.05_173)]"></div>
+            <div className="flex h-2.5 gap-[2px]">
+              <div className="w-[46.6%] bg-[oklch(84%_0.03_172)]"></div>
               <div className="w-[20%] bg-accent"></div>
-              <div className="flex-1 bg-[oklch(62%_0.015_255)]"></div>
+              <div className="flex-1 bg-[oklch(72%_0.008_190)]"></div>
             </div>
             {/* 目盛り */}
             <div className="relative h-8 mt-2 text-sm font-figure font-bold text-ink-2 tabular-nums">
@@ -74,8 +74,8 @@ export default function ReasonSection() {
         {/* 劣化サイン：症状ごとに、状態と放置した場合を横に並べる */}
         <ul className="mt-14 border-t border-ink">
           {reasons.map((r) => (
-            <li key={r.title} className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-2 py-6 border-b border-paper-3">
-              <h3 className="md:col-span-3 text-[1.25rem]">
+            <li key={r.title} className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-2 py-8 border-b border-paper-3">
+              <h3 className="md:col-span-3 text-[1.125rem]">
                 {r.title}
                 <span className={`ml-3 text-sm whitespace-nowrap ${r.severity === "危険" ? "text-error" : "text-muted"}`}>{r.severity}</span>
               </h3>

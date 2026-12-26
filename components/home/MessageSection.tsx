@@ -4,7 +4,7 @@ export default function MessageSection() {
     <section id="message" className="bg-paper-2 py-[var(--section-gap)]">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8">
         <h2 className="lg:col-span-4">代表の小林力也です</h2>
-        <div className="lg:col-span-7 lg:col-start-6 space-y-7 text-[1.0625rem] leading-[2] text-ink [word-break:auto-phrase] [&>p]:max-w-[36em]">
+        <div className="lg:col-span-7 lg:col-start-6 space-y-7 text-base leading-[2.2] text-ink [word-break:auto-phrase] [&>p]:max-w-[36em]">
           <p className="text-title font-bold leading-relaxed">
             皆さんは100万円を貯めるのに、どのくらいの時間がかかりますか？
           </p>

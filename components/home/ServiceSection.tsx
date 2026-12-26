@@ -38,25 +38,25 @@ export default function ServiceSection() {
         <h2>頼める工事</h2>
         <p className="lead mt-4">どの工事も自社の職人が施工します。下請けには出しません。</p>
 
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10">
+        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10">
           <a href={main.href} className="group lg:col-span-6 no-underline text-ink">
             <div className="aspect-[4/3]" data-slot="service-main" data-alt={main.alt}>
               <img src={main.image} alt={main.alt} loading="lazy" />
             </div>
-            <h3 className="mt-5 text-[1.75rem] group-hover:text-accent group-hover:underline">{main.title}</h3>
-            <p className="mt-2 text-base text-ink-2">{main.desc}</p>
+            <h3 className="mt-5 text-[1.5rem] group-hover:text-accent group-hover:underline">{main.title}</h3>
+            <p className="mt-3 text-base leading-[1.95] text-ink-2">{main.desc}</p>
           </a>
 
           <ul className="lg:col-span-6 border-t border-paper-3 lg:border-t-0">
             {others.map((s) => (
-              <li key={s.title} className="border-b border-paper-3 py-6 lg:first:pt-0">
+              <li key={s.title} className="border-b border-paper-3 py-8 lg:first:pt-0">
                 <a href={s.href} className="group grid grid-cols-[104px_1fr] sm:grid-cols-[176px_1fr] gap-x-5 sm:gap-x-6 no-underline text-ink">
                   <div className="aspect-square sm:aspect-[4/3] self-start" data-slot="service" data-alt={s.alt}>
                     <img src={s.image} alt={s.alt} loading="lazy" />
                   </div>
                   <div>
-                    <h3 className="text-[1.25rem] group-hover:text-accent group-hover:underline">{s.title}</h3>
-                    <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">{s.desc}</p>
+                    <h3 className="text-[1.125rem] group-hover:text-accent group-hover:underline">{s.title}</h3>
+                    <p className="mt-1.5 text-[0.9375rem] leading-[1.85] text-ink-2">{s.desc}</p>
                   </div>
                 </a>
               </li>

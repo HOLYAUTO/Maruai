@@ -22,8 +22,8 @@ const ROWS: { who: string; sub: string; segments: Segment[] }[] = [
 ];
 
 const TONE: Record<Segment["tone"], { bar: string; text: string }> = {
-  lost: { bar: "bg-[oklch(62%_0.015_255)]", text: "text-ink" },
-  lost2: { bar: "bg-[oklch(83%_0.01_255)]", text: "text-ink" },
+  lost: { bar: "bg-[oklch(76%_0.008_190)]", text: "text-ink" },
+  lost2: { bar: "bg-[oklch(88%_0.006_190)]", text: "text-ink" },
   work: { bar: "bg-accent", text: "text-accent-ink" },
 };
 
@@ -39,11 +39,11 @@ export default function MoneyFlowSection() {
             {ROWS.map((row) => (
               <div key={row.who}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <p className="font-display font-bold text-[1.25rem] text-ink">{row.who}</p>
+                  <p className="font-display font-bold text-[1.125rem] text-ink">{row.who}</p>
                   <p className="text-sm text-muted">{row.sub}</p>
                 </div>
                 {/* 棒：セグメントの間に2pxの隙間 */}
-                <div className="mt-3 flex gap-[2px] h-16 md:h-20">
+                <div className="mt-3 flex gap-[2px] h-14 md:h-16">
                   {row.segments.map((seg) => (
                     <div
                       key={seg.key}
@@ -91,7 +91,7 @@ export default function MoneyFlowSection() {
           </table>
         </figure>
 
-        <p className="mt-10 text-title font-bold leading-relaxed text-ink max-w-[32em]">
+        <p className="mt-14 text-title font-bold leading-relaxed text-ink max-w-[32em]">
           工事に使われるのは、<span className="inline-block">一般的な業者で約30万円、</span><span className="inline-block">丸愛装業なら100万円。</span><span className="inline-block">約3倍の差になります。</span>
         </p>
         <p className="mt-4 text-base text-ink-2 max-w-[44em]">
