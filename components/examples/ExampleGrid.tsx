@@ -137,7 +137,7 @@ export default function ExampleGrid({
                     setVisibleCount(6);
                   }}
                   className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 min-h-[40px] rounded-control border px-4 text-sm font-bold transition-colors ${
-                    on ? "bg-ink border-ink text-plate-ink" : "bg-plate border-paper-3 text-ink hover:border-ink"
+                    on ? "bg-ink border-ink text-plate-ink" : "bg-plate border-paper-3 text-ink hover:bg-gold"
                   }`}
                 >
                   {cat}
@@ -152,7 +152,7 @@ export default function ExampleGrid({
         </div>
 
         {/* 工事の記録 */}
-        <ul role="list" className="mt-8 border-t border-ink">
+        <ul role="list" className="mt-8 border-t-bar border-ink">
           {displayed.map((ex) => (
             <li key={ex.id}>
               <article className="border-b border-paper-3 py-8 md:py-10 grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_300px] gap-x-8 gap-y-6">

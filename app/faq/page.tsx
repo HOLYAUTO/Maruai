@@ -17,6 +17,7 @@ export default function FaqPage() {
     <main className="relative">
       <JsonLd data={faqJsonLd(FAQS)} />
       <PageHero
+        pose="thumbsUp"
         title="よくある質問"
         description="お問い合わせの前に、よくいただくご質問をまとめました。"
       />
@@ -49,7 +50,7 @@ export default function FaqPage() {
                 <h2 className="flex items-center gap-3 text-[clamp(1.375rem,1vw+1rem,1.75rem)]">
                   {c.label}
                 </h2>
-                <div className="mt-5 border-t border-ink">
+                <div className="mt-5 border-t-bar border-ink">
                   {FAQS.filter((f) => f.cat === c.key).map((f, i) => (
                     <details
                       key={f.q}
@@ -60,7 +61,7 @@ export default function FaqPage() {
                         <span className="shrink-0 pt-0.5 text-lg font-bold text-accent" aria-hidden="true">
                           Q
                         </span>
-                        <span className="flex-1 pt-0.5 font-display font-bold text-[1.125rem] md:text-[1.25rem] leading-snug text-ink">
+                        <span className="flex-1 pt-0.5 font-bold text-[1.125rem] md:text-[1.25rem] leading-snug text-ink">
                           {f.q}
                         </span>
                         <i

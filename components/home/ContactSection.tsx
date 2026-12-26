@@ -85,7 +85,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="bg-paper py-[var(--section-gap)]">
+    <section id="contact" className="bg-paper border-t-bar border-ink py-[var(--section-gap)]">
       <div className="container">
         <h2>ご相談から工事のあとまで</h2>
         <p className="lead mt-4">
@@ -167,7 +167,7 @@ export default function ContactSection() {
           </div>
 
           {/* 右：フォーム */}
-          <div className="lg:col-span-6 lg:col-start-7 bg-paper-2 p-6 md:p-10">
+          <div className="lg:col-span-6 lg:col-start-7 bg-paper-2 border-[3px] border-ink p-5 md:p-10">
             <h3>メールでのお問い合わせ</h3>
 
             {submitted ? (
@@ -254,7 +254,7 @@ export default function ContactSection() {
                 </p>
 
                 {error && (
-                  <p className="text-base font-medium text-error border-l-bar border-error pl-3" role="alert">
+                  <p className="text-base font-medium text-error border-l-4 border-error pl-3" role="alert">
                     {error}
                   </p>
                 )}

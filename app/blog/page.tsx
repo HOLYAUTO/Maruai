@@ -39,7 +39,7 @@ export default async function BlogPage() {
               {/* 最新の記事 */}
               <Link
                 href={`/blog/${latest.slug}`}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-5 rounded-card bg-plate border border-paper-3 p-6 md:p-10 no-underline text-ink hover:border-ink"
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-5 rounded-card bg-plate border-[3px] border-ink p-6 md:p-10 no-underline text-ink hover:bg-gold"
               >
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-3">
@@ -65,7 +65,7 @@ export default async function BlogPage() {
                     <li key={p.slug}>
                       <Link
                         href={`/blog/${p.slug}`}
-                        className="group flex flex-col h-full rounded-card bg-plate border border-paper-3 p-6 no-underline text-ink hover:border-ink"
+                        className="group flex flex-col h-full rounded-card bg-plate border-[3px] border-ink p-6 no-underline text-ink hover:bg-gold"
                       >
                         <PostDate iso={p.published_at} />
                         <h2 className="mt-3 max-w-none text-[1.25rem] leading-snug decoration-1 underline-offset-[0.2em] group-hover:underline">{p.title}</h2>
@@ -90,7 +90,7 @@ export default async function BlogPage() {
               </div>
 
               <h2 className="mt-[var(--space-2xl)] text-title">よく聞かれること</h2>
-              <ul role="list" className="mt-5 border-t border-ink">
+              <ul role="list" className="mt-5 border-t-bar border-ink">
                 {TOPICS.map((t) => (
                   <li key={t.title} className="border-b border-paper-3">
                     <Link href={t.href} className="group grid grid-cols-1 md:grid-cols-[17em_1fr_auto] gap-x-8 gap-y-1 items-baseline py-5 no-underline text-ink">

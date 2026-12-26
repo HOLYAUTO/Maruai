@@ -1,5 +1,4 @@
-import { PHOTO_CREDITS } from '@/lib/photoCredits';
-// フッター：緑の問い合わせ帯と、紺の地に会社情報・メニュー・写真の出典
+// フッター：黄色の問い合わせ帯と、紺の地に会社情報・メニュー
 const SITE_LINKS = [
   { label: "HOME", href: "/" },
   { label: "サービス", href: "/services" },
@@ -15,19 +14,19 @@ const SITE_LINKS = [
 export function SiteFooter() {
   return (
     <>
-      {/* 問い合わせの帯：緑の面に、電話と見積もりの2つの入口 */}
-      <section aria-label="お問い合わせ" className="bg-accent text-accent-ink">
+      {/* 問い合わせの帯：黄色の面に、電話と見積もりの2つの入口 */}
+      <section aria-label="お問い合わせ" className="bg-gold text-ink border-t-bar border-ink">
         <div className="container py-[var(--space-2xl)] grid grid-cols-1 xl:grid-cols-12 gap-x-8 gap-y-8 items-center">
           <div className="xl:col-span-6">
-            <p className="font-display font-bold text-[clamp(1.5rem,1.6vw+0.75rem,2rem)] leading-snug [&>span]:inline-block">
+            <p className="font-display font-bold text-[clamp(1.5rem,2vw+0.75rem,2.5rem)] leading-snug [&>span]:inline-block">
               <span>お見積もり・現地診断は</span><span>無料です。</span>
             </p>
-            <p className="mt-2 text-base opacity-90">ご相談はどのような事でもお気軽にどうぞ。</p>
+            <p className="mt-2 text-base">ご相談はどのような事でもお気軽にどうぞ。</p>
           </div>
           <div className="xl:col-span-6 flex flex-col sm:flex-row gap-4 xl:justify-end">
             <a
               href="tel:029-886-7913"
-              className="flex items-center gap-4 rounded-card bg-plate text-ink no-underline px-6 py-4 shadow-card"
+              className="flex items-center gap-4 bg-plate text-ink no-underline px-6 py-4 border-[3px] border-ink"
             >
               <i className="ri-phone-fill text-3xl text-accent" aria-hidden="true"></i>
               <span className="leading-tight">
@@ -35,7 +34,7 @@ export function SiteFooter() {
                 <span className="block text-[0.8125rem] text-ink-2 whitespace-nowrap">平日 9:00〜18:00</span>
               </span>
             </a>
-            <a href="/#contact" className="btn btn--on-ink min-h-[72px] px-8 text-base">
+            <a href="/#contact" className="btn btn--primary min-h-[72px] px-8 text-base">
               メールで問い合わせる
             </a>
           </div>
@@ -111,18 +110,7 @@ export function SiteFooter() {
           </div>
 
           <div className="mt-16 pt-6 border-t border-[color-mix(in_oklab,var(--color-plate-ink)_18%,transparent)] text-xs leading-relaxed opacity-70">
-            <p>
-              イメージ写真：
-              {PHOTO_CREDITS.map((c, i) => (
-                <span key={c.src}>
-                  {i > 0 && '、'}
-                  <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline">{c.author}</a>
-                  （<a href={c.licenseUrl} target="_blank" rel="noopener noreferrer license" className="underline">{c.license}</a>）
-                </span>
-              ))}
-              ／Wikimedia Commons より。枠に合わせてトリミングしています。
-            </p>
-            <p className="mt-2">© 2026 株式会社 丸愛装業</p>
+            <p>© 2026 株式会社 丸愛装業</p>
           </div>
         </div>
       </footer>
