@@ -13,14 +13,14 @@ export default function ServiceSection() {
   return (
     <section id="service" className="bg-paper py-[var(--section-gap)]">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-start">
-        <h2 className="lg:col-span-4 text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.35]">
+        <h2 className="lg:col-span-4 text-[clamp(1.875rem,2.8vw,2.75rem)] leading-[1.35]">
           塗る。<br />埋める。<br />防ぐ。
           <span className="visually-hidden">丸愛装業にできる工事</span>
         </h2>
         <ul className="lg:col-span-8 border-b-bar border-ink">
           {services.map((s) => (
             <li key={s.title} className="border-t-bar border-ink">
-              <Link href={s.href} className="group grid grid-cols-[1fr_auto] md:grid-cols-[13rem_1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 md:px-3 no-underline text-ink hover:bg-gold">
+              <Link href={s.href} className="group grid grid-cols-[1fr_auto] md:grid-cols-[13rem_1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 md:px-3 no-underline text-ink hover:bg-paper-2">
                 <h3 className="text-[1.625rem] md:text-[1.875rem]">{s.title}</h3>
                 <p className="col-span-2 row-start-2 md:col-span-1 md:row-start-auto text-base">{s.desc}</p>
                 <p className="col-start-2 row-start-1 md:col-start-auto md:row-start-auto font-bold text-[1.0625rem] md:text-[1.25rem] text-right whitespace-nowrap">{s.price}</p>

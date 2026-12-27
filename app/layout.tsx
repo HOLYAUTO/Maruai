@@ -1,6 +1,6 @@
 import { MobileCtaBar } from '@/components/site/MobileCtaBar';
 import type { Metadata } from 'next';
-import { Dela_Gothic_One, M_PLUS_1p, Yuji_Syuku } from 'next/font/google';
+import { M_PLUS_1p, Yuji_Syuku } from 'next/font/google';
 import 'remixicon/fonts/remixicon.css';
 import './globals.css';
 import { Navbar } from '@/components/site/Navbar';
@@ -10,20 +10,12 @@ import { JsonLd } from '@/components/JsonLd';
 import { PaintIntro } from '@/components/PaintIntro';
 import { localBusinessJsonLd, SITE, IS_PRODUCTION } from '@/lib/seo';
 
-// 本文は M PLUS 1p（500 と 800）、見出し・料金・電話番号は Dela Gothic One。
+// 本文は M PLUS 1p の 500、見出し・料金・電話番号は 800。
 // CSS 変数は app/tokens.css の --font-* が参照する。
 const gothic = M_PLUS_1p({
   weight: ['500', '800'],
   subsets: ['latin'],
   variable: '--font-gothic',
-  display: 'swap',
-  preload: false,
-});
-
-const sign = Dela_Gothic_One({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-sign',
   display: 'swap',
   preload: false,
 });
@@ -62,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={`${gothic.variable} ${sign.variable} ${brush.variable}`} suppressHydrationWarning>
+    <html lang="ja" className={`${gothic.variable} ${brush.variable}`} suppressHydrationWarning>
       <head>
         {/* オープニングは1セッション1回：描画前に判定してチラつきを防ぐ */}
         <script

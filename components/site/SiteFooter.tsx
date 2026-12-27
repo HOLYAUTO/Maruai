@@ -1,4 +1,4 @@
-// フッター：黄色の問い合わせ帯と、紺の地に会社情報・メニュー
+// フッター：淡い緑の問い合わせ帯と、紺の地に会社情報・メニュー
 const SITE_LINKS = [
   { label: "HOME", href: "/" },
   { label: "サービス", href: "/services" },
@@ -14,8 +14,8 @@ const SITE_LINKS = [
 export function SiteFooter() {
   return (
     <>
-      {/* 問い合わせの帯：黄色の面に、電話と見積もりの2つの入口 */}
-      <section aria-label="お問い合わせ" className="bg-gold text-ink border-t-bar border-ink">
+      {/* 問い合わせの帯：淡い緑の面に、電話と見積もりの2つの入口 */}
+      <section aria-label="お問い合わせ" className="bg-paper-2 text-ink border-t border-paper-3">
         <div className="container py-[var(--space-2xl)] grid grid-cols-1 xl:grid-cols-12 gap-x-8 gap-y-8 items-center">
           <div className="xl:col-span-6">
             <p className="font-display font-bold text-[clamp(1.5rem,2vw+0.75rem,2.5rem)] leading-snug [&>span]:inline-block">
@@ -26,7 +26,7 @@ export function SiteFooter() {
           <div className="xl:col-span-6 flex flex-col sm:flex-row gap-4 xl:justify-end">
             <a
               href="tel:029-886-7913"
-              className="flex items-center gap-4 bg-plate text-ink no-underline px-6 py-4 border-[3px] border-ink"
+              className="flex items-center gap-4 bg-plate text-ink no-underline px-6 py-4 border border-paper-3"
             >
               <i className="ri-phone-fill text-3xl text-accent" aria-hidden="true"></i>
               <span className="leading-tight">

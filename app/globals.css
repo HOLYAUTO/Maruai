@@ -1,4 +1,4 @@
-/* Design: まるあいくんの看板（2026-12-26）。See design.md. 緑・黄・紺の面と太い線、Dela Gothic One の見出し。
+/* Design: 落ち着いた看板（2026-12-27）。See design.md. 白と深い緑、細い線、M PLUS 1p の太い見出し。
  * The earlier Hallmark Formwork stamp is retired; .hallmark/ keeps its record. */
 @import "./tokens.css";
 
@@ -13,7 +13,6 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
   html, body { overflow-x: clip; }
-  /* Dela Gothic One は1つの太さだけ。疑似太字で文字がつぶれないようにする */
   html { font-synthesis: none; scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
   body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); font-weight: 500; line-height: 1.85; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
   ::selection { background: color-mix(in oklab, var(--color-accent) 35%, transparent); }
@@ -55,10 +54,10 @@
   .grained { position: relative; isolation: isolate; }
   .grained > * { position: relative; z-index: 2; }
 
-  /* ボタン：どれも紺の太枠。主は緑、副は白、紺の面の上では黄 */
+  /* ボタン：主は緑の面、副は白に紺の細枠、紺の面の上では白 */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
-    min-height: 58px; padding: 0 28px; border: 3px solid var(--color-ink); border-radius: var(--radius-control);
+    min-height: 58px; padding: 0 28px; border: 1px solid var(--color-ink); border-radius: var(--radius-control);
     font-family: var(--font-body); font-weight: 800; font-size: 1rem; line-height: 1;
     white-space: nowrap; text-decoration: none; cursor: pointer;
     transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), translate var(--dur-micro) var(--ease-out);
@@ -67,12 +66,12 @@
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; translate: none; }
   .btn[aria-busy="true"] { cursor: progress; }
   .btn:active { translate: 0 1px; }
-  .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+  .btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
   .btn--primary:hover { background: var(--color-accent-deep); }
   .btn--secondary { background: var(--color-plate); color: var(--color-ink); }
-  .btn--secondary:hover { background: var(--color-gold); }
-  .btn--sign { background: var(--color-gold); color: var(--color-ink); }
-  .btn--sign:hover { background: var(--color-plate); }
+  .btn--secondary:hover { background: var(--color-paper-2); }
+  .btn--sign { background: var(--color-plate); color: var(--color-ink); }
+  .btn--sign:hover { background: var(--color-paper-2); }
   /* 紺の帯の上で使う副ボタン */
   .btn--on-ink { background: transparent; color: var(--color-plate-ink); border-color: color-mix(in oklab, var(--color-plate-ink) 55%, transparent); }
   .btn--on-ink:hover { background: color-mix(in oklab, var(--color-plate-ink) 10%, transparent); border-color: var(--color-plate-ink); }
@@ -92,7 +91,7 @@
   /* 入力欄 */
   .field {
     width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md);
-    background: var(--color-plate); color: var(--color-ink); border: 2px solid var(--color-ink); border-radius: var(--radius-control);
+    background: var(--color-plate); color: var(--color-ink); border: 1px solid var(--color-muted); border-radius: var(--radius-control);
     font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6;
     transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
   }
@@ -103,6 +102,9 @@
 
   /* ラベル・注記 */
   .label { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 800; color: var(--color-ink-2); letter-spacing: 0.02em; text-transform: none; }
+
+  /* 見出し書体・数字は常に太字（font-bold を付けていない所も） */
+  .font-display, .font-figure { font-weight: 800; }
 
   /* 区切り線 */
   .rule-bar { border-top: var(--rule-bar) solid var(--color-ink); }

@@ -40,8 +40,8 @@ export default function ReasonSection() {
           <figcaption className="visually-hidden">築年数と、外壁の状態の目安</figcaption>
           <div className="relative" aria-hidden="true">
             {/* 帯：0〜7年 きれい / 7〜10年 塗り替えどき / 10年〜 劣化が進む */}
-            <div className="flex h-10 border-[3px] border-ink divide-x-[3px] divide-ink">
-              <div className="w-[46.6%] bg-[oklch(88%_0.175_94)]"></div>
+            <div className="flex h-10 border border-paper-3 divide-x divide-plate">
+              <div className="w-[46.6%] bg-[oklch(84%_0.055_165)]"></div>
               <div className="w-[20%] bg-accent"></div>
               <div className="flex-1 bg-[oklch(78%_0.015_262)]"></div>
             </div>

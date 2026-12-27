@@ -137,7 +137,7 @@ export default function ExampleGrid({
                     setVisibleCount(6);
                   }}
                   className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 min-h-[40px] rounded-control border px-4 text-sm font-bold transition-colors ${
-                    on ? "bg-ink border-ink text-plate-ink" : "bg-plate border-paper-3 text-ink hover:bg-gold"
+                    on ? "bg-ink border-ink text-plate-ink" : "bg-plate border-paper-3 text-ink hover:bg-paper-2"
                   }`}
                 >
                   {cat}

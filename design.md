@@ -1,33 +1,34 @@
 # Design: 丸愛装業（maruai-sougyo）
 
 The locked system. Change it on purpose; the file is the rule.
-Direction (2026-12-26, chosen by the client from two mock-ups, "A案"): **まるあいくんの看板** — a painter's shop sign. The mascot is the one thing no other painter has, so he carries the site. It replaces the quiet green-and-white versions of 2026-12-25/26, which the client found cheap and AI-looking.
+Direction (2026-12-27): **calm shop sign**. The yellow sign version of 2026-12-26 was too pop for the client ("ポップになりすぎた"); the quiet versions before it looked cheap and AI-made. So: keep the bold content and まるあいくん, take away the loud colour, the display face and the thick frames.
 
 ## System
-- Three flat colours like sign paint: green (work, the main action), yellow (attention: hero, page heads, simulator, contact band), navy (text, thick lines, footer). Ground is warm white.
-- Thick navy lines divide things. No shadows, no rounded corners, no gradients.
-- Headlines are short and spoken: 「営業も下請けも通しません。」「塗る。埋める。防ぐ。」「うちはいくら？」
-- まるあいくん appears large on the hero, page heads (`PageHero`, `pose`) and the message. The floating one hides where a large one is on screen.
+- White ground, one deep green (hero, message, main action), navy (text, footer), pale green for quiet bands (page heads, simulator, contact band).
+- Thin lines divide things. No shadows, no gradients.
+- Headlines are short statements: 「営業も下請けも通しません。」. No joking or shouting labels.
+- まるあいくん stands inside the hero and page heads at a moderate size; he does not fill the screen.
 
 ## Do not bring back
+- Yellow as a ground, Dela Gothic One, 3–4px navy frames, paint-splash shapes.
 - Stock photographs, darkened photo heroes, floating white cards.
-- Thin elegant type with wide empty space; beige grounds; pill badges; soft shadows; icons in circles.
-- Faux bold: Dela Gothic One has one weight. `font-synthesis: none` is set on `html`; leave it.
+- Beige grounds; pill badges; soft shadows; icons in circles; English eyebrow labels.
 
 ## Tokens
 `app/tokens.css` is the source of truth; Tailwind names in `tailwind.config.ts` map 1:1.
-- paper (warm white) · paper-2 (pale yellow) · paper-3 (thin inner lines) · ink navy · accent green · gold = the sign yellow (old name kept)
-- `--font-display` Dela Gothic One: headlines, prices, phone numbers, 18px and up. `--font-body` M PLUS 1p 500/800: everything else, including questions and card titles in small sizes. Yuji Syuku only for the name in the opening.
-- `border-t-bar` 4px between blocks, 3px around boxes and buttons, 2px `border-paper-3` inside lists. Radius 0.
+- paper white · paper-2 pale green · paper-3 thin lines · ink navy · accent deep green · gold a muted yellow for footer labels only, never a ground
+- M PLUS 1p for everything: 800 for headlines, prices, phone numbers; 500 for text. Yuji Syuku only for the name in the opening.
+- `border-t-bar` 2px navy starts a block; `border-paper-3` 1px for boxes, sections and lists. Radius: control 4px, card 0.
 
 ## Components (app/globals.css)
-- `.btn--primary` green, `.btn--secondary` white, `.btn--sign` yellow (on navy). All have a navy frame.
-- `.field` white with a navy frame · `StepList` for numbered procedures.
+- `.btn--primary` green, `.btn--secondary` white with a thin navy frame, `.btn--sign` white (on navy).
+- `.field` white with a 1px frame · `StepList` for numbered procedures.
 - Never Tailwind opacity modifiers on var() colours (`bg-paper/95`); use `color-mix()` or `opacity-*`.
 
 ## Layout
-- Hero: yellow sign, a rolled-on green patch holding the headline, まるあいくん with the roller, the price large below, then three ways in (estimate, phone, LINE).
+- Hero: green ground, headline and one sentence, まるあいくん at the right; the price in a white band below; then three ways in (estimate, phone, LINE).
 - Services: a price list, not cards. The roof's ＋20% must match `SimulationSection`.
+- Areas served: `lib/area.ts` only.
 - Japanese line breaks: `word-break: auto-phrase`; `inline-block` spans where a line must not break.
 
 ## Photographs

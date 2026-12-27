@@ -113,9 +113,9 @@ export default function SimulationSection() {
   const partsLabels = partsOptions.filter((p) => selectedParts[p.key]).map((p) => p.label);
 
   return (
-    <section id="simulation" className="bg-gold border-y-bar border-ink py-[var(--section-gap)]">
+    <section id="simulation" className="bg-paper-2 border-y border-paper-3 py-[var(--section-gap)]">
       <div className="container">
-        <h2>うちはいくら？</h2>
+        <h2>おおよその料金を調べる</h2>
         <p className="lead mt-4">
           坪数とプランを選ぶと、おおよその料金が出ます。訪問販売の見積もりと比べてみてください。登録はいりません。
         </p>
@@ -130,7 +130,7 @@ export default function SimulationSection() {
               <div className="mt-6">
                 <div className="flex items-end justify-between gap-4">
                   <span className="label">10坪</span>
-                  <output htmlFor="tsubo-range" className="font-figure font-bold text-[clamp(3rem,5vw,4.5rem)] leading-none text-ink tabular-nums">
+                  <output htmlFor="tsubo-range" className="font-figure font-bold text-[clamp(2.75rem,4vw,3.75rem)] leading-none text-ink tabular-nums">
                     {tsubo}
                     <span className="font-display text-2xl ml-1">坪</span>
                   </output>
@@ -237,7 +237,7 @@ export default function SimulationSection() {
           <div className="lg:col-span-5 lg:sticky lg:top-[108px] bg-ink text-plate-ink p-6 md:p-8" aria-live="polite">
             <p className="text-base font-medium text-plate-ink">おおよその料金（税抜）</p>
             <p className="mt-2 flex items-baseline gap-1 font-figure font-bold tabular-nums text-plate-ink">
-              <span className="text-[clamp(4.5rem,8vw,7.5rem)] leading-none">{estimate}</span>
+              <span className="text-[clamp(3.5rem,6vw,5.5rem)] leading-none">{estimate}</span>
               <span className="font-display text-3xl ml-1">万円</span>
             </p>
             <p className="mt-4 text-base text-plate-ink">

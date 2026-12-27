@@ -43,7 +43,7 @@ export default function MoneyFlowSection() {
                   <p className="text-sm text-muted">{row.sub}</p>
                 </div>
                 {/* 棒：紺の太枠で区切る */}
-                <div className="mt-3 flex border-[3px] border-ink divide-x-[3px] divide-ink h-20 md:h-28">
+                <div className="mt-3 flex border border-paper-3 divide-x divide-plate h-20 md:h-28">
                   {row.segments.map((seg) => (
                     <div
                       key={seg.key}

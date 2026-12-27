@@ -50,7 +50,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-[var(--z-sticky-nav)] bg-paper border-b-bar border-ink">
+    <header className="sticky top-0 z-[var(--z-sticky-nav)] bg-paper border-b border-paper-3">
       <div className="container">
         <div className="flex items-center justify-between gap-6 min-h-[68px] lg:min-h-[84px]">
           {/* ロゴ：社名と、小さく地域・業種 */}
@@ -109,7 +109,7 @@ export function Navbar() {
             </a>
             <button
               type="button"
-              className="xl:hidden inline-flex items-center justify-center w-12 h-12 rounded-control border-[3px] border-ink bg-gold text-ink"
+              className="xl:hidden inline-flex items-center justify-center w-12 h-12 rounded-control border border-paper-3 bg-plate text-ink"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="メニュー"
               aria-expanded={mobileOpen}
@@ -122,7 +122,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <nav id="site-menu" aria-label="サイト内（モバイル）" className="xl:hidden border-t-bar border-ink bg-paper">
+        <nav id="site-menu" aria-label="サイト内（モバイル）" className="xl:hidden border-t border-paper-3 bg-paper">
           <div className="container pb-6">
             <ul className="divide-y divide-paper-3">
               {navLinks.map((link) => (
