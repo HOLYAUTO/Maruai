@@ -1,4 +1,4 @@
-// フッター：黄色の問い合わせ帯と、紺の地に会社情報・メニュー
+// フッター：緑の問い合わせ帯と、紺の地に会社情報・メニュー
 const SITE_LINKS = [
   { label: "HOME", href: "/" },
   { label: "サービス", href: "/services" },
@@ -14,11 +14,11 @@ const SITE_LINKS = [
 export function SiteFooter() {
   return (
     <>
-      {/* 問い合わせの帯：黄色の面に、電話と見積もりの2つの入口 */}
-      <section aria-label="お問い合わせ" className="bg-gold text-ink border-t-bar border-ink">
+      {/* 問い合わせの帯：緑の面に、電話と見積もりの2つの入口 */}
+      <section aria-label="お問い合わせ" className="bg-accent text-accent-ink">
         <div className="container py-[var(--space-2xl)] grid grid-cols-1 xl:grid-cols-12 gap-x-8 gap-y-8 items-center">
           <div className="xl:col-span-6">
-            <p className="font-display font-bold text-[clamp(1.5rem,2vw+0.75rem,2.5rem)] leading-snug [&>span]:inline-block">
+            <p className="font-display font-bold text-[clamp(1.375rem,1.2vw+0.9rem,2rem)] leading-snug [&>span]:inline-block">
               <span>お見積もり・現地診断は</span><span>無料です。</span>
             </p>
             <p className="mt-2 text-base">ご相談はどのような事でもお気軽にどうぞ。</p>
@@ -26,7 +26,7 @@ export function SiteFooter() {
           <div className="xl:col-span-6 flex flex-col sm:flex-row gap-4 xl:justify-end">
             <a
               href="tel:029-886-7913"
-              className="flex items-center gap-4 bg-plate text-ink no-underline px-6 py-4 border-[3px] border-ink"
+              className="flex items-center gap-4 bg-plate text-ink no-underline px-6 py-4 "
             >
               <i className="ri-phone-fill text-3xl text-accent" aria-hidden="true"></i>
               <span className="leading-tight">
@@ -34,7 +34,7 @@ export function SiteFooter() {
                 <span className="block text-[0.8125rem] text-ink-2 whitespace-nowrap">平日 9:00〜18:00</span>
               </span>
             </a>
-            <a href="/#contact" className="btn btn--primary min-h-[72px] px-8 text-base">
+            <a href="/#contact" className="btn btn--on-ink min-h-[72px] px-8 text-base">
               メールで問い合わせる
             </a>
           </div>

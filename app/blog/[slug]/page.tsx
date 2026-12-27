@@ -34,7 +34,7 @@ function Body({ text }: { text: string }) {
       {blocks.map((b, i) => {
         if (b.startsWith('## ')) {
           return (
-            <h2 key={i} className="!mt-12 first:!mt-0 border-l-4 border-accent pl-4 text-[clamp(1.375rem,1vw+1rem,1.75rem)] leading-snug max-w-none">
+            <h2 key={i} className="!mt-12 first:!mt-0 border-l border-accent pl-4 text-[clamp(1.375rem,1vw+1rem,1.75rem)] leading-snug max-w-none">
               {b.slice(3)}
             </h2>
           );

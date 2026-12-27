@@ -27,15 +27,14 @@ const INCLUDED = [
 ];
 const YEN_MAX = 110; // 料金の棒の目盛り上限（万円）
 const YEARS_MAX = 25; // 耐用年数の目盛り上限（年）
-// グレードが上がるほど濃くなる緑（黄から緑へ）
-const BAR_TONE = ['var(--color-gold)', 'oklch(82% 0.15 115)', 'oklch(72% 0.13 145)', 'oklch(60% 0.12 160)', 'var(--color-accent)'];
+// グレードが上がるほど濃くなる緑（一色の濃淡）
+const BAR_TONE = ['oklch(84% 0.035 167)', 'oklch(76% 0.05 167)', 'oklch(67% 0.065 167)', 'oklch(54% 0.076 167)', 'var(--color-accent)'];
 
 // 構成：見出し → 料金と耐用年数の比較グラフ → 補足の2項 → シミュレーター
 export default function PricePage() {
   return (
     <main className="relative">
       <PageHero
-        pose="thumbsUp"
         title="外壁塗装、いくらかかる？"
         description="守りたい年数で選べる、明確な料金。シミュレーターでその場で概算も出せます。"
       />
