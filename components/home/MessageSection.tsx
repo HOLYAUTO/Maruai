@@ -1,11 +1,11 @@
 // 代表からの手紙：項目に分けず、ひと続きの文章として読ませる。生成された顔写真や挿絵は使わない。
 export default function MessageSection() {
   return (
-    <section id="message" className="relative bg-accent text-accent-ink border-t-bar border-ink pt-[var(--section-gap-s)] lg:py-[var(--section-gap)]">
+    <section id="message" className="relative bg-accent text-accent-ink pt-[var(--section-gap-s)] lg:py-[var(--section-gap)]">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8">
         <h2 className="lg:col-span-7 lg:col-start-6 text-accent-ink"><span className="inline-block">見積もりに来た人が、</span><br /><span className="inline-block">そのまま塗ります。</span></h2>
         <div className="lg:col-span-7 lg:col-start-6 space-y-7 text-base leading-[2] [word-break:auto-phrase] [&>p]:max-w-[36em]">
-          <p className="text-title font-bold leading-relaxed">
+          <p className="text-title font-bold leading-[1.8]">
             皆さんは100万円を貯めるのに、どのくらいの時間がかかりますか？
           </p>
           <p>
@@ -32,7 +32,7 @@ export default function MessageSection() {
         width={480}
         height={459}
         loading="lazy"
-        className="max-lg:mx-auto max-lg:mt-10 h-[260px] w-auto lg:absolute lg:bottom-0 lg:left-[max(1rem,calc(50vw-720px))] lg:h-[min(36vw,540px)]"
+        className="max-lg:mx-auto max-lg:mt-10 h-[220px] w-auto lg:absolute lg:bottom-0 lg:left-[max(var(--gutter),calc(50vw-656px))] lg:h-[min(27vw,390px)]"
       />
     </section>
   );

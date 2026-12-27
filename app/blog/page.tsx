@@ -39,7 +39,7 @@ export default async function BlogPage() {
               {/* 最新の記事 */}
               <Link
                 href={`/blog/${latest.slug}`}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-5 rounded-card bg-plate border-[3px] border-ink p-6 md:p-10 no-underline text-ink hover:bg-gold"
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-5 rounded-card bg-plate border border-paper-3 p-6 md:p-10 no-underline text-ink hover:bg-paper-2"
               >
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-3">
@@ -65,7 +65,7 @@ export default async function BlogPage() {
                     <li key={p.slug}>
                       <Link
                         href={`/blog/${p.slug}`}
-                        className="group flex flex-col h-full rounded-card bg-plate border-[3px] border-ink p-6 no-underline text-ink hover:bg-gold"
+                        className="group flex flex-col h-full rounded-card bg-plate border border-paper-3 p-6 no-underline text-ink hover:bg-paper-2"
                       >
                         <PostDate iso={p.published_at} />
                         <h2 className="mt-3 max-w-none text-[1.25rem] leading-snug decoration-1 underline-offset-[0.2em] group-hover:underline">{p.title}</h2>

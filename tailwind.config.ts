@@ -29,7 +29,7 @@ const config: Config = {
         sans: ['var(--font-body)'],
         figure: ['var(--font-outlier)'],
       },
-      fontWeight: { normal: '500', medium: '500', bold: '800' },
+      fontWeight: { normal: '500', medium: '500', bold: '700', black: '900' },
       fontSize: {
         display: ['var(--text-display)', { lineHeight: '1.2' }],
         'display-s': ['var(--text-display-s)', { lineHeight: '1.25' }],
@@ -41,7 +41,7 @@ const config: Config = {
         container: 'var(--container)',
       },
       borderWidth: {
-        DEFAULT: '2px',
+        DEFAULT: '1px',
         bar: 'var(--rule-bar)',
         hair: 'var(--rule-hair)',
       },

@@ -1,32 +1,30 @@
 # Design: 丸愛装業（maruai-sougyo）
 
 The locked system. Change it on purpose; the file is the rule.
-Direction (2026-12-26, chosen by the client from two mock-ups, "A案"): **まるあいくんの看板** — a painter's shop sign. The mascot is the one thing no other painter has, so he carries the site. It replaces the quiet green-and-white versions of 2026-12-25/26, which the client found cheap and AI-looking.
+Direction (2026-12-27): **落ち着いた看板**. The structure of the client's chosen "A案" (まるあいくん painting the wall, the price in the open, a price list instead of photo cards) in a sober finish. The first finish (yellow fields, Dela Gothic One, 4px navy lines, huge mascot) was live for a day and the client found it too pop.
 
 ## System
-- Three flat colours like sign paint: green (work, the main action), yellow (attention: hero, page heads, simulator, contact band), navy (text, thick lines, footer). Ground is warm white.
-- Thick navy lines divide things. No shadows, no rounded corners, no gradients.
-- Headlines are short and spoken: 「営業も下請けも通しません。」「塗る。埋める。防ぐ。」「うちはいくら？」
-- まるあいくん appears large on the hero, page heads (`PageHero`, `pose`) and the message. The floating one hides where a large one is on screen.
+- Large fields: deep green and pale green-white only. Navy for text, footer and the estimate box. Ochre (`gold`) only on the button inside navy and small footer labels.
+- Thin lines (1px inside, 2px at the head of a list). No shadows, no rounded corners, no gradients.
+- Headings say what the section is, in plain words. No slogans except the first headline.
+- まるあいくん: hero, service detail, contact and the message, at a size that leaves the words in charge. The floating one stays, hidden where a large one is on screen.
 
 ## Do not bring back
-- Stock photographs, darkened photo heroes, floating white cards.
-- Thin elegant type with wide empty space; beige grounds; pill badges; soft shadows; icons in circles.
-- Faux bold: Dela Gothic One has one weight. `font-synthesis: none` is set on `html`; leave it.
+- Yellow fields, display faces such as Dela Gothic One, thick outlines around boxes, the mascot on every page head.
+- Stock photographs, darkened photo heroes, floating white cards, pill badges, icons in circles, beige grounds.
+- Headings at weight 400-500: the client read that as cheap. Headings are 700, the first headline and its price 900.
 
 ## Tokens
 `app/tokens.css` is the source of truth; Tailwind names in `tailwind.config.ts` map 1:1.
-- paper (warm white) · paper-2 (pale yellow) · paper-3 (thin inner lines) · ink navy · accent green · gold = the sign yellow (old name kept)
-- `--font-display` Dela Gothic One: headlines, prices, phone numbers, 18px and up. `--font-body` M PLUS 1p 500/800: everything else, including questions and card titles in small sizes. Yuji Syuku only for the name in the opening.
-- `border-t-bar` 4px between blocks, 3px around boxes and buttons, 2px `border-paper-3` inside lists. Radius 0.
+- One family, Zen Kaku Gothic Antique, 500/700/900. Yuji Syuku only for the name in the opening. `font-synthesis: none` stays.
 
 ## Components (app/globals.css)
-- `.btn--primary` green, `.btn--secondary` white, `.btn--sign` yellow (on navy). All have a navy frame.
-- `.field` white with a navy frame · `StepList` for numbered procedures.
+- `.btn--primary` green, `.btn--secondary` white with a thin line, `.btn--sign` ochre (on navy), `.btn--on-ink` outline (on green or navy).
+- `.field` for inputs · `StepList` for numbered procedures.
 - Never Tailwind opacity modifiers on var() colours (`bg-paper/95`); use `color-mix()` or `opacity-*`.
 
 ## Layout
-- Hero: yellow sign, a rolled-on green patch holding the headline, まるあいくん with the roller, the price large below, then three ways in (estimate, phone, LINE).
+- Hero: pale wall, a rolled-on green field holding the headline, まるあいくん with the roller, the price below, then three ways in (estimate, phone, LINE).
 - Services: a price list, not cards. The roof's ＋20% must match `SimulationSection`.
 - Japanese line breaks: `word-break: auto-phrase`; `inline-block` spans where a line must not break.
 

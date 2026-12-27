@@ -9,21 +9,21 @@ export function PageHero({
   title,
   description,
   children,
-  pose = 'main',
+  pose,
 }: {
   title: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
-  /** 右下に立つまるあいくん（腰から上の絵） */
+  /** 右下に立つまるあいくん。お問い合わせのように、人が迎える場面でだけ使う */
   pose?: 'main' | 'thumbsUp' | 'wave';
 }) {
   return (
-    <section className="bg-gold border-b-bar border-ink mb-[var(--space-xl)] md:mb-[var(--space-2xl)]">
-      <div className="container relative min-h-[190px] md:min-h-[300px] pt-[var(--space-xl)] md:pt-[var(--space-3xl)] pb-[var(--space-xl)] md:pb-[var(--space-2xl)]">
-        <h1 className="relative z-[1] text-[clamp(1.875rem,3.2vw+0.75rem,3.75rem)]">{title}</h1>
-        {description && <p className="lead relative z-[1] mt-4 md:mt-5 text-ink md:max-w-[28em]">{description}</p>}
+    <section className="bg-paper-2 border-b border-paper-3 mb-[var(--space-xl)] md:mb-[var(--space-2xl)]">
+      <div className="container relative pt-[var(--space-xl)] md:pt-[var(--space-2xl)] pb-[var(--space-xl)] md:pb-[var(--space-2xl)]">
+        <h1 className="relative z-[1]">{title}</h1>
+        {description && <p className="lead relative z-[1] mt-4 md:mt-5 md:max-w-[28em]">{description}</p>}
         {children}
-        <img src={MARUAI_IMAGES[pose]} alt="" width={476} height={480} className="hidden md:block absolute right-[var(--gutter)] bottom-0 w-auto h-[min(92%,300px)]" />
+        {pose && <img src={MARUAI_IMAGES[pose]} alt="" width={476} height={480} className="hidden md:block absolute right-[var(--gutter)] bottom-0 w-auto h-[min(92%,200px)]" />}
       </div>
     </section>
   );
