@@ -91,7 +91,8 @@ export async function getWorksByCity(cityName: string): Promise<Work[]> {
     .from('works')
     .select('*')
     .eq('published', true)
-    .ilike('location', `%${cityName}%`)
+    // 「龍ケ崎」「龍ヶ崎」のような表記の違いは、1文字ぶんの _ で吸収する
+    .ilike('location', `%${cityName.replace(/[ケヶ]/g, '_')}%`)
     .order('sort', { ascending: true })
     .order('created_at', { ascending: false });
   return data ?? [];

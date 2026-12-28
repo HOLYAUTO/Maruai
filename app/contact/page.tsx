@@ -1,6 +1,7 @@
 import { StepList } from '@/components/site/StepList';
 import type { Metadata } from 'next';
 import { ContactForm } from './ContactForm';
+import { NoSolicitation } from '@/components/site/NoSolicitation';
 import { PageHero } from '@/components/site/PageHero';
 
 const LINE = 'https://line.me/ti/p/UxXZqXMSWE';
@@ -57,7 +58,9 @@ export default function ContactPage() {
             <span className="mt-2 text-sm text-ink-2">3営業日以内にご返信します。</span>
             <span className="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-bold group-hover:text-accent">フォームへ</span>
           </a>
-        </div></div>
+        </div>
+        <NoSolicitation className="mt-5" />
+        </div>
       </section>
 
       {/* ご依頼の流れ ＋ フォーム */}

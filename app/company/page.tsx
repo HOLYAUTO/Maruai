@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/site/PageHero';
+import { NoSolicitation } from '@/components/site/NoSolicitation';
 import WorkLocator from '@/components/examples/WorkLocator';
 import { SERVICE_AREAS } from '@/lib/area';
 
@@ -17,9 +18,7 @@ const CORP: [string, React.ReactNode][] = [
     '電話 / FAX',
     <>
       <span className="inline-block">029-886-7913 ／</span> <span className="inline-block">FAX 029-886-5499</span>
-      <span className="mt-2 block text-sm text-muted">
-        ※電話勧誘はお断りしています。弊社では電話勧誘による契約は締結いたしません。特定商取引に関する法律 第17条により、再勧誘は禁止されています。
-      </span>
+      <NoSolicitation className="mt-2" />
     </>,
   ],
   ['受付時間', '平日 9:00〜18:00'],

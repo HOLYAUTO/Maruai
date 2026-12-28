@@ -3,6 +3,9 @@ import { getCities, getPostSlugs, getAllWorkIds } from '@/lib/content';
 import { SITE } from '@/lib/seo';
 import { SERVICE_LIST } from '@/lib/services';
 
+// 市町・事例・コラムの追加を1時間ごとに取り込む（ないとビルド時の内容で固定される）
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = ['', '/services', '/works', '/price', '/voice', '/company', '/faq', '/contact', '/blog', '/privacy'];
 
