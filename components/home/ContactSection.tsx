@@ -1,5 +1,6 @@
 'use client';
 
+import { NoSolicitation } from '@/components/site/NoSolicitation';
 import { StepList } from "@/components/site/StepList";
 import { useState, useRef, useEffect } from "react";
 import { checkContact, sendContact } from "@/lib/sendContact";
@@ -113,6 +114,7 @@ export default function ContactSection() {
               <p className="mt-4 text-base text-ink-2">
                 お電話でのお問い合わせは、平日朝9時から夜18時まで受け付けております。
               </p>
+              <NoSolicitation className="mt-4" />
               <a
                 href="https://line.me/ti/p/UxXZqXMSWE"
                 target="_blank"

@@ -1,3 +1,4 @@
+import { NoSolicitation } from '@/components/site/NoSolicitation';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCities, getCity, getWorksByCity, getVoicesByCity, workToExample } from '@/lib/content';
@@ -76,6 +77,7 @@ export async function RegionPage({
                   <i className="ri-phone-line text-xl" aria-hidden="true"></i>029-886-7913
                 </a>
               </div>
+              <NoSolicitation small className="mt-5" />
             </div>
             </div>
             <div className="md:col-span-5 rounded-card bg-plate border border-paper-3 p-4">

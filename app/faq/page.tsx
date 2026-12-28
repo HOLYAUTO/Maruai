@@ -1,3 +1,4 @@
+import { NoSolicitation } from '@/components/site/NoSolicitation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FAQS, FAQ_CATEGORIES } from '@/lib/faq';
@@ -85,6 +86,7 @@ export default function FaqPage() {
               <div>
                 <p className="font-display font-bold text-title text-ink">ここにない質問は、お気軽にどうぞ。</p>
                 <p className="mt-2 text-[0.9375rem] text-ink-2">お電話・LINE・フォームのどれでも、代表が直接お答えします。</p>
+                <NoSolicitation small className="mt-4" />
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a href="tel:029-886-7913" className="btn btn--secondary font-figure">

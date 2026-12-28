@@ -1,3 +1,4 @@
+import { NoSolicitation } from '@/components/site/NoSolicitation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
@@ -153,6 +154,7 @@ export default function PrivacyPage() {
                   <dd>
                     <a href="tel:029-886-7913" className="link font-figure tabular-nums">029-886-7913</a>
                     （平日 9:00〜18:00）
+                    <NoSolicitation small className="mt-2" />
                   </dd>
                 </div>
                 <div className="grid grid-cols-[6em_minmax(0,1fr)] gap-x-4 py-3">

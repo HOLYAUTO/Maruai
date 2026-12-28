@@ -1,3 +1,5 @@
+import { NoSolicitation } from '@/components/site/NoSolicitation';
+
 // 塗り替えどき：築年数の目安、劣化サインの一覧表、無料診断・火災保険
 const reasons = [
   {
@@ -98,6 +100,7 @@ export default function ReasonSection() {
               <a href="#contact" className="btn btn--secondary">無料相談を申し込む</a>
               <a href="tel:029-886-7913" className="link text-lg font-bold tabular-nums">029-886-7913</a>
             </div>
+            <NoSolicitation small className="mt-5" />
           </div>
 
           <div className="md:col-span-6 md:col-start-7">
