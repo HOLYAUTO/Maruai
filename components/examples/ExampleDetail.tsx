@@ -1,3 +1,4 @@
+import { NoSolicitation } from '@/components/site/NoSolicitation';
 import Link from "next/link";
 import type { Example } from "@/lib/examples";
 import { isRealPhoto } from "@/lib/examples";
@@ -76,6 +77,7 @@ export default function ExampleDetail({ example, related }: { example: Example; 
                   <i className="ri-phone-fill text-xl" aria-hidden="true"></i>
                   029-886-7913
                 </a>
+                <NoSolicitation small />
               </div>
             </div>
           </aside>

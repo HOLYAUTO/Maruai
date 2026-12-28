@@ -1,3 +1,5 @@
+import { NoSolicitation } from '@/components/site/NoSolicitation';
+
 // フッター：緑の問い合わせ帯と、紺の地に会社情報・メニュー
 const SITE_LINKS = [
   { label: "HOME", href: "/" },
@@ -76,6 +78,7 @@ export function SiteFooter() {
                 <dt>FAX</dt>
                 <dd className="font-figure tabular-nums">029-886-5499</dd>
               </dl>
+              <NoSolicitation small onInk className="mt-4" />
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                 <li>
                   <a href="https://line.me/ti/p/UxXZqXMSWE" target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center gap-1.5 no-underline hover:underline">

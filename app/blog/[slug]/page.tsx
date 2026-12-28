@@ -1,3 +1,4 @@
+import { NoSolicitation } from '@/components/site/NoSolicitation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -137,6 +138,7 @@ export default async function PostDetail({ params }: { params: Promise<{ slug: s
                   <i className="ri-phone-fill text-xl" aria-hidden="true"></i>
                   029-886-7913
                 </a>
+                <NoSolicitation small />
               </div>
             </div>
           </aside>
