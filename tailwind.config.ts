@@ -51,6 +51,7 @@ const config: Config = {
       borderRadius: {
         card: 'var(--radius-card)',
         control: 'var(--radius-control)',
+        talk: 'var(--radius-talk)',
       },
       transitionTimingFunction: {
         out: 'var(--ease-out)',

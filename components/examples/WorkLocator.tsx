@@ -15,7 +15,7 @@ export default function WorkLocator({ location, className = "" }: { location: st
     <figure className={`m-0 ${className}`}>
       <svg
         viewBox={`${x0} ${y0} ${vw} ${vh}`}
-        className="block w-full h-auto rounded-control bg-[oklch(90%_0.04_230)]"
+        className="block w-full h-auto bg-[oklch(90%_0.04_230)]"
         role="img"
         aria-label={`施工場所：${location}（茨城県南部の地図）`}
       >

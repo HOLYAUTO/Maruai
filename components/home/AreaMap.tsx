@@ -17,7 +17,7 @@ const NUDGE: Record<string, [number, number]> = {
 export default function AreaMap() {
   const { w, h, munis, lake } = MAIN_MAP;
   return (
-    <figure className="m-0 rounded-card bg-plate border border-paper-3 overflow-hidden">
+    <figure className="m-0 bg-plate border border-paper-3 overflow-hidden">
       <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 md:px-6 pt-5 md:pt-6">
         <span className="flex items-center gap-2 font-display font-bold text-title text-ink">
           茨城県南部の対応エリア

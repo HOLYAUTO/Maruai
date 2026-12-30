@@ -95,7 +95,7 @@ export function customerOf(title: string): string {
 export function WorkVoice({ example, large = false }: { example: Example; large?: boolean }) {
   if (!example.testimonial) return null;
   return (
-    <figure className="m-0 relative rounded-card bg-paper-2 px-5 pt-6 pb-4">
+    <figure className="m-0 relative rounded-talk bg-paper-2 px-5 pt-6 pb-4">
       <blockquote className="m-0">
         <p className={`${large ? "text-lead" : "text-[0.9375rem]"} text-ink leading-relaxed`}>{example.testimonial}</p>
       </blockquote>

@@ -82,7 +82,7 @@ export default function FaqPage() {
             ))}
 
             {/* 解決しないとき */}
-            <div className="bg-paper-2 p-6 md:p-8 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
+            <div className="rounded-talk bg-paper-2 p-6 md:p-8 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
               <div>
                 <p className="font-display font-bold text-title text-ink">ここにない質問は、お気軽にどうぞ。</p>
                 <p className="mt-2 text-[0.9375rem] text-ink-2">お電話・LINE・フォームのどれでも、代表が直接お答えします。</p>

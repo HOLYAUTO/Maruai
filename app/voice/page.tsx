@@ -54,7 +54,7 @@ export default async function VoicePage() {
         <div className="container">
           {voices.length === 0 ? (
             <div className="grid gap-8">
-              <div className="bg-paper-2 p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-center">
+              <div className="rounded-talk bg-paper-2 p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-center">
                 <div className="lg:col-span-7">
                   <h2 className="text-[clamp(1.5rem,1.4vw+1rem,2.125rem)]">お客様の声は、ただいま準備中です。</h2>
                   <p className="mt-4 text-base text-ink-2 max-w-[38em] leading-relaxed">
@@ -85,7 +85,7 @@ export default async function VoicePage() {
               <ul role="list" className="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {voices.map((v) => (
                   <li key={v.id}>
-                    <article className="relative h-full flex flex-col rounded-card bg-plate border border-paper-3 p-6">
+                    <article className="relative h-full flex flex-col rounded-talk bg-plate border border-paper-3 p-6">
                       <div className="flex items-center justify-between gap-3">
                         <Stars rating={v.rating} />
                         {v.service && (

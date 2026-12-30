@@ -25,7 +25,7 @@ export function ContactForm() {
 
   if (state === 'done') {
     return (
-      <div className="bg-paper-2 p-6 md:p-10" role="status">
+      <div className="rounded-talk bg-paper-2 p-6 md:p-10" role="status">
         <p className="mt-4 font-display font-bold text-title text-ink">送信しました。ありがとうございます。</p>
         <p className="mt-3 text-base text-ink-2">3営業日以内にご返信します。お急ぎの場合はお電話・LINEをご利用ください。</p>
       </div>
@@ -33,7 +33,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="relative bg-paper-2 p-6 md:p-10 space-y-6">
+    <div className="relative rounded-talk bg-paper-2 p-6 md:p-10 space-y-6">
       <div>
         <p className="flex items-center gap-2 font-display font-bold text-title text-ink">
           フォームで相談する

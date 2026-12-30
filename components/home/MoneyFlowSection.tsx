@@ -24,7 +24,7 @@ const ROWS: { who: string; sub: string; segments: Segment[] }[] = [
 const TONE: Record<Segment["tone"], { bar: string; text: string }> = {
   lost: { bar: "bg-[oklch(77%_0.01_190)]", text: "text-ink" },
   lost2: { bar: "bg-[oklch(88%_0.008_190)]", text: "text-ink" },
-  work: { bar: "bg-accent", text: "text-accent-ink" },
+  work: { bar: "bg-accent rounded-r-[24px]", text: "text-accent-ink" },
 };
 
 export default function MoneyFlowSection() {

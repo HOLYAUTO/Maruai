@@ -1,3 +1,6 @@
+import { Paint } from '@/components/site/Paint';
+import { SERVICE_AREAS } from '@/lib/area';
+import { getCities } from '@/lib/content';
 import { NoSolicitation } from '@/components/site/NoSolicitation';
 
 // フッター：緑の問い合わせ帯と、紺の地に会社情報・メニュー
@@ -13,11 +16,12 @@ const SITE_LINKS = [
   { label: "お問い合わせ", href: "/contact" },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const cities = await getCities().catch(() => []);
   return (
     <>
       {/* 問い合わせの帯：緑の面に、電話と見積もりの2つの入口 */}
-      <section aria-label="お問い合わせ" className="bg-accent text-accent-ink">
+      <section aria-label="お問い合わせ" className="rolled-top bg-accent text-accent-ink">
         <div className="container py-[var(--space-2xl)] grid grid-cols-1 xl:grid-cols-12 gap-x-8 gap-y-8 items-center">
           <div className="xl:col-span-6">
             <p className="font-display font-bold text-[clamp(1.375rem,1.2vw+0.9rem,2rem)] leading-snug [&>span]:inline-block">
@@ -28,7 +32,7 @@ export function SiteFooter() {
           <div className="xl:col-span-6 flex flex-col sm:flex-row gap-4 xl:justify-end">
             <a
               href="tel:029-886-7913"
-              className="flex items-center gap-4 bg-plate text-ink no-underline px-6 py-4 "
+              className="flex items-center gap-4 rounded-control bg-plate text-ink no-underline px-6 py-4"
             >
               <i className="ri-phone-fill text-3xl text-accent" aria-hidden="true"></i>
               <span className="leading-tight">
@@ -43,8 +47,27 @@ export function SiteFooter() {
         </div>
       </section>
 
-      <footer className="bg-ink text-plate-ink">
-        <div className="container py-[var(--space-3xl)]">
+      <footer className="relative overflow-hidden bg-ink text-plate-ink">
+        <Paint kind="spatter-3" className="hidden lg:block text-accent w-[440px] left-[13%] bottom-[150px]" />
+        <div className="container relative py-[var(--space-3xl)]">
+          {/* 塗りに行く町：地域のページがある町はリンクにする */}
+          <div className="mb-[var(--space-2xl)] pb-[var(--space-xl)] border-b border-[color-mix(in_oklab,var(--color-plate-ink)_25%,transparent)]">
+            <p className="text-sm font-bold text-gold">塗りに伺う町</p>
+            <ul className="mt-4 flex flex-wrap gap-x-6 md:gap-x-9 gap-y-2 font-display font-bold text-[1.125rem] md:text-[1.5rem] leading-snug">
+              {SERVICE_AREAS.map((name) => {
+                const city = cities.find((c) => c.name.replace('ヶ', 'ケ') === name);
+                return (
+                  <li key={name} className="whitespace-nowrap">
+                    {city ? (
+                      <a href={`/gaiheki-tosou/${city.slug}`} className="underline decoration-1 underline-offset-[6px] decoration-[color-mix(in_oklab,currentColor_40%,transparent)] hover:text-gold">{name}</a>
+                    ) : (
+                      name
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-12">
             <div className="lg:col-span-5">
               <p className="flex items-center gap-3">

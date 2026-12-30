@@ -24,7 +24,9 @@
   --font-display: var(--font-body); --font-outlier: var(--font-body);
   /* LINE の公式色（プラットフォームのブランド色。LINE ボタンのアイコンにだけ使う） */
   --color-line: oklch(70% 0.2 145);
-  --radius-card: 0px; --radius-control: 0px; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
+  /* 角と丸：養生した所（表・図・写真・見出しの線）は角を立てる。手が触れる所は丸める。
+     カードはローラーを離した右下だけ、人の言葉は話し始めの左上だけ角を残す */
+  --radius-control: 10px; --radius-card: 0 0 28px 0; --radius-talk: 0 28px 28px 28px; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
   --shadow-card: none;
   --tracking-display: 0.02em; --display-weight: 700;
 }

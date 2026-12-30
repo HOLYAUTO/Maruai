@@ -1,4 +1,5 @@
 'use client';
+import { Paint } from '@/components/site/Paint';
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { updateSimulationEstimate } from "@/hooks/useSimulationEstimate";
@@ -234,7 +235,8 @@ export default function SimulationSection() {
           </ol>
 
           {/* 概算：選ぶあいだも見えるよう、右に留める */}
-          <div className="lg:col-span-5 lg:sticky lg:top-[108px] bg-ink text-plate-ink p-6 md:p-8" aria-live="polite">
+          <div className="lg:col-span-5 lg:sticky lg:top-[108px] overflow-hidden rounded-card bg-ink text-plate-ink p-6 md:p-8 max-lg:relative" aria-live="polite">
+            <Paint kind="spatter-1" className="text-gold w-[250px] right-[-26px] top-[-34px]" />
             <p className="text-base font-medium text-plate-ink">おおよその料金（税抜）</p>
             <p className="mt-2 flex items-baseline gap-1 font-figure font-bold tabular-nums text-plate-ink">
               <span className="text-[clamp(4.5rem,8vw,7.5rem)] leading-none">{estimate}</span>
