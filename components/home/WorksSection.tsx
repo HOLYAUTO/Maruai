@@ -33,11 +33,11 @@ export default async function WorksSection() {
                 <h3 className="mt-3 text-[1.25rem] leading-snug group-hover:underline">{ex.title}</h3>
                 <p className="mt-2 text-sm text-ink-2 leading-relaxed line-clamp-3">{ex.description}</p>
                 <dl className="mt-auto pt-4 grid grid-cols-2 gap-2 text-xs">
-                  <div className="rounded-control bg-paper-2 px-3 py-2">
+                  <div className="bg-paper-2 px-3 py-2">
                     <dt className="text-muted">延床面積</dt>
                     <dd className="m-0 mt-0.5 font-bold text-ink">{ex.area}</dd>
                   </div>
-                  <div className="rounded-control bg-paper-2 px-3 py-2">
+                  <div className="bg-paper-2 px-3 py-2">
                     <dt className="text-muted">使用塗料など</dt>
                     <dd className="m-0 mt-0.5 font-bold text-ink truncate">{ex.features[0] ?? "—"}</dd>
                   </div>

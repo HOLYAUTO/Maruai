@@ -82,7 +82,7 @@ export default async function BlogPage() {
           ) : (
             <>
               {/* 準備中 */}
-              <div className="bg-paper-2 p-6 md:p-8">
+              <div className="rounded-talk bg-paper-2 p-6 md:p-8">
                 <div>
                   <p className="font-display font-bold text-title text-ink">コラムは、ただいま準備中です。</p>
                   <p className="mt-1 text-[0.9375rem] text-ink-2">記事ができるまでは、下のページで同じ内容をご覧いただけます。</p>

@@ -2,12 +2,28 @@
 
 The locked system. Change it on purpose; the file is the rule.
 Direction (2026-12-27): **落ち着いた看板**. The structure of the client's chosen "A案" (まるあいくん painting the wall, the price in the open, a price list instead of photo cards) in a sober finish. The first finish (yellow fields, Dela Gothic One, 4px navy lines, huge mascot) was live for a day and the client found it too pop.
+Since 2026-12-30 the client also asked for real paint on the site, and a natural mix of sharp and rounded corners: a craftsman's world, rooted in the town, with a younger hand in it. The two sections below hold that.
 
 ## System
 - Large fields: deep green and pale green-white only. Navy for text, footer and the estimate box. Ochre (`gold`) only on the button inside navy and small footer labels.
-- Thin lines (1px inside, 2px at the head of a list). No shadows, no rounded corners, no gradients.
+- Thin lines (1px inside, 2px at the head of a list). No shadows, no gradients.
 - Headings say what the section is, in plain words. No slogans except the first headline.
 - まるあいくん: hero, service detail, contact and the message, at a size that leaves the words in charge. The floating one stays, hidden where a large one is on screen.
+
+## Paint
+- Material: `public/images/paint/*.webp`, alpha masks made by `scripts/make_paint.py`. Never drawn by hand, never a stock splat with long arms (that reads as a sticker).
+- `.roll` (a field rolled sideways, dry at its right end): hero and `PageHero`. `.rolled-top` (roller stops along the top edge): a green band that follows a pale section. `<Paint>` (drops and fling): beside a rolled end, or in empty space.
+- Never under or over words, and never on every section: lists, tables, forms and maps stay clean, as if masked. One group of drops per view.
+- Colour: green on pale; white on green; ochre only on the estimate box; green on navy.
+
+## Corners
+- Sharp, because it was masked: tables, lists, charts' grey parts, maps, photographs, the top and bottom of a rolled field.
+- Rounded, because a hand touches it: buttons, inputs, choices (`rounded-control`).
+- Cards: only the lower right is round, where the roller leaves (`rounded-card`). The green bar in the 100万円 chart ends the same way.
+- A person's words or a place to talk: all round but the upper left, where speech starts (`rounded-talk`): voices, forms, "ask us" boxes.
+
+## Town
+The footer lists the towns served, from `lib/area.ts`; a town with a page is a link.
 
 ## Do not bring back
 - Yellow fields, display faces such as Dela Gothic One, thick outlines around boxes, the mascot on every page head.
@@ -32,4 +48,4 @@ Direction (2026-12-27): **落ち着いた看板**. The structure of the client's
 Only the client's own. Until they arrive there are none; generated before/after images are blocked in `lib/examples.ts`.
 
 ## Motion
-Quiet: colour changes on hover. The opening and the floating まるあいくん stay as the client asked.
+Quiet: colour changes on hover; the main button is rolled over with a deeper green. Paint itself never moves. The opening and the floating まるあいくん stay as the client asked.

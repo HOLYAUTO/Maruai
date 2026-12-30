@@ -169,7 +169,7 @@ export default function ContactSection() {
           </div>
 
           {/* 右：フォーム */}
-          <div className="lg:col-span-6 lg:col-start-7 bg-paper-2 border border-paper-3 p-5 md:p-10">
+          <div className="lg:col-span-6 lg:col-start-7 rounded-talk bg-paper-2 border border-paper-3 p-5 md:p-10">
             <h3>メールでのお問い合わせ</h3>
 
             {submitted ? (

@@ -67,8 +67,14 @@
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; translate: none; }
   .btn[aria-busy="true"] { cursor: progress; }
   .btn:active { translate: 0 1px; }
-  .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
-  .btn--primary:hover { background: var(--color-accent-deep); }
+  /* 主ボタン：触れると、濃い緑がローラーで塗られるように左から入る */
+  .btn--primary { position: relative; isolation: isolate; overflow: hidden; background: var(--color-accent); color: var(--color-accent-ink); }
+  .btn--primary::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 -56px 0 0; background: var(--color-accent-deep); translate: -101% 0; transition: translate var(--dur-long) var(--ease-out);
+    -webkit-mask: linear-gradient(#000 0 0) left / calc(100% - 55px) 100% no-repeat, url("/images/paint/roller-end.webp") right / 56px 100% no-repeat;
+    mask: linear-gradient(#000 0 0) left / calc(100% - 55px) 100% no-repeat, url("/images/paint/roller-end.webp") right / 56px 100% no-repeat;
+  }
+  .btn--primary:hover::before { translate: 0 0; }
   .btn--secondary { background: var(--color-plate); color: var(--color-ink); border-color: var(--color-ink-2); }
   .btn--secondary:hover { background: var(--color-paper-2); }
   .btn--sign { background: var(--color-gold); color: var(--color-ink); }
@@ -87,7 +93,26 @@
   .plate { background: var(--color-plate); border: 1px solid var(--color-paper-3); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 
   /* 写真：角も丸めず、枠も付けない */
-  .photo { border-radius: var(--radius-card); overflow: hidden; }
+  .photo { overflow: hidden; }
+
+  /* ペンキ（素材は public/images/paint、作り方は scripts/make_paint.py） */
+  .paint { position: absolute; pointer-events: none; background: currentColor; -webkit-mask: var(--paint) center / 100% 100% no-repeat; mask: var(--paint) center / 100% 100% no-repeat; }
+  .paint--spatter-1 { --paint: url("/images/paint/spatter-1.webp"); aspect-ratio: 560 / 420; }
+  .paint--spatter-2 { --paint: url("/images/paint/spatter-2.webp"); aspect-ratio: 560 / 420; }
+  .paint--spatter-3 { --paint: url("/images/paint/spatter-3.webp"); aspect-ratio: 900 / 260; }
+  .paint--fling { --paint: url("/images/paint/fling.webp"); aspect-ratio: 900 / 420; }
+  /* 横に転がした面。左は画面の端から、右端は --end の幅でかすれて終わる */
+  .roll {
+    --end: 200px; position: absolute; background: var(--color-accent);
+    -webkit-mask: linear-gradient(#000 0 0) left / calc(100% - var(--end) + 1px) 100% no-repeat, url("/images/paint/roller-end.webp") right / var(--end) 100% no-repeat;
+    mask: linear-gradient(#000 0 0) left / calc(100% - var(--end) + 1px) 100% no-repeat, url("/images/paint/roller-end.webp") right / var(--end) 100% no-repeat;
+  }
+  /* 緑の帯の上端。縦に転がしたローラーの止めた跡が、前の面に少しかかる */
+  .rolled-top { position: relative; }
+  .rolled-top::before {
+    content: ""; position: absolute; inset-inline: 0; bottom: calc(100% - 2px); height: 48px; background: inherit; pointer-events: none;
+    -webkit-mask: url("/images/paint/roller-top.webp") left bottom / 1080px 100% repeat-x; mask: url("/images/paint/roller-top.webp") left bottom / 1080px 100% repeat-x;
+  }
 
   /* 入力欄 */
   .field {
