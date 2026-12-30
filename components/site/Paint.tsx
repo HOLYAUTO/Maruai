@@ -6,6 +6,9 @@ const KIND = {
   'spatter-2': 'paint--spatter-2',
   'spatter-3': 'paint--spatter-3',
   fling: 'paint--fling',
+  'throw-1': 'paint--throw-1',
+  'throw-2': 'paint--throw-2',
+  burst: 'paint--burst',
 };
 
 export function Paint({ kind, className = '' }: { kind: keyof typeof KIND; className?: string }) {

@@ -12,9 +12,9 @@ Since 2026-12-30 the client also asked for real paint on the site, and a natural
 
 ## Paint
 - Material: `public/images/paint/*.webp`, alpha masks made by `scripts/make_paint.py`. Never drawn by hand, never a stock splat with long arms (that reads as a sticker).
-- `.roll` (a field rolled sideways, dry at its right end): hero and `PageHero`. `.rolled-top` (roller stops along the top edge): a green band that follows a pale section. `<Paint>` (drops and fling): beside a rolled end, or in empty space.
-- Never under or over words, and never on every section: lists, tables, forms and maps stay clean, as if masked. One group of drops per view.
-- Colour: green on pale; white on green; ochre only on the estimate box; green on navy.
+- `.roll` (a field rolled sideways, dry at its right end): hero and `PageHero`. `.rolled-top` (roller stops along the top edge): a green band that follows a pale section. `<Paint>`: `throw-1`/`throw-2` start at a page edge or a rolled end, `burst` lands in empty space, `spatter`/`fling` for small places.
+- Never under or over words, and never on every section: lists, tables, forms and maps stay clean, as if masked. The first version was quiet; on 2026-12-30 the client said it may be violent, so make it large where there is room rather than sprinkling small ones. Turn or flip a repeated shape, and never let the image's straight edge show.
+- Colour: green on pale; white or `accent-deep` on green; ochre only on the estimate box; green on navy.
 
 ## Corners
 - Sharp, because it was masked: tables, lists, charts' grey parts, maps, photographs, the top and bottom of a rolled field.

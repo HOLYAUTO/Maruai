@@ -89,7 +89,7 @@ export default async function PostDetail({ params }: { params: Promise<{ slug: s
       <article className="bg-paper">
         {/* 題 */}
         <header className="relative overflow-hidden bg-paper-2 border-b border-paper-3">
-          <Paint kind="spatter-1" className="hidden lg:block text-accent w-[460px] right-[-20px] top-[-40px]" />
+          <Paint kind="throw-2" className="hidden lg:block -scale-x-100 text-accent w-[560px] right-0 top-[-20px]" />
           <div className="container relative pt-[var(--space-xl)] pb-[var(--space-2xl)]">
             <nav aria-label="パンくずリスト" className="text-sm text-ink-2">
               <Link href="/" className="no-underline hover:underline">ホーム</Link>

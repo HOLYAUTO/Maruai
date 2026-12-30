@@ -14,7 +14,7 @@ export default function ExampleDetail({ example, related }: { example: Example; 
     <article className="bg-paper">
       {/* 題名 */}
       <section className="relative overflow-hidden bg-paper-2 border-b border-paper-3">
-        <Paint kind="spatter-1" className="text-accent w-[230px] right-[-50px] top-[-50px] md:w-[400px] md:right-[-40px] md:top-[-110px]" />
+        <Paint kind="throw-2" className="-scale-x-100 text-accent w-[240px] right-0 top-[-30px] md:w-[500px] md:top-[-74px]" />
         <div className="container relative pt-[var(--space-xl)] pb-[var(--space-2xl)]">
           <nav aria-label="パンくずリスト" className="text-sm text-ink-2">
             <Link href="/" className="no-underline hover:underline">ホーム</Link>

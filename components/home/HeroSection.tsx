@@ -7,8 +7,9 @@ export default function HeroSection() {
     <section id="top" className="border-b border-paper-3">
       <div className="relative overflow-hidden bg-paper-2 h-[560px] sm:h-[600px] lg:h-[clamp(560px,calc(100svh-200px),700px)]">
         <div aria-hidden="true" className="roll left-0 top-[34px] lg:top-[46px] h-[230px] sm:h-[290px] lg:h-[56%] xl:h-[62%] w-[88%] sm:w-[78%] lg:w-[77%] [--end:120px] sm:[--end:190px] lg:[--end:300px]" />
-        <Paint kind="fling" className="text-accent w-[260px] right-[-60px] top-[6px] sm:w-[420px] sm:right-[-40px] lg:w-[620px] lg:right-[-90px] lg:top-[-20px]" />
-        <Paint kind="spatter-2" className="hidden lg:block text-accent w-[380px] left-[43%] bottom-[-40px]" />
+        <Paint kind="burst" className="hidden lg:block text-accent-deep rotate-[140deg] w-[440px] left-[41%] top-[5%]" />
+        <Paint kind="throw-1" className="text-accent w-[380px] left-[42%] top-[-4px] sm:w-[620px] sm:left-[48%] sm:top-[-40px] lg:w-[max(900px,66vw)] lg:left-[52%] lg:top-[calc(40px+56%-0.56*max(900px,66vw))]" />
+        <Paint kind="burst" className="hidden lg:block text-accent w-[400px] left-[41%] bottom-[-190px]" />
 
         <div className="container relative z-[2] pt-[56px] lg:pt-[78px]">
           <h1 className="max-w-none text-accent-ink font-black tracking-[0.03em] text-[clamp(1.75rem,8.4vw,3.25rem)] lg:text-[clamp(3rem,4.7vw,4.5rem)] leading-[1.4]">

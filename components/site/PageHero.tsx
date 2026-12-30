@@ -22,7 +22,7 @@ export function PageHero({
     <section className="relative overflow-hidden bg-paper-2 border-b border-paper-3 mb-[var(--space-xl)] md:mb-[var(--space-2xl)]">
       {/* ローラーで一塗りした緑の面。右端のかすれに文字がかからないよう、文章の幅を抑える */}
       <div aria-hidden="true" className="roll left-0 inset-y-5 md:inset-y-7 w-[calc(100%-8px)] md:w-[78%] [--end:56px] md:[--end:190px]" />
-      <Paint kind="fling" className="hidden md:block text-accent w-[400px] right-[-30px] top-0" />
+      <Paint kind="throw-2" className="text-accent w-[230px] right-[-120px] top-[-6px] md:w-[660px] md:left-[62%] md:right-auto md:top-1/2 md:-translate-y-[58%]" />
       <div className="container relative py-[calc(var(--space-xl)+12px)] md:py-[calc(var(--space-2xl)+4px)]">
         <h1 className="relative z-[1] text-accent-ink max-md:pr-8">{title}</h1>
         {description && <p className="lead relative z-[1] mt-4 md:mt-5 max-md:pr-10 md:max-w-[28em] !text-accent-ink">{description}</p>}
