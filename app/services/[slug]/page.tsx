@@ -59,7 +59,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
 
       {/* 見出し：一段暗い面に、題名と一文と行動 */}
       <section className="relative overflow-hidden bg-paper-2 border-b border-paper-3">
-        <Paint kind="spatter-1" className="hidden lg:block text-accent w-[520px] right-[2%] top-[-20px]" />
+        <Paint kind="burst" className="hidden lg:block text-accent w-[720px] right-[-1%] top-1/2 -translate-y-1/2" />
         <div className="container relative pt-[var(--space-xl)] pb-[var(--space-2xl)] grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-end">
           <div className="lg:col-span-7">
             <h1 className="text-[clamp(2.25rem,3vw+1rem,3.5rem)]">{splitName(s.name)}</h1>

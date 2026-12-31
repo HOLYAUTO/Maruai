@@ -1,10 +1,12 @@
+import { Paint } from '@/components/site/Paint';
 import AreaMap from "./AreaMap";
 
 // 施工エリア：説明と、茨城県南部の地図
 export default function AreaSection() {
   return (
-      <section id="area" className="bg-paper py-[var(--section-gap)]">
-        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
+      <section id="area" className="relative overflow-x-clip bg-paper py-[var(--section-gap)]">
+        <Paint kind="throw-1" className="hidden lg:block text-accent w-[42vw] max-w-[700px] left-0 bottom-[8px]" />
+        <div className="container relative grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
           <div className="lg:col-span-5">
             <h2>阿見町から60分以内で伺います</h2>
             <p className="mt-6 text-base text-ink-2">

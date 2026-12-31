@@ -3,9 +3,9 @@ import { Paint } from '@/components/site/Paint';
 // 代表からの手紙：項目に分けず、ひと続きの文章として読ませる。生成された顔写真や挿絵は使わない。
 export default function MessageSection() {
   return (
-    <section id="message" className="rolled-top bg-accent text-accent-ink pt-[var(--section-gap-s)] lg:py-[var(--section-gap)]">
-      <Paint kind="spatter-1" className="hidden lg:block text-plate-ink w-[420px] left-[4%] top-[7%]" />
-      <div className="container grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8">
+    <section id="message" className="rolled-top overflow-x-clip bg-accent text-accent-ink pt-[var(--section-gap-s)] lg:py-[var(--section-gap)]">
+      <Paint kind="burst" className="rotate-[75deg] text-plate-ink w-[310px] left-[calc(50%-155px)] bottom-[-50px] lg:w-[min(46vw,680px)] lg:left-[-5%] lg:bottom-auto lg:top-[-2%]" />
+      <div className="container relative grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8">
         <h2 className="lg:col-span-7 lg:col-start-6 text-accent-ink"><span className="inline-block">見積もりに来た人が、</span><br /><span className="inline-block">そのまま塗ります。</span></h2>
         <div className="lg:col-span-7 lg:col-start-6 space-y-7 text-base leading-[2] [word-break:auto-phrase] [&>p]:max-w-[36em]">
           <p className="text-title font-bold leading-[1.8]">
@@ -35,7 +35,7 @@ export default function MessageSection() {
         width={480}
         height={459}
         loading="lazy"
-        className="max-lg:mx-auto max-lg:mt-10 h-[220px] w-auto lg:absolute lg:bottom-0 lg:left-[max(var(--gutter),calc(50vw-656px))] lg:h-[min(27vw,390px)]"
+        className="max-lg:relative max-lg:mx-auto max-lg:mt-10 h-[220px] w-auto lg:absolute lg:bottom-0 lg:left-[max(var(--gutter),calc(50vw-656px))] lg:h-[min(27vw,390px)]"
       />
     </section>
   );

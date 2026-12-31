@@ -48,7 +48,7 @@ export async function SiteFooter() {
       </section>
 
       <footer className="relative overflow-hidden bg-ink text-plate-ink">
-        <Paint kind="spatter-3" className="hidden lg:block text-accent w-[440px] left-[13%] bottom-[150px]" />
+        <Paint kind="throw-2" className="hidden lg:block text-accent w-[500px] left-0 bottom-[138px]" />
         <div className="container relative py-[var(--space-3xl)]">
           {/* 塗りに行く町：地域のページがある町はリンクにする */}
           <div className="mb-[var(--space-2xl)] pb-[var(--space-xl)] border-b border-[color-mix(in_oklab,var(--color-plate-ink)_25%,transparent)]">

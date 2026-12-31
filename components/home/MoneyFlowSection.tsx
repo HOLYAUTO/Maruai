@@ -1,3 +1,5 @@
+import { Paint } from '@/components/site/Paint';
+
 // なぜ、この値段で塗れる？：同じ100万円がどこへ行くかを、横に積んだ棒グラフで見せる。
 // 数字（約40%・約30%・約30万円・100%）はお客様（施主）にご確認いただいた内容のまま。
 // 色の役割：工事に使われるお金だけ緑、中間マージンは灰色（失われるお金として後ろに下げる）。
@@ -29,8 +31,9 @@ const TONE: Record<Segment["tone"], { bar: string; text: string }> = {
 
 export default function MoneyFlowSection() {
   return (
-    <section id="moneyflow" className="bg-paper py-[var(--section-gap)]">
-      <div className="container">
+    <section id="moneyflow" className="relative overflow-x-clip bg-paper py-[var(--section-gap)]">
+      <Paint kind="throw-2" className="hidden lg:block -scale-x-100 text-accent w-[36vw] max-w-[680px] right-0 bottom-[24px]" />
+      <div className="container relative">
         <h2>100万円の工事費は、どこに使われるか</h2>
         <p className="lead mt-4">同じ100万円の塗装工事で、お金の行き先を比べました。</p>
 

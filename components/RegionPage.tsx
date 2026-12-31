@@ -60,7 +60,7 @@ export async function RegionPage({
 
       {/* Banner */}
       <section className="relative overflow-hidden bg-paper-2 border-b border-paper-3">
-        <Paint kind="spatter-1" className="hidden md:block text-accent w-[460px] right-[-70px] top-[-46px]" />
+        <Paint kind="burst" className="hidden md:block text-accent w-[760px] right-[-190px] top-[-150px]" />
         <div className="container pt-[var(--space-xl)] pb-[var(--space-2xl)]">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-8 items-center">
             <div className="md:col-span-7">

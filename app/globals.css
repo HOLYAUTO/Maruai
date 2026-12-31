@@ -101,6 +101,9 @@
   .paint--spatter-2 { --paint: url("/images/paint/spatter-2.webp"); aspect-ratio: 560 / 420; }
   .paint--spatter-3 { --paint: url("/images/paint/spatter-3.webp"); aspect-ratio: 900 / 260; }
   .paint--fling { --paint: url("/images/paint/fling.webp"); aspect-ratio: 900 / 420; }
+  .paint--throw-1 { --paint: url("/images/paint/throw-1.webp"); aspect-ratio: 1200 / 760; }
+  .paint--throw-2 { --paint: url("/images/paint/throw-2.webp"); aspect-ratio: 1300 / 520; }
+  .paint--burst { --paint: url("/images/paint/burst.webp"); aspect-ratio: 1; }
   /* 横に転がした面。左は画面の端から、右端は --end の幅でかすれて終わる */
   .roll {
     --end: 200px; position: absolute; background: var(--color-accent);

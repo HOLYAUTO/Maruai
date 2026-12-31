@@ -82,6 +82,48 @@ def fling(name, seed, size=(900, 420), n=260, ang=-0.32):
     save(settle(im, 0.45 * SS, 0.3), name, size)
 
 
+def throw(name, seed, size, origin, aim, spread, ropes, mist, reach=0.95, core=0.0):
+    """缶や刷毛を振り抜いた大きなしぶき。塗料は曲がった筋になって飛び、先へ行くほどちぎれて粒になる"""
+    g = np.random.default_rng(seed)
+    W, H = size[0] * SS, size[1] * SS
+    big, small = Image.new("L", (W, H)), Image.new("L", (W, H))
+    b, f = ImageDraw.Draw(big), ImageDraw.Draw(small)
+    ox, oy = origin[0] * W, origin[1] * H
+    if core:
+        for _ in range(26):
+            r = core * W * g.uniform(0.25, 0.8)
+            blot(b, g, ox + g.normal(0, core * W * 0.7), oy + g.normal(0, core * W * 0.55), r)
+    for _ in range(ropes):
+        t0 = aim + g.normal(0, spread)
+        L = W * reach * g.beta(1.7, 2.0)
+        w = W * min(0.0022 + g.pareto(2.0) * 0.0022, 0.013)
+        bend, sag = g.normal(0, 0.22), g.uniform(0.02, 0.10)
+        sx, sy = ox + g.normal(0, 0.02) * W, oy + g.normal(0, 0.03) * H
+        n = 900
+        wob = smooth_noise(g, n, 31)
+        cut = smooth_noise(g, n, 17)
+        for i, q in enumerate(np.linspace(0.02, 1, n)):
+            t = t0 + bend * q
+            x, y = sx + L * q * np.cos(t), sy + L * q * np.sin(t) + sag * H * q * q
+            if cut[i] < -1.3 + 2.3 * q:  # 先ほど切れる
+                continue
+            r = w * (1.15 - 0.75 * q) * np.clip(1 + 0.45 * wob[i], 0.25, 2.2)
+            b.ellipse((x - r, y - r, x + r, y + r), fill=255)
+        # 筋の先頭は重く、丸い玉になる
+        r = w * g.uniform(1.1, 2.4)
+        t = t0 + bend
+        drop(b, sx + L * np.cos(t), sy + L * np.sin(t) + sag * H, r, t, g.uniform(1.0, 1.6))
+        for _ in range(g.integers(3, 12)):
+            q = g.uniform(0.35, 1.25)
+            t = t0 + bend * q + g.normal(0, 0.035)
+            drop(f, sx + L * q * np.cos(t), sy + L * q * np.sin(t) + sag * H * q * q, w * g.uniform(0.15, 0.75), t, g.uniform(1, 2.2))
+    for _ in range(mist):
+        t, L = aim + g.normal(0, spread * 1.35), W * reach * 1.05 * g.beta(1.3, 1.5)
+        r = min(0.5 + g.pareto(1.6) * 0.7, 6) * SS
+        drop(f, ox + L * np.cos(t), oy + L * np.sin(t), r, t, g.uniform(1, 2))
+    save(np.maximum(settle(big, 0.9 * SS, 0.2), settle(small, 0.45 * SS, 0.3)), name, size)
+
+
 def smooth_noise(g, n, step):
     k = np.arange(-(-n // step) + 2)
     return np.interp(np.arange(n) / step, k, g.normal(0, 1, len(k)))
@@ -142,3 +184,7 @@ if __name__ == "__main__":
     fling("fling", 8)
     roller_end("roller-end", 3)
     roller_top("roller-top", 21)
+    # 右上へ振り抜く／右へ低く払う／叩きつけて四方へ
+    throw("throw-1", 4, (1200, 760), (0.03, 0.80), -0.42, 0.24, 78, 420)
+    throw("throw-2", 12, (1300, 520), (0.02, 0.60), -0.06, 0.15, 60, 360)
+    throw("burst", 7, (900, 900), (0.5, 0.5), 0.0, 2.2, 84, 380, reach=0.50, core=0.05)
