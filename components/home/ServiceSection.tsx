@@ -3,7 +3,7 @@ import Link from "next/link";
 // できる工事：名前・ひとこと・値段を線で区切って並べる。
 // 屋根の「＋20%」は料金シミュレーションの割増率と同じ（変えるときは両方）
 const services = [
-  { title: "外壁塗装", href: "/services/gaiheki-tosou", desc: "下塗り・中塗り・上塗りの3回塗り。保証は最長15年です。", price: "65万円〜" },
+  { title: "外壁塗装", href: "/services/gaiheki-tosou", desc: "下塗り・中塗り・上塗りの3回塗り。保証は最長10年です。", price: "65万円〜" },
   { title: "屋根塗装", href: "/services/yane-tosou", desc: "外壁と一緒に塗れば、足場代が一度で済みます。遮熱塗料も選べます。", price: "外壁に＋20%" },
   { title: "コーキング", href: "/services/caulking", desc: "目地やサッシまわりのゴムを打ち替えます。傷んだところだけでもできます。", price: "要見積もり" },
   { title: "防水工事", href: "/services/bousui", desc: "ベランダ・屋上・バルコニー。雨漏りが起きる前に。", price: "要見積もり" },
