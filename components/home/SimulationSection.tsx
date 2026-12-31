@@ -23,14 +23,10 @@ const planOptions = [
   { key: "inorganic", name: "無機塗装", stars: 5, basePrice: 105 },
 ];
 
-type PartsKey = "yane" | "nokiten" | "hafuita" | "toi" | "amado";
+type PartsKey = "yane";
 
 const partsOptions: { key: PartsKey; label: string; icon: string; surcharge: number }[] = [
   { key: "yane", label: "屋根塗装", icon: "ri-home-line", surcharge: 0.20 },
-  { key: "nokiten", label: "軒天井塗装", icon: "ri-building-line", surcharge: 0.10 },
-  { key: "hafuita", label: "破風板塗装", icon: "ri-layout-line", surcharge: 0.08 },
-  { key: "toi", label: "樋（とい）塗装", icon: "ri-drop-line", surcharge: 0.08 },
-  { key: "amado", label: "雨戸塗装", icon: "ri-shield-line", surcharge: 0.10 },
 ];
 
 function calculateEstimate(
@@ -64,10 +60,6 @@ export default function SimulationSection() {
   const [plan, setPlan] = useState<string>("silicon");
   const [selectedParts, setSelectedParts] = useState<Record<PartsKey, boolean>>({
     yane: false,
-    nokiten: false,
-    hafuita: false,
-    toi: false,
-    amado: false,
   });
 
   const estimate = useMemo(
@@ -200,7 +192,7 @@ export default function SimulationSection() {
               <h3 className="text-[1.5rem] before:content-[counter(step)_'.'] before:mr-2">
                 施工箇所を選択
               </h3>
-              <p className="mt-3 label">外壁塗装は基本料金に含まれています。追加で施工したい箇所をチェックしてください。</p>
+              <p className="mt-3 label">外壁塗装は基本料金に含まれています。屋根も一緒に塗る場合はチェックしてください。</p>
               <div className="mt-5 flex items-center justify-between gap-3 px-4 py-3 rounded-control bg-plate border border-paper-3">
                 <span className="inline-flex items-center gap-3 text-base font-bold text-ink">
                   <i className="ri-checkbox-line text-xl" aria-hidden="true"></i>
@@ -208,7 +200,7 @@ export default function SimulationSection() {
                 </span>
                 <span className="label">込み</span>
               </div>
-              <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="mt-3 grid gap-2">
                 {partsOptions.map((p) => {
                   const isChecked = selectedParts[p.key];
                   return (
@@ -230,7 +222,7 @@ export default function SimulationSection() {
                   );
                 })}
               </div>
-              <p className="mt-4 label">※各施工箇所の割増率は25坪あたりの目安です。足場代は基本料金に含まれています。</p>
+              <p className="mt-4 label">※屋根塗装の割増率は25坪あたりの目安です。足場代は基本料金に含まれています。</p>
             </li>
           </ol>
 
